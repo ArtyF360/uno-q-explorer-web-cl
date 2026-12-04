@@ -1,0 +1,154 @@
+<script lang="ts">
+  import Header from './components/layout/Header.svelte';
+  import CategoryChips from './components/layout/CategoryChips.svelte';
+  import HudFrame from './components/hud/HudFrame.svelte';
+  import BoardStage from './components/board/BoardStage.svelte';
+  import { i18n, t } from './i18n/index.svelte';
+
+  // <html lang> sledi izbranemu jeziku (preklop brez ponovnega nalaganja).
+  $effect(() => {
+    document.documentElement.lang = i18n.lang;
+    document.title = `${t('app.title')} – ${t('app.tagline')}`;
+  });
+
+  let legendOpen = $state(true);
+</script>
+
+<div class="app">
+  <Header />
+
+  <div class="filters" aria-label={t('filters.title')} role="region">
+    <span class="filters-title">{t('filters.title')}</span>
+    <CategoryChips mode="filters" />
+  </div>
+
+  <main class="main">
+    <HudFrame id="parts" title={t('parts.title')} icon="list" cat="var(--cat-digital)" class="col">
+      <p class="placeholder">{t('parts.empty')}</p>
+      <p class="soon">{t('common.comingSoon', { phase: 1 })}</p>
+    </HudFrame>
+
+    <HudFrame id="board" title={t('board.title')} icon="board" cat="var(--cat-mipi-dsi)" class="col">
+      <BoardStage />
+    </HudFrame>
+
+    <div class="right col">
+      <HudFrame id="details" title={t('details.title')} icon="info" cat="var(--cat-soc-gpio)" class="grow">
+        <p class="placeholder">{t('details.empty')}</p>
+        <p class="soon">{t('common.comingSoon', { phase: 1 })}</p>
+      </HudFrame>
+
+      <HudFrame id="legend" title={t('legend.title')} icon="legend" cat="var(--cat-other)">
+        <button
+          type="button"
+          class="legend-toggle"
+          aria-expanded={legendOpen}
+          aria-controls="legend-list"
+          onclick={() => (legendOpen = !legendOpen)}
+        >
+          {legendOpen ? t('legend.hide') : t('legend.show')}
+        </button>
+        <div id="legend-list" hidden={!legendOpen}>
+          <CategoryChips mode="legend" />
+        </div>
+      </HudFrame>
+    </div>
+  </main>
+
+  <HudFrame id="specs" title={t('specs.title')} icon="spec" cat="var(--cat-analog)" class="specs">
+    <p class="placeholder">
+      {t('specs.empty')} <span class="soon-inline">{t('common.comingSoon', { phase: 2 })}</span>
+    </p>
+  </HudFrame>
+
+  <footer class="footer">{t('app.source')}</footer>
+</div>
+
+<style>
+  .app {
+    position: relative;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 0.5rem;
+    isolation: isolate;
+  }
+  /* Tehnična mreža v ozadju (okras, 10–25 % prosojnosti). */
+  .app::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(165, 189, 205, 0.22) 1px, transparent 1px) 0 0 / 2rem 2rem,
+      linear-gradient(90deg, rgba(165, 189, 205, 0.22) 1px, transparent 1px) 0 0 / 2rem 2rem,
+      linear-gradient(rgba(78, 157, 180, 0.12) 1px, transparent 1px) 0 0 / 8rem 8rem,
+      linear-gradient(90deg, rgba(78, 157, 180, 0.12) 1px, transparent 1px) 0 0 / 8rem 8rem;
+  }
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .filters-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-heading);
+  }
+  .main {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr) 22rem;
+    gap: 1rem;
+    min-height: 0;
+  }
+  .main :global(.col) {
+    min-height: 0;
+  }
+  .right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .right :global(.grow) {
+    flex: 1;
+    min-height: 0;
+  }
+  #legend-list {
+    overflow: auto;
+    min-height: 0;
+  }
+  .placeholder {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .soon,
+  .soon-inline {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .legend-toggle {
+    align-self: flex-start;
+    border: 0;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px #b4c5d3;
+    cursor: pointer;
+  }
+  .footer {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: right;
+  }
+</style>

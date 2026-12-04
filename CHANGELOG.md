@@ -4,6 +4,20 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+### Dodano
+
+- `BASE_URL` za Playwright: e2e testi lahko tečejo proti objavljeni strani.
+- Workflow ob razliki vizualnih posnetkov izpiše opozorilo (prej je bil korak videti uspešen).
+- ROADMAP: zahteve za sinhronizacijo ilustracije in plasti Hotspots (zoom, velikost okna, obrat) s testi.
+
+### Spremenjeno
+
+- PROGRESS in KNOWN-ISSUES: rezultati objave in preverjanja objavljene strani.
+
+## [0.1.0-pages] – 2026-12-04 · Prva objava
+
+- Stran objavljena na <https://artyf360.github.io/uno-q-explorer-web-cl/>.
+
 ## [0.1.0] – 2026-12-04 · Faza 0 · Ogrodje
 
 ### Dodano

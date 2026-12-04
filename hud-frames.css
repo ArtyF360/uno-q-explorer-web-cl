@@ -1,0 +1,43 @@
+/* UNO Q Explorer – HUD okvirji, naslovne vrstice in izmenične vrstice (iz plakatov) */
+.hud{position:absolute;--c:16px;--s:6px;--cat:#2B6CA3;filter:drop-shadow(0 6px 8px rgba(16,45,73,.14)) drop-shadow(0 1px 1.5px rgba(16,45,73,.30))}
+.hud-l{position:absolute;inset:var(--d);--cc:calc(var(--c) - var(--d) * .586);--ss:max(1px, calc(var(--s) - var(--d) * .586));
+clip-path:polygon(var(--cc) 0,calc(100% - var(--ss)) 0,100% var(--ss),100% calc(100% - var(--cc)),calc(100% - var(--cc)) 100%,var(--ss) 100%,0 calc(100% - var(--ss)),0 var(--cc))}
+.hud-m{--d:0px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.20) 0 1px,rgba(20,40,60,.05) 1px 2.5px),linear-gradient(160deg,#E4ECF2 0%,#C4D3DE 20%,#9CB0C0 50%,#738CA0 78%,#587387 100%)}
+.hud-g1{--d:6.5px;background:linear-gradient(180deg,#587387,#9CB0C0)}
+.hud-k1{--d:7.5px;background:#F5F9FC}
+.hud-g2{--d:9.5px;background:linear-gradient(180deg,#A9BBCA,#7890A4)}
+.hud-k2{--d:10.5px;background:#FFFFFF}
+.hud-f{--d:11.25px;background:linear-gradient(135deg,#FFFFFF 0%,#F4F8FB 45%,#E2EDF5 100%);box-shadow:inset 0 2px 4px rgba(16,45,73,.10),inset 0 -1px 0 rgba(255,255,255,.9)}
+.hud-m::after{content:"";position:absolute;top:0;right:calc(var(--s) + 22%);width:26px;height:6.5px;background:#EAF2F7;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,6px 100%)}
+.hud-m::before{content:"";position:absolute;bottom:0;left:calc(var(--s) + 16%);width:16px;height:6.5px;background:#EAF2F7;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 100%,0 100%)}
+.hud::before{content:"";position:absolute;top:-3px;left:calc(var(--c) + 6px);width:min(32%,140px);height:8px;
+background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 60%),var(--cat);clip-path:polygon(0 100%,8px 0,calc(100% - 8px) 0,100% 100%)}
+.hud::after{content:"";position:absolute;bottom:-3px;right:calc(var(--c) + 6px);width:min(26%,110px);height:8px;
+background:repeating-linear-gradient(135deg,#46617A 0 3px,#C4D3DE 3px 6.5px);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%)}
+.hud-sr{position:absolute;right:-3px;bottom:calc(var(--c) + 12px);width:8px;height:min(30%,86px);background:linear-gradient(90deg,var(--cat),rgba(255,255,255,.35)),var(--cat);clip-path:polygon(0 0,100% 8px,100% calc(100% - 8px),0 100%)}
+.hud-sl{position:absolute;left:-3px;top:calc(var(--c) + 12px);width:8px;height:min(22%,64px);background:linear-gradient(90deg,#9CB0C0,#46617A);clip-path:polygon(0 8px,100% 0,100% 100%,0 calc(100% - 8px))}
+.hud-tick{position:absolute;top:calc(var(--s) + 3px);right:-8px;width:4px;height:14px;background:repeating-linear-gradient(180deg,#738CA0 0 2px,transparent 2px 4px)}
+.hud-c{position:absolute;inset:0;box-sizing:border-box}
+.hud-t{position:absolute;height:2px;background:#A5BDCD}
+.hud-t::after{content:"";position:absolute;top:-3px;width:8px;height:8px;box-sizing:border-box;border-radius:50%;border:2px solid #A5BDCD;background:#EEF3F6}
+.hud-tl::after{left:-8px}.hud-tr::after{right:-8px}
+.hud-tv{position:absolute;width:2px;background:#A5BDCD}
+.hud-tv::after{content:"";position:absolute;left:-3px;width:8px;height:8px;box-sizing:border-box;border-radius:50%;border:2px solid #A5BDCD;background:#EEF3F6}
+.hud-tu::after{top:-8px}.hud-td::after{bottom:-8px}
+.hud-hatch{position:absolute;height:6px;background:repeating-linear-gradient(135deg,#7C8FA3 0 2px,transparent 2px 5px)}
+.chip-cut{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.chip-cut-s{clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.tbar{position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;height:36px;padding:0 16px;color:#FFFFFF;
+background:linear-gradient(115deg,#102D49 0%,#17405F 40%,#22668C 75%,#287CA5 100%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+.zb{clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.lk{position:absolute;filter:drop-shadow(0 0 1.2px #FFFFFF) drop-shadow(0 0 1.2px #FFFFFF)}
+
+/* Struktura okvirja (vrstni red plasti):
+<div class="hud" style="--c:16px;--s:6px;--cat:#2B6CA3">
+  <div class="hud-l hud-m"></div><div class="hud-l hud-g1"></div><div class="hud-l hud-k1"></div>
+  <div class="hud-l hud-g2"></div><div class="hud-l hud-k2"></div><div class="hud-l hud-f"></div>
+  <div class="hud-sr"></div><div class="hud-sl"></div><div class="hud-tick"></div>
+  <div class="hud-c"> … <div class="tbar">ikona + naslov</div> … </div>
+</div>
+Izmenične vrstice: class="zb", ozadje #E2EDF6 / #F5F9FC, box-shadow: inset 3px 0 0 <barva kategorije>. */

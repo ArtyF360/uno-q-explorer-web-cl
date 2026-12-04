@@ -47,6 +47,10 @@ jobs:
         continue-on-error: true
         run: npx playwright test --project=visual --trace off
 
+      - name: Report visual differences
+        if: ${{ steps.visual.outcome == 'failure' }}
+        run: echo "::warning title=Visual regression::Posnetki zaslona se razlikujejo od referenčnih (glej artefakt playwright-report in docs/KNOWN-ISSUES.md KI-002)."
+
       - name: Upload Playwright report
         if: ${{ failure() || steps.visual.outcome == 'failure' }}
         uses: actions/upload-artifact@v4

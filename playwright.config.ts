@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
 const BASE_PATH = '/uno-q-explorer-web-cl/';
+// BASE_URL=https://artyf360.github.io/uno-q-explorer-web-cl/ → testi tečejo proti objavljeni strani (brez lokalnega strežnika).
+const REMOTE = process.env.BASE_URL;
 
 /**
  * E2E testi tečejo proti produkcijskemu buildu (vite preview), da preverijo tudi pot `base`.
@@ -19,7 +21,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide' },
   },
   use: {
-    baseURL: `http://localhost:${PORT}${BASE_PATH}`,
+    baseURL: REMOTE ?? `http://localhost:${PORT}${BASE_PATH}`,
     trace: 'off',
   },
   projects: [
@@ -34,10 +36,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], deviceScaleFactor: 1 },
     },
   ],
-  webServer: {
-    command: `npx vite preview --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}${BASE_PATH}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: REMOTE
+    ? undefined
+    : {
+        command: `npx vite preview --port ${PORT} --strictPort`,
+        url: `http://localhost:${PORT}${BASE_PATH}`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
 });

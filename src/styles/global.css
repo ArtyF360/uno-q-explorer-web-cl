@@ -1,0 +1,69 @@
+/* Pisave gostimo lokalno; samo latinica in razširjena latinica (č, š, ž). */
+@import '@fontsource/montserrat/latin-700.css';
+@import '@fontsource/montserrat/latin-ext-700.css';
+@import '@fontsource/montserrat/latin-800.css';
+@import '@fontsource/montserrat/latin-ext-800.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-ext-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-ext-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/latin-ext-700.css';
+@import '@fontsource/inter/latin-800.css';
+@import '@fontsource/inter/latin-ext-800.css';
+@import './tokens.css';
+@import './hud.css';
+
+/*
+ * Fluid root size: the whole UI is sized in rem, so it scales with the window.
+ * Reference 1440 × 900 → 16 px. 1280 × 720 → 13 px (floor); 3840 × 2160 → 38.6 px.
+ */
+html {
+  font-size: clamp(13px, min(100vw / 90, 100vh / 56), 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1280px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-body);
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)) fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

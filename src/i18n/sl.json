@@ -1,0 +1,77 @@
+{
+  "app": {
+    "title": "UNO Q Explorer",
+    "tagline": "Raziskuj ploščo Arduino UNO Q",
+    "source": "Vir podatkov: Arduino UNO Q User Manual, SKU ABX00162 / ABX00173, revizija 16"
+  },
+  "nav": {
+    "label": "Pogledi",
+    "top": "Zgornja stran",
+    "bottom": "Spodnja stran",
+    "compare": "Primerjava z UNO R3",
+    "learn": "Učni način"
+  },
+  "search": {
+    "label": "Iskanje pinov in funkcij",
+    "placeholder": "Išči: SPI, A0, PWM …"
+  },
+  "lang": {
+    "label": "Jezik strani",
+    "sl": "SL",
+    "en": "EN",
+    "slName": "slovenščina",
+    "enName": "angleščina"
+  },
+  "export": {
+    "label": "Izvozi"
+  },
+  "filters": {
+    "title": "Filtri",
+    "hint": "Izklopljena kategorija bo posivila svoje pine na plošči."
+  },
+  "parts": {
+    "title": "Komponente",
+    "empty": "Tukaj bo seznam delov plošče. Klik na del ga bo približal na plošči."
+  },
+  "board": {
+    "title": "Interaktivna plošča",
+    "altTop": "Ilustracija plošče Arduino UNO Q od zgoraj. USB-C in gumb POWER sta zgoraj, header JANALOG levo, JDIGITAL desno, LED matrika levo spodaj.",
+    "altBottom": "Ilustracija spodnje strani plošče Arduino UNO Q. Konektor B2 JMEDIA je zgoraj, B1 JMISC spodaj."
+  },
+  "toolbar": {
+    "label": "Orodja plošče",
+    "flip": "Obrni ploščo",
+    "labels": "Oznake pinov",
+    "paths": "Signalne poti",
+    "zoomIn": "Povečaj",
+    "zoomOut": "Pomanjšaj"
+  },
+  "details": {
+    "title": "Podrobnosti",
+    "empty": "Klikni del ali pin na plošči. Tukaj boš prebral, kaj dela."
+  },
+  "legend": {
+    "title": "Legenda",
+    "show": "Pokaži legendo",
+    "hide": "Skrij legendo"
+  },
+  "specs": {
+    "title": "Hitre specifikacije",
+    "empty": "Tukaj bodo glavni podatki o plošči in primerjava različic 2 GB / 16 GB in 4 GB / 32 GB."
+  },
+  "common": {
+    "comingSoon": "Na voljo v fazi {phase}"
+  },
+  "categories": {
+    "digital": { "name": "Digitalni pini / MCU 3,3 V", "short": "Digitalni" },
+    "analog": { "name": "Analogni pini", "short": "Analogni" },
+    "power": { "name": "Napajanje", "short": "Napajanje" },
+    "gnd": { "name": "Masa (GND)", "short": "GND" },
+    "other": { "name": "Ostalo (BOOT, IOREF, RESET, AREF)", "short": "Ostalo" },
+    "mipi-dsi": { "name": "MIPI-DSI (zaslon)", "short": "MIPI-DSI" },
+    "mipi-csi": { "name": "MIPI-CSI (kamera)", "short": "MIPI-CSI" },
+    "cci": { "name": "CCI / MCLK", "short": "CCI / MCLK" },
+    "soc-gpio": { "name": "SoC GPIO 1,8 V", "short": "SoC GPIO" },
+    "audio": { "name": "Avdio", "short": "Avdio" }
+  }
+}

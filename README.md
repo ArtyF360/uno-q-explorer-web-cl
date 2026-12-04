@@ -1,2 +1,32 @@
-# uno-q-explorer-web-cl
-Arduino UNO Q interactive web site
+# UNO Q Explorer
+
+Interaktivna spletna stran, na kateri otrok raziskuje ploščo **Arduino UNO Q**: klikne del ali pin in dobi
+preprosto razlago, tehnične podatke in primer kode. Besedila so v slovenščini in angleščini.
+
+Vsi tehnični podatki prihajajo iz _Arduino UNO Q User Manual_ (SKU ABX00162 / ABX00173, revizija 16).
+
+## Razvoj
+
+Potrebuješ Node.js 20 ali novejši.
+
+```bash
+npm install
+npm run dev        # razvojni strežnik na http://localhost:5173/uno-q-explorer-web-cl/
+npm run verify     # lint, svelte-check, unit testi, build, e2e testi
+```
+
+Za e2e teste na svojem računalniku najprej namesti brskalnik: `npx playwright install chromium`.
+
+## Struktura
+
+- `src/` – aplikacija (Svelte 5 + Vite + TypeScript)
+- `reference/` – izvorno gradivo (predajni opis, datasheet, fotografiji, izvirna SVG-ja); ni del objavljene strani
+- `tests/` – unit (Vitest) in e2e (Playwright) testi
+- `docs/` – [roadmap](docs/ROADMAP.md), [napredek](docs/PROGRESS.md), [odločitve](docs/DECISIONS.md),
+  [znane težave](docs/KNOWN-ISSUES.md)
+
+## Objava
+
+Ob vsakem pushu na `main` GitHub Actions zgradi stran in jo objavi na GitHub Pages
+(`https://artyf360.github.io/uno-q-explorer-web-cl/`). V nastavitvah repozitorija mora biti pod _Pages_
+izbran vir _GitHub Actions_.

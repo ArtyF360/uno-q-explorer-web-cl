@@ -1,0 +1,21 @@
+{
+  "$comment": "Kategorije pinov in njihove barve (predajni opis, »Barve kategorij«). Imena so v src/i18n/*.json pod categories.<id>.",
+  "pinCategories": [
+    { "id": "digital", "color": "#C2540A" },
+    { "id": "analog", "color": "#0B7A55" },
+    { "id": "power", "color": "#C62828" },
+    { "id": "gnd", "color": "#1F2933" },
+    { "id": "other", "color": "#5F6B76" },
+    { "id": "mipi-dsi", "color": "#2E6FD8" },
+    { "id": "mipi-csi", "color": "#0E9AA7" },
+    { "id": "cci", "color": "#E9A93A" },
+    { "id": "soc-gpio", "color": "#7B4FC9" },
+    { "id": "audio", "color": "#1FA47A" }
+  ],
+  "partCategories": [
+    { "id": "mpu", "colorOf": "soc-gpio" },
+    { "id": "mcu", "colorOf": "digital" },
+    { "id": "power", "colorOf": "power" },
+    { "id": "other", "colorOf": "other" }
+  ]
+}

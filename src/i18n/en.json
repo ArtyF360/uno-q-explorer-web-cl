@@ -1,0 +1,77 @@
+{
+  "app": {
+    "title": "UNO Q Explorer",
+    "tagline": "Explore the Arduino UNO Q board",
+    "source": "Data source: Arduino UNO Q User Manual, SKU ABX00162 / ABX00173, revision 16"
+  },
+  "nav": {
+    "label": "Views",
+    "top": "Top side",
+    "bottom": "Bottom side",
+    "compare": "Compare with UNO R3",
+    "learn": "Learning mode"
+  },
+  "search": {
+    "label": "Search pins and functions",
+    "placeholder": "Search: SPI, A0, PWM …"
+  },
+  "lang": {
+    "label": "Page language",
+    "sl": "SL",
+    "en": "EN",
+    "slName": "Slovenian",
+    "enName": "English"
+  },
+  "export": {
+    "label": "Export"
+  },
+  "filters": {
+    "title": "Filters",
+    "hint": "A category you switch off will grey out its pins on the board."
+  },
+  "parts": {
+    "title": "Components",
+    "empty": "The list of board parts will be here. Clicking a part will zoom to it on the board."
+  },
+  "board": {
+    "title": "Interactive board",
+    "altTop": "Illustration of the Arduino UNO Q board from the top. USB-C and the POWER button are at the top, the JANALOG header on the left, JDIGITAL on the right, the LED matrix at the bottom left.",
+    "altBottom": "Illustration of the bottom side of the Arduino UNO Q board. Connector B2 JMEDIA is at the top, B1 JMISC at the bottom."
+  },
+  "toolbar": {
+    "label": "Board tools",
+    "flip": "Flip board",
+    "labels": "Pin labels",
+    "paths": "Signal paths",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "details": {
+    "title": "Details",
+    "empty": "Click a part or a pin on the board. You will read what it does here."
+  },
+  "legend": {
+    "title": "Legend",
+    "show": "Show legend",
+    "hide": "Hide legend"
+  },
+  "specs": {
+    "title": "Quick specs",
+    "empty": "The main facts about the board and a comparison of the 2 GB / 16 GB and 4 GB / 32 GB versions will be here."
+  },
+  "common": {
+    "comingSoon": "Available in phase {phase}"
+  },
+  "categories": {
+    "digital": { "name": "Digital pins / MCU 3.3 V", "short": "Digital" },
+    "analog": { "name": "Analog pins", "short": "Analog" },
+    "power": { "name": "Power", "short": "Power" },
+    "gnd": { "name": "Ground (GND)", "short": "GND" },
+    "other": { "name": "Other (BOOT, IOREF, RESET, AREF)", "short": "Other" },
+    "mipi-dsi": { "name": "MIPI-DSI (display)", "short": "MIPI-DSI" },
+    "mipi-csi": { "name": "MIPI-CSI (camera)", "short": "MIPI-CSI" },
+    "cci": { "name": "CCI / MCLK", "short": "CCI / MCLK" },
+    "soc-gpio": { "name": "SoC GPIO 1.8 V", "short": "SoC GPIO" },
+    "audio": { "name": "Audio", "short": "Audio" }
+  }
+}

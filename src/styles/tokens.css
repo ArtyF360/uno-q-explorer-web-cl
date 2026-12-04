@@ -1,0 +1,43 @@
+/* UNO Q Explorer – design tokens (paleta iz predajnega opisa, poglavje »Vizualni slog«). */
+:root {
+  /* Ozadje strani */
+  --bg-top: #f8fbfd;
+  --bg-bottom: #dce8f0;
+  /* Notranjost okvirjev */
+  --frame-in-top: #ffffff;
+  --frame-in-bottom: #e2edf5;
+  /* Kovinski robovi */
+  --metal-light: #c4d3de;
+  --metal-dark: #587387;
+  /* Naslovne vrstice */
+  --tbar-from: #102d49;
+  --tbar-to: #287ca5;
+  /* HUD ožičenje v ozadju */
+  --hud-wire-from: #a5bdcd;
+  --hud-wire-to: #4e9db4;
+  /* Povezovalne linije do plošče */
+  --leader: #1e5f95;
+  /* Izmenične vrstice */
+  --zebra-a: #e2edf6;
+  --zebra-b: #f5f9fc;
+  /* Besedilo */
+  --text-heading: #163a63;
+  --text-body: #34495e;
+  --text-muted: #4d6175;
+  --focus: #1e5f95;
+
+  /* Barve kategorij (enake na obeh plakatih) */
+  --cat-digital: #c2540a;
+  --cat-analog: #0b7a55;
+  --cat-power: #c62828;
+  --cat-gnd: #1f2933;
+  --cat-other: #5f6b76;
+  --cat-mipi-dsi: #2e6fd8;
+  --cat-mipi-csi: #0e9aa7;
+  --cat-cci: #e9a93a;
+  --cat-soc-gpio: #7b4fc9;
+  --cat-audio: #1fa47a;
+
+  --font-heading: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}

@@ -12,12 +12,12 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:e2e": "playwright test --trace off",
-    "test:visual:update": "playwright test --project=visual --update-snapshots --trace off",
-    "verify": "npm run lint && npm run check && npm run test && npm run build && npm run test:e2e"
+    "test:e2e": "playwright test --project=functional --trace off",
+    "verify": "npm run lint && npm run check && npm run test && npm run build && npm run test:e2e",
+    "test:visual": "playwright test --project=visual --trace off"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

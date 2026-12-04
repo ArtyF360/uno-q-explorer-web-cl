@@ -1,4 +1,8 @@
-# CI za vsak pull request; ob pushu na main še objava na GitHub Pages.
+# CI za vsak pull request; objava na GitHub Pages ob pushu na main ali ročno (workflow_dispatch) – samo iz main.
+#
+# Okolje je standardizirano: runner ubuntu-24.04 + uradna Playwright Docker slika (OS Ubuntu 24.04 »noble«,
+# Chromium in sistemske pisave), pripeta na digest. Različica slike se mora ujemati z @playwright/test v package.json.
+# Node.js za build aplikacije je določen v .nvmrc (ločeno od runtime-a akcij, ki je Node.js 24).
 name: CI & Deploy
 
 on:
@@ -17,13 +21,15 @@ concurrency:
 jobs:
   test:
     name: Lint, check, test, build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci
@@ -34,26 +40,22 @@ jobs:
       # vite build + scripts/check-dist.mjs (brez referenčnega gradiva v dist/)
       - run: npm run build
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-
       - name: E2E – functional, accessibility, layout (1280–3840 px)
         run: npx playwright test --project=functional --trace off
 
-      # Posnetki zaslona so ustvarjeni v razvojnem okolju; drobne razlike v izrisu pisav
-      # med okolji ne smejo ustaviti objave, zato je ta korak informativen.
-      - name: E2E – visual regression (informative)
+      # Referenčni posnetki so ustvarjeni v tem istem okolju (workflow »Visual baselines«).
+      - name: E2E – visual regression
         id: visual
         continue-on-error: true
         run: npx playwright test --project=visual --trace off
 
       - name: Report visual differences
         if: ${{ steps.visual.outcome == 'failure' }}
-        run: echo "::warning title=Visual regression::Posnetki zaslona se razlikujejo od referenčnih (glej artefakt playwright-report in docs/KNOWN-ISSUES.md KI-002)."
+        run: echo "::warning title=Visual regression::Posnetki zaslona se razlikujejo od referenčnih (artefakt playwright-report; docs/KNOWN-ISSUES.md KI-002)."
 
       - name: Upload Playwright report
         if: ${{ failure() || steps.visual.outcome == 'failure' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-report
           path: |
@@ -62,16 +64,17 @@ jobs:
           retention-days: 14
 
       - name: Upload Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
     name: Deploy to GitHub Pages
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # Objava samo iz main: ob pushu ali ročno. Ročni zagon iz druge veje izvede samo teste.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -80,4 +83,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

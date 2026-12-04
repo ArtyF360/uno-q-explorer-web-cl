@@ -46,18 +46,13 @@ jobs:
       - name: E2E – functional, accessibility, layout (1280–3840 px)
         run: npx playwright test --project=functional --trace off
 
-      # Referenčni posnetki so ustvarjeni v tem istem okolju (workflow »Visual baselines«).
-      - name: E2E – visual regression
-        id: visual
-        continue-on-error: true
+      # Obvezno: referenčni posnetki so ustvarjeni v tem istem okolju (workflow »Visual baselines«).
+      # Ob razliki NE posodabljaj posnetkov samodejno – preveri artefakt playwright-report.
+      - name: E2E – visual regression (1280–3840 px)
         run: npx playwright test --project=visual --trace off
 
-      - name: Report visual differences
-        if: ${{ steps.visual.outcome == 'failure' }}
-        run: echo "::warning title=Visual regression::Posnetki zaslona se razlikujejo od referenčnih (artefakt playwright-report; docs/KNOWN-ISSUES.md KI-002)."
-
       - name: Upload Playwright report
-        if: ${{ failure() || steps.visual.outcome == 'failure' }}
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v6
         with:
           name: playwright-report

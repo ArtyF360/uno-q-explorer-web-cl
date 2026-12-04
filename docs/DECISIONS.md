@@ -56,8 +56,7 @@ in črta.
   `functional` (1440 × 900: delovanje, tipkovnica, axe WCAG 2.1 AA v SL in EN, postavitev pri 4 ločljivostih)
   in `visual` (posnetki zaslona: SL pri vseh 4 ločljivostih, EN pri 1280 × 720, kjer so besedila najbolj utesnjena).
 - Playwright pripet na 1.63.0, ker se ujema s Chromiumom v razvojnem okolju.
-- Posnetki so ustvarjeni v razvojnem okolju (Linux); v CI je vizualni korak informativen (ne ustavi objave),
-  ob razliki se poročilo naloži kot artefakt.
+- ~~Posnetki so ustvarjeni v razvojnem okolju (Linux); v CI je vizualni korak informativen.~~ Nadomeščeno z D-015 in D-017.
 
 ## D-010 · CI in objava
 
@@ -87,3 +86,66 @@ Postavitev ustreza žičnemu prikazu A že v fazi 0; gumbi, ki še ne delujejo, 
   37, 39, 41, 43, 45–52; GND so 26, 27, 35, 44, 58. Pini 20, 22, 24 (OPAMP1) imajo domeno _Analog_, ostali
   pini 1–25 _3,3 V MCU_. Napajanje: 53, 55 +3V3 (OUT); 54, 56 +5V_SYS (vhod ali izhod, OR prek Schottky diod);
   57 +1V8 (IN); 59 VCOIN (IN); 60 VBAT (OUT, rezervirano).
+
+## D-014 · Testi proti objavljeni strani (4. 12. 2026)
+
+`BASE_URL=https://artyf360.github.io/uno-q-explorer-web-cl/ npx playwright test` požene e2e nabor proti objavljeni
+strani brez lokalnega strežnika. Uporabljeno za preverjanje objave.
+
+## D-015 · Standardizirano CI okolje (potrjeno: Playwright Docker, 4. 12. 2026)
+
+- Runner `ubuntu-24.04` (ne `ubuntu-latest`) in kontejner z uradno sliko
+  `mcr.microsoft.com/playwright:v1.63.0-noble`, pripeto na digest
+  `sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27`.
+  Slika določa OS (Ubuntu 24.04), Chromium in sistemske pisave; pisave strani so lokalne (`@fontsource`, D-006).
+- Različica slike se mora ujemati z `@playwright/test` (pripet na 1.63.0). Nadgradnja Playwrighta = nova slika +
+  nov digest + novi referenčni posnetki v istem PR-ju.
+- Node.js za build je ločen od runtime-a akcij: `.nvmrc` = 22 (LTS), `setup-node` ga namesti v kontejnerju;
+  akcije same tečejo na Node.js 24 (D-016).
+- Razlog: v PR #1 in #2 so posnetki, ustvarjeni v razvojnem okolju, na `ubuntu-latest` deterministično odstopali
+  za ~2 % pikslov (izris pisav). Isto okolje za ustvarjanje in preverjanje odpravi ta vir razlik.
+
+## D-016 · Različice GitHub Actions (4. 12. 2026)
+
+Preverjeno v uradnih `action.yml` na teh oznakah (vse `runs.using: node24`):
+
+| Akcija                          | Izbrana | Opomba                                                                                                                                  |
+| ------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions/checkout`              | `v6`    | `node24`; zadnja je `v7.0.1` (ESM selitev) – zaradi stabilnosti ostajamo na v6                                                          |
+| `actions/setup-node`            | `v6`    | `node24`; v6 omeji samodejni cache na npm (uporabljamo izrecni `cache: npm`); zadnja v6: `v6.5.0`; `v7` (dec. 2026) je novejša, a sveža |
+| `actions/upload-artifact`       | `v6`    | `node24` (v6.0.0 izrecno), zahteva runner ≥ 2.327.1 (GitHub runnerji to izpolnjujejo)                                                   |
+| `actions/upload-pages-artifact` | `v5`    | sestavljena akcija; interno `actions/upload-artifact@v7.0.0` (pripeto na SHA)                                                           |
+| `actions/deploy-pages`          | `v5`    | `node24` (v5.0.0: »Update Node.js version to 24.x«)                                                                                     |
+
+Najnovejše major različice (checkout v7, setup-node v7, upload-artifact v7) so bile izpuščene namenoma:
+v6 je preverjena, stabilna in že na Node.js 24. Nadgradnjo na v7 obravnavamo ločeno, ko bo potrebna.
+
+## D-017 · Referenčni posnetki zaslona nastajajo samo ročno v CI (potrjeno, 4. 12. 2026)
+
+- Workflow `Visual baselines` se sproži **samo ročno**: z oznako `update-visual-baselines` na pull requestu
+  ali z _Run workflow_ (`workflow_dispatch`) na izbrani veji; na `main` se ne izvede.
+- Najprej primerja z obstoječimi posnetki in naloži artefakt `visual-diff` (pričakovano / dejansko / razlika) ter
+  povzetek razlik; šele nato ustvari nove posnetke in jih commita na vejo PR-ja. Pregled poteka v PR-ju.
+- Nikoli samodejno ob neuspelem testu: CI & Deploy posnetkov ne posodablja.
+- Commit z žetonom `GITHUB_TOKEN` ne sproži novega CI; CI se zažene ob naslednjem pushu na vejo.
+- Ko so posnetki potrjeni, je vizualni korak v CI obvezen. Lokalno (`npm run test:visual`) je informativen,
+  ker razvojno okolje ni enako CI sliki; `npm run verify` zato poganja samo funkcionalne e2e teste.
+
+## D-018 · Ročna objava samo iz `main`
+
+`workflow_dispatch` na CI & Deploy: ročni zagon iz `main` zgradi, testira in objavi; ročni zagon iz druge veje
+izvede samo teste (objava je pogojena z `github.ref == 'refs/heads/main'`).
+
+## D-019 · Kontejner z `--init`
+
+Kontejner CI teče z `options: --init` (tini). Brez njega strežnik `vite preview` iz prvega zagona Playwrighta ostane
+kot zombi proces, Vite 8 pa ob naslednjem zagonu javi »Found another Vite preview process« in se ne zažene –
+vizualni korak takrat ni primerjal nobenega posnetka (odkrito v dnevniku CI pri PR #3).
+
+## D-020 · Prvi referenčni posnetki iz CI (4. 12. 2026)
+
+Posnetki iz razvojnega okolja so bili v PR #3 zamenjani s posnetki iz CI (workflow »Visual baselines«, commit
+`a82ac88`). Pregled razlik pred potrditvijo (staro proti novemu): postavitev, ilustracija plošče, barve in okvirji so
+enaki; razlike so samo v izrisu besedila (glajenje robov, CI izriše črke za malenkost širše) in v neopaznih
+odtenkih prelivov (delta ≤ 8 od 255). Večjih razlik (delta > 64) je 1,7–2,1 % pikslov, vse na črkah.
+Od tega commita je vizualni korak v CI obvezen.

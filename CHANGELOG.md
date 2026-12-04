@@ -4,6 +4,16 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+### Infrastruktura (PR #3)
+
+- CI v uradni Playwright Docker sliki `v1.63.0-noble` (pripeta na digest) na `ubuntu-24.04`, z `--init`.
+- Akcije na Node.js 24: checkout@v6, setup-node@v6, upload-artifact@v6, upload-pages-artifact@v5, deploy-pages@v5.
+- Node.js za build v `.nvmrc` (22).
+- Ročna objava (`workflow_dispatch`) samo iz `main`.
+- Workflow »Visual baselines«: ročno ustvarjanje referenčnih posnetkov v CI s pregledom razlik v PR-ju.
+- Referenčni posnetki iz CI; vizualni korak v CI je obvezen.
+- `npm run verify` poganja funkcionalne e2e teste; `npm run test:visual` je lokalno informativen.
+
 ### Dodano
 
 - `BASE_URL` za Playwright: e2e testi lahko tečejo proti objavljeni strani.

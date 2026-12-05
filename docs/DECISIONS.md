@@ -233,3 +233,13 @@ opisu) se zato ob prvi izbiri zloži; ko jo otrok sam odpre ali zapre, ostane ta
 - Fotografija odloča samo o legi: proizvajalca pomnilnika, ki se vidi na fotografiji, ne navajamo.
 - Tuljava 3R3 je na ilustraciji, datasheet je ne opisuje: samo najkrajši opis, brez strani in brez vrednosti (KI-012).
 - Zavihek brez podatkov se ne prikaže (npr. Električno pri delu brez električnih podatkov); zavihek Koda pride v fazi 3.
+
+## D-030 · Referenčni posnetki faze 1 (5. 12. 2026)
+
+Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred potrditvijo (staro proti novemu):
+
+- Ilustracija plošče in HUD okvirji so **piksel za pikslom enaki** (0 različnih pikslov v območju plošče).
+- Razlike (≈ 10 % pikslov pri vseh petih preglednih posnetkih) so samo v pričakovanih spremembah faze 1: seznam
+  komponent, omogočena gumba Oznake pinov in ±, prikaz povečave, odstranjeno besedilo »Na voljo v fazi 1« v podrobnostih.
+- Nova posnetka: `hotspots-outline-1280x720-sl` (vse vroče točke se vidno pokrivajo s pini, konektorji, čipi in
+  luknjami) in `selected-d13-1920x1080-sl` (izbran D13, obroba SPI2, oznake, zavihek Povezano).

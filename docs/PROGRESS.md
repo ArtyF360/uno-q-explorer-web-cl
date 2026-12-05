@@ -16,7 +16,8 @@
 - **Testi:** 39 unit (podatki, pravila točnosti, geometrija, navigacija), 31 functional e2e (+ 18 novih: interakcije,
   tipkovnica, axe v izbranem stanju, sinhronizacija pri povečavi, kolesčku, premiku in velikosti okna 1280 × 720 …
   3840 × 2160 z vzorčenjem pikslov), 2 nova vizualna posnetka (obrobe vročih točk, izbran D13).
-- `npm run verify` zelen. Vizualne referenčne posnetke ustvari workflow »Visual baselines« na PR-ju (KI-011).
+- `npm run verify` zelen. Prvi CI na PR #4: vse zeleno razen pričakovanega vizualnega odstopanja; novi referenčni
+  posnetki iz workflowa »Visual baselines«, razlike pregledane – ilustracija nespremenjena (D-030).
 
 ## Infrastruktura pred fazo 1 – PR #3 (4. 12. 2026)
 

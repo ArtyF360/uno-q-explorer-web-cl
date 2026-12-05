@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -28,6 +29,26 @@ describe('board.json – datasheet reference', () => {
     expect(ds.pages).toBe(DATASHEET_PAGES);
     const sha = createHash('sha256').update(readFileSync(ds.file)).digest('hex');
     expect(sha).toBe(ds.sha256);
+  });
+
+  it('reference link points to the same file at a fixed Git commit', () => {
+    const ds = board.meta.datasheet;
+    const m = /^https:\/\/github\.com\/ArtyF360\/uno-q-explorer-web-cl\/blob\/([0-9a-f]{40})\/(.+)$/.exec(
+      ds.referenceUrl,
+    );
+    expect(m, ds.referenceUrl).not.toBeNull();
+    expect(m![2]).toBe(ds.file);
+    // V polnem klonu preverimo še vsebino na tem commitu (CI klonira plitvo – takrat commita ni in preskočimo).
+    let blob: Buffer | null;
+    try {
+      blob = execFileSync('git', ['show', `${m![1]}:${ds.file}`], {
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+    } catch {
+      blob = null;
+    }
+    if (blob) expect(createHash('sha256').update(blob).digest('hex')).toBe(ds.sha256);
   });
 });
 

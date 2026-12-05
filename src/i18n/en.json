@@ -81,7 +81,9 @@
     "headerPins": "Connector pins",
     "relatedParts": "Related parts",
     "noPosition": "The datasheet does not mark where this pin sits on the board.",
-    "features": "What it does"
+    "features": "What it does",
+    "reference": "Reference copy PDF (rev. {rev})",
+    "referenceAria": "Open the immutable reference copy of the datasheet, revision {rev}, on GitHub (new window); the information is on page {page}"
   },
   "legend": {
     "title": "Legend",

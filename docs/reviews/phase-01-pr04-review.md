@@ -119,3 +119,32 @@ uvaja izmišljene vrednosti; pravilo projekta o manjkajočih podatkih je ustrezn
 P3-A11Y-006 sta odpravljena, P2-ARCH-005 je delno narejen (`supply`) in načrtovan za fazo 4. Pri PR #3 so odpravljene vse
 ugotovitve, vključno s P2/P3 (`docs/reviews/infra-pr03-review.md`); najpomembnejša je bila P2-INFRA-002, ker je bil
 `pipefail` v kontejnerju dejansko izključen.
+
+## Ponovni pregled (Independent Review #2, 5. 12. 2026)
+
+- **Ocena pregledovalca:** pogojna odobritev. Vse tri P1 ugotovitve so potrjeno odpravljene, odložitev P2-ARCH-005 v
+  fazo 4 je sprejeta.
+- **P2-DATA-004 – delno odpravljen:** pregledovalec je predlagal še povezavo na referenčni PDF rev. 16 prek nespremenljivega
+  Git commit URL-ja, če to dovoljuje objava dokumenta, in brez PDF-ja v buildu.
+
+### P2-DATA-004 (dopolnitev) · FIXED
+
+- `meta.datasheet.referenceUrl` = `https://github.com/ArtyF360/uno-q-explorer-web-cl/blob/35a1954880c740bc81630c00f55eadccada27544/reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf`.
+  Commit `35a1954` je merge PR #3 na `main`. Datoteka je na tem commitu bajt za bajtom enaka (sha256 `93908da8…667f`).
+- Podrobnosti imajo pod povezavo »Datasheet rev. 16, stran N« še drugo povezavo »Referenčna kopija PDF (rev. 16)«.
+  Prikazovalnik PDF na GitHubu ne podpira `#page=N`, zato `aria-label` pove stran.
+- Unit test preveri obliko URL-ja (polni 40-mestni SHA, pot = `meta.file`). V polnem klonu preveri še sha256 datoteke na
+  tem commitu; CI klonira plitvo, takrat ta del preskoči. E2e test preveri besedilo in `href`.
+- PDF ni v buildu (`check-dist` OK); stran nanj samo povezuje.
+- **Dovoljenje za objavo:** povezava kaže na datoteko, ki jo je uporabnik že objavil v javnem repozitoriju. Gre za uradni
+  dokument, ki ga Arduino javno objavlja na `docs.arduino.cc`. Licenčnih pogojev PDF-ja nisem mogel preveriti. Če objava
+  kopije v repozitoriju ni dovoljena, je treba odstraniti povezavo **in** datoteko (zapisano v D-035, potrditev uporabnika).
+
+### Uskladitev po združitvi PR #3
+
+1. Veja faze 1 je usklajena z `main` (merge `origin/main`).
+2. Osnova PR #4 je preusmerjena na `main`.
+3. Diff `main…claude/phase-1-top-side` vsebuje samo spremembe faze 1: aplikacija, podatki, prevodi, testi, posnetki,
+   `scripts/check-datasheet.mjs`, `package.json` (skript `check:datasheet`) in dokumentacija. Ni workflowov, `.nvmrc`
+   ali drugih infrastrukturnih datotek.
+4. Lokalno po dopolnitvi: `npm run verify` zelen – **44 unit**, **34 functional e2e**.

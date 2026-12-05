@@ -1,5 +1,12 @@
 # Napredek
 
+## Ponovni neodvisni pregled in združitev PR #3 (5. 12. 2026)
+
+- Pregled #2: PR #3 APPROVE WITH NOTES (2 nova neblokirajoča predloga → KI-015, KI-016); PR #4 pogojna odobritev.
+- **PR #3 združen v `main`** po dovoljenju uporabnika (merge `35a1954`, zadnji commit `762f0ad` zelen).
+- Veja faze 1 usklajena z `main`, osnova PR #4 preusmerjena na `main`, diff vsebuje samo fazo 1.
+- P2-DATA-004 dopolnjen: povezava na referenčni PDF rev. 16 na nespremenljivem commitu.
+
 ## Neodvisni pregled PR #3 in PR #4 (5. 12. 2026)
 
 - PR #3: 5 ugotovitev, vse **FIXED** (`docs/reviews/infra-pr03-review.md`, D-031, D-032).

@@ -312,3 +312,6 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Povezava v vmesniku se glasi »Datasheet rev. 16, stran N«; `aria-label` tudi navaja revizijo. Če uradni URL nekoč
   vrne novo revizijo, `check:datasheet` to zazna; takrat preverimo strani in podatke ter posodobimo `board.json`.
   Referenčna kopija ne gre v build (pravilo projekta), zato je ne gostimo sami.
+- Dopolnitev po drugem pregledu: druga povezava »Referenčna kopija PDF (rev. 16)« kaže na datoteko v repozitoriju na
+  nespremenljivem commitu (`meta.datasheet.referenceUrl`, commit `35a1954`). Predpostavka je, da je objava kopije v
+  javnem repozitoriju dovoljena (dokument Arduino javno objavlja). Če ni, je treba odstraniti povezavo in datoteko.

@@ -81,7 +81,9 @@
     "headerPins": "Pini konektorja",
     "relatedParts": "Povezani deli",
     "noPosition": "Lega tega pina na plošči v datasheetu ni označena.",
-    "features": "Kaj zna"
+    "features": "Kaj zna",
+    "reference": "Referenčna kopija PDF (rev. {rev})",
+    "referenceAria": "Odpri nespremenljivo referenčno kopijo datasheeta, revizija {rev}, na GitHubu (novo okno); podatek je na strani {page}"
   },
   "legend": {
     "title": "Legenda",

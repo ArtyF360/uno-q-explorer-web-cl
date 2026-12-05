@@ -81,6 +81,8 @@ export interface Board {
       revision: number;
       modified: string;
       url: string;
+      /** Nespremenljiva kopija rev. 16 v repozitoriju (Git commit URL); ne gre v build, samo povezava. */
+      referenceUrl: string;
       sku: string;
       file: string;
       pages: number;

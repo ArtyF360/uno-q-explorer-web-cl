@@ -47,6 +47,12 @@ test('clicking a pin shows its details and outlines the pins of its group', asyn
   await expect(link).toHaveText('Datasheet rev. 16, stran 28 ↗');
   await expect(link).toHaveAttribute('href', /ABX00162-ABX00173-datasheet\.pdf#page=28$/);
   await expect(link).toHaveAttribute('target', '_blank');
+  const ref = page.getByTestId('reference-link');
+  await expect(ref).toHaveText('Referenčna kopija PDF (rev. 16) ↗');
+  await expect(ref).toHaveAttribute(
+    'href',
+    /\/blob\/[0-9a-f]{40}\/reference\/datasheet\/ArduinoUNO-Q_datasheet_rev16\.pdf$/,
+  );
 });
 
 test('A0, A1 and D3 always show the 5 V warning; other pins do not', async ({ page }) => {

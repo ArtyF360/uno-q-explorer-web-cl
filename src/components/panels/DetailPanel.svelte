@@ -316,6 +316,16 @@
       >
         {t('details.datasheet', { page, rev: board.meta.datasheet.revision })} ↗
       </a>
+      <a
+        class="ds ref"
+        href={board.meta.datasheet.referenceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('details.referenceAria', { page, rev: board.meta.datasheet.revision })}
+        data-testid="reference-link"
+      >
+        {t('details.reference', { rev: board.meta.datasheet.revision })} ↗
+      </a>
     {/if}
   </div>
 {/if}
@@ -522,6 +532,11 @@
     box-shadow:
       inset 0 0 0 2px var(--focus),
       inset 3px 0 0 var(--cat);
+  }
+  .ds.ref {
+    margin-top: -0.25rem;
+    font-weight: 700;
+    color: var(--text-muted);
   }
   .ds {
     align-self: flex-start;

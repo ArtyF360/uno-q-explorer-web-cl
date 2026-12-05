@@ -17,6 +17,7 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
   pinih brez podatka, opozorilo 1,8 V tudi v oblačku, ločena vhod / izhod pri 5V_SYS (izhodni tok ni naveden),
   `supply` v `board.json`, sha256 revizije 16 in `npm run check:datasheet`, ARIA (vsi zavihki imajo panel, oblaček
   opisuje vročo točko), test tolerance omejen na JDIGITAL / JANALOG.
+- Povezava na referenčni PDF rev. 16 na nespremenljivem Git commitu (drugi pregled).
 
 ### Infrastruktura (PR #3)
 

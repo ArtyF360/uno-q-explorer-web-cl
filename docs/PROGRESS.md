@@ -17,6 +17,9 @@
 - Vizualni posnetek učnega načina se spremeni (zavihki pomoči, vrstica stanja) – nov samo iz workflowa »Visual
   baselines«. Učna vsebina, točkovanje, varnostna opozorila in tehnični podatki niso spremenjeni.
 - Odloženo (P3): KI-031 (pomočnik pri 1280 × 720 z drsenjem). Naslednji koraki (bloki B–D) čakajo na potrditev.
+- **Neodvisni pregled PR #10 (`f01e614`):** brez P0; P2-UX-001 in P2-A11Y-002 FIXED (odgovor z izbiro konča
+  prekrivanje, upravljanje fokusa); P1-SCOPE-001 (čip pina, desni zavihek) čaka potrditev lastnika.
+  `npm run verify` zelen – 98 unit, 83 functional e2e.
 
 ## Prilagodljiv delovni prostor – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 

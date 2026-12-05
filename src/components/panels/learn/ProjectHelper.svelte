@@ -4,7 +4,15 @@
   import { board, datasheetUrl, pinCategoryColor } from '../../../lib/board';
   import { advise, type Advice, type SensorVoltage } from '../../../lib/learn';
   import type { MarkTone, Pin, Selection } from '../../../lib/types';
-  import { boardContext, endOverlay, markAll, registerOwner, showOverlay, ui } from '../../../lib/ui.svelte';
+  import {
+    boardContext,
+    endOverlay,
+    focusAfterUpdate,
+    markAll,
+    registerOwner,
+    showOverlay,
+    ui,
+  } from '../../../lib/ui.svelte';
 
   /**
    * Pomočnik projekta: otrok izbere, kako senzor pošilja podatke, s kakšno napetostjo se napaja in s kakšno
@@ -65,6 +73,18 @@
     if (!ctx.active) showOverlay();
     ctx.select({ kind: 'pin', id: p.id });
     ui.assistTab = 'details';
+    // Panel pomočnika se skrije: fokus gre na zavihek Podrobnosti (ne na skriti čip).
+    focusAfterUpdate('assist-tab-details');
+  }
+
+  // Gumba se zamenjata na istem mestu; fokus ostane na gumbu, ki ga nadomesti.
+  function showOnBoard() {
+    showOverlay();
+    focusAfterUpdate('helper-back');
+  }
+  function backToActivity() {
+    endOverlay();
+    focusAfterUpdate('helper-show', 'assist-tab-helper');
   }
 
   /** Ponastavitev samo pomočnika: izbire se izbrišejo, prekrivanje se konča. */
@@ -150,11 +170,17 @@
 
   <div class="mp-actions">
     {#if ui.overlay === 'helper'}
-      <button type="button" class="mp-btn" data-testid="helper-back" onclick={endOverlay}>
+      <button
+        type="button"
+        class="mp-btn"
+        id="helper-back"
+        data-testid="helper-back"
+        onclick={backToActivity}
+      >
         {t('owner.back')}
       </button>
     {:else if advice?.connect && ui.mode === 'learn'}
-      <button type="button" class="mp-btn" data-testid="helper-show" onclick={showOverlay}>
+      <button type="button" class="mp-btn" id="helper-show" data-testid="helper-show" onclick={showOnBoard}>
         {t('learn.helper.show')}
       </button>
     {/if}

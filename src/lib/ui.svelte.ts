@@ -1,4 +1,4 @@
-import { untrack } from 'svelte';
+import { tick, untrack } from 'svelte';
 import type { Focus, MarkTone, Mode, Selection, Side } from './types';
 import { HOME, type View } from './geometry';
 import { homeSide, members, pinById, visibleOn } from './board';
@@ -215,6 +215,19 @@ export function setLearnTab(tab: Activity): void {
   transition(() => {
     ui.learnTab = tab;
     ui.overlay = null;
+  });
+}
+
+/**
+ * Fokus po dejanju, ki skrije ali zamenja aktivni gumb (npr. »Nazaj na dejavnost«): po posodobitvi DOM se premakne
+ * na prvi obstoječi element iz seznama id-jev, da ne pade na `body` (D-060, dostopnost s tipkovnico).
+ */
+export function focusAfterUpdate(...ids: string[]): void {
+  void tick().then(() => {
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.offsetParent !== null) return el.focus();
+    }
   });
 }
 

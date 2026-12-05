@@ -1,12 +1,18 @@
 <script lang="ts">
   import { t } from '../../i18n/index.svelte';
-  import { currentOwner, endOverlay, ui } from '../../lib/ui.svelte';
+  import { currentOwner, endOverlay, focusAfterUpdate, ui } from '../../lib/ui.svelte';
 
   /**
    * Vrstica pod ploščo v učnem načinu (D-060): kdo zdaj upravlja ploščo in ali klik na ploščo šteje kot odgovor.
    * Med prekrivanjem pomočnika je tu tudi »Nazaj na dejavnost« (vidno ne glede na zavihek desnega stolpca).
    */
   const owner = $derived(currentOwner());
+
+  // Gumb izgine: fokus gre na zavihek dejavnosti, ki spet upravlja ploščo.
+  function back() {
+    endOverlay();
+    focusAfterUpdate(`learn-tab-${ui.learnTab}`);
+  }
 </script>
 
 {#if ui.mode === 'learn'}
@@ -16,7 +22,7 @@
       {ui.picking ? t('owner.clickAnswer') : t('owner.clickInspect')}
     </p>
     {#if ui.overlay === 'helper'}
-      <button type="button" class="back" data-testid="owner-back" onclick={endOverlay}>
+      <button type="button" class="back" data-testid="owner-back" onclick={back}>
         {t('owner.back')}
       </button>
     {/if}

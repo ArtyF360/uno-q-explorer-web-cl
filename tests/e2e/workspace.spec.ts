@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import sl from '../../src/i18n/sl.json' with { type: 'json' };
 import en from '../../src/i18n/en.json' with { type: 'json' };
+import board from '../../src/data/board.json' with { type: 'json' };
 import { onSide, openApp, pick } from './helpers';
 
 /**
@@ -531,6 +532,58 @@ test.describe('board context ownership', () => {
     await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
     await expect(owner(page)).toHaveAttribute('data-picking', 'true');
     await page.locator('#pin-A4').click();
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 2 }));
+    expect(errors).toEqual([]);
+  });
+
+  test('a choice answer during the overlay hands the board back; keyboard focus never falls to the page', async ({
+    page,
+  }) => {
+    // Math.random = 0,5: 1. vprašanje SPI (klik), 2. vprašanje »linux« z izbiro odgovora.
+    await page.addInitScript(() => {
+      Math.random = () => 0.5;
+    });
+    const errors = await openApp(page, './#view=learn');
+    const question = page.getByTestId('quiz-question');
+    await page.getByTestId('quiz-start').click();
+    await expect(question).toHaveAttribute('data-question', 'spi');
+    await page.locator('#pin-D13').click();
+    await page.getByTestId('quiz-next').click();
+    await expect(question).toHaveAttribute('data-question', 'linux');
+    await chooseHelper(page, 'digital', '3v3', '3v3');
+
+    // »Pokaži na plošči« ↔ »Nazaj na dejavnost« se zamenjata na istem mestu; fokus ju sledi.
+    await page.getByTestId('helper-show').focus();
+    await page.keyboard.press('Enter');
+    await expect(owner(page)).toHaveAttribute('data-owner', 'helper');
+    await expect(page.getByTestId('helper-back')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.getByTestId('helper-show')).toBeFocused();
+
+    // Čip pina skrije pomočnika: fokus gre na zavihek Podrobnosti.
+    await page.locator('[data-testid=helper-signal] [data-pin-chip=D2]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('details-name')).toHaveText('D2');
+    await expect(page.getByRole('tab', { name: sl.details.title })).toBeFocused();
+
+    // »Nazaj na dejavnost« pod ploščo izgine: fokus gre na zavihek kviza.
+    await page.getByTestId('owner-back').focus();
+    await page.keyboard.press('Enter');
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.getByRole('tab', { name: sl.learn.tab.quiz })).toBeFocused();
+
+    // Odgovor z izbiro med prekrivanjem je dejanje kviza: kviz spet upravlja ploščo, točka šteje.
+    await helperTab(page).click();
+    await page.getByTestId('helper-show').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'helper');
+    const linux = board.quiz.find((x) => x.id === 'linux')!;
+    expect(linux.type).toBe('choice');
+    await page.locator(`[data-option="${(linux as { answer: number }).answer}"]`).click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.getByTestId('owner-back')).toHaveCount(0);
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await expect(page.getByTestId('quiz-feedback')).toHaveClass(/ok/);
     await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 2 }));
     expect(errors).toEqual([]);
   });

@@ -82,6 +82,8 @@
 
   function chooseOption(i: number) {
     if (!q || q.type !== 'choice' || solved) return;
+    // Odgovor je dejanje dejavnosti: med prekrivanjem pomočnika kviz spet prevzame ploščo (D-060).
+    ctx.claim();
     if (i === q.answer) {
       solved = true;
       if (!revealed) score++;

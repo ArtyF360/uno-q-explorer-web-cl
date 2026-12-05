@@ -13,7 +13,10 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
   »Pokaži na plošči«, »Nazaj na dejavnost« obnovi dejavnost. Med tem klik na ploščo ne šteje kot odgovor (KI-030).
 - Vrstica pod ploščo pove, kdo upravlja ploščo in ali je klik odgovor.
 - Protokol sodelovanja agentov (D-059).
-- Testi: 98 unit, 82 functional e2e (lastništvo, prekrivanje, povezave URL, nazaj / naprej, hitro zaporedje menjav).
+- Po neodvisnem pregledu: odgovor z izbiro med prekrivanjem vrne ploščo kvizu; fokus ostane na smiselnem elementu, ko
+  gumb ali panel izgine.
+- Testi: 98 unit, 83 functional e2e (lastništvo, prekrivanje, povezave URL, nazaj / naprej, hitro zaporedje menjav,
+  fokus s tipkovnico).
 
 ### Prilagodljiv delovni prostor
 

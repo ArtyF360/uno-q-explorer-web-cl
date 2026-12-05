@@ -681,3 +681,7 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
   odgovor.
 - **Zavrnjeno:** oznake po virih z združevanjem (enaki odtenki iz dveh virov zmedejo; izbire in pogleda ni mogoče
   združiti); samodejne oznake pomočnika, kadar dejavnost miruje (skrito pravilo).
+- **Neodvisni pregled PR #10** (`docs/reviews/learning-a-pr10-review.md`): odgovor z izbiro je dejanje dejavnosti in
+  konča prekrivanje (P2-UX-001); fokus po dejanjih, ki skrijejo aktivni gumb, se premakne na smiseln element –
+  zavihek Podrobnosti, zamenjani gumb ali zavihek dejavnosti (P2-A11Y-002). Čip pina in desni zavihek (P1-SCOPE-001)
+  čakata potrditev lastnika.

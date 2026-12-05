@@ -80,6 +80,21 @@ docs/        ROADMAP, PROGRESS, DECISIONS, KNOWN-ISSUES
   uspel. Pred potrditvijo preveri dejanske razlike (staro proti novemu) in jih opiši v PR-ju.
 - Vizualni korak v CI je obvezen. Objava na Pages: push na `main` ali ročno iz `main`.
 
+## Sodelovanje agentov (D-059)
+
+- Lastnik odobri sklope, združitve in izdaje; Claude Code implementira, testira, vodi dokumentacijo in pripravi PR;
+  ChatGPT raziskuje, pripravi specifikacije in prototipe ter neodvisno pregleda PR (s SHA pregledanega commita).
+- Pravila točnosti veljajo za vse agente: trditev o pinih, napetostih ali specifikacijah brez strani datasheeta je
+  hipoteza, ki jo pred spremembo preverim v PDF-ju.
+- Prednosti P0–P3 (P0 vključuje napačen varnostni podatek za otroka); ID `P1-SAFETY-002`, statusi FIXED / DEFERRED /
+  REJECTED. Pregled v PR-ju; datoteka v `docs/reviews/` samo pri ugotovitvah P0 / P1.
+- Veje `chatgpt/*` so samo referenca – nikoli se ne združijo neposredno; v kodo jih prenesem skozi `npm run verify`.
+  Ne spreminjam aktivne veje drugega agenta brez dogovora.
+- Predlog → ocena → potrditev obsega samo za nov sklop ali spremembo obsega; drugače velja D-036. En neodvisni pregled
+  na sklop.
+- Pred novo oznako D-/KI- preverim `main` in odprte PR-je. Dokumentacija in komunikacija prek GitHuba v slovenščini,
+  brez novih dokumentacijskih datotek.
+
 ## Potek dela
 
 - Razvoj na ločeni veji, nikoli neposredno na `main`. **Brez združitve v `main` brez izrecne potrditve uporabnika.**

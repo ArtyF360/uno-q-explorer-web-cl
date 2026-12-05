@@ -587,3 +587,58 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
   obstoječi posnetki se ne spremenijo.
 - **Za naslednji sklop zapisano, ne izvedeno:** ohranjanje stanja med zavihki učnega panela (KI-029) in pomočnik
   projekta v desnem območju kontekstne pomoči s skupnim kontekstom plošče (KI-030, ROADMAP).
+
+## D-059 · Protokol sodelovanja agentov (potrjeno, 5. 12. 2026)
+
+- Uporabnik je sprejel »AI Collaboration Protocol« (različica 1.0) s sedmimi dopolnitvami; ChatGPT se z njimi strinja.
+  Velja skupaj z D-036 (Lean AI Development), ki ostane nespremenjen. Pri neskladju veljajo obstoječa pravila projekta.
+- **Vloge:** lastnik projekta določa cilje in prednost, odobri sklope, velike arhitekturne odločitve, združitve in
+  izdaje. Claude Code je glavni izvajalec: arhitektura, implementacija odobrenih sklopov, lokalni testi in CI,
+  dokumentacija, pull requesti. ChatGPT: neodvisne raziskave, UX/UI in didaktična zasnova, funkcionalne specifikacije,
+  poskusni prototipi, neodvisni pregledi kode in PR-jev, iskanje odvisnosti in slepih peg.
+- **Skupni vir resnice:** `CLAUDE.md`, `reference/predajni-opis.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`,
+  `docs/PROGRESS.md`, `docs/KNOWN-ISSUES.md`, `docs/reviews/`, `CHANGELOG.md`. Brez podvojene dokumentacije. Predlogi,
+  ki čakajo potrditev, so lahko v GitHub Issues, ugotovitve pri implementaciji v komentarjih in pregledih PR-jev;
+  potrjene odločitve se prenesejo v obstoječe dokumente.
+- **Ločen razvoj:** nikoli neposredno na `main`; nikoli na aktivno vejo drugega agenta brez dogovora. Claude dela na
+  svojih vejah `claude/*`, ChatGPT na vejah `chatgpt/*` (samo odobreni prototipi). Vsak pregled navede SHA
+  pregledanega commita. Pred spremembo se znova preveri stanje repozitorija (tudi zasedene oznake D-/KI-). Brez
+  združitve brez izrecne potrditve lastnika.
+- **Potek predloga** (samo za nov sklop ali spremembo obsega): ChatGPT pripravi predlog → Claude oceni izvedljivost →
+  lastnik potrdi obseg → Claude izvede → testi in CI preverijo → ChatGPT neodvisno pregleda → Claude odpravi upravičene
+  ugotovitve → lastnik potrdi zaključek in združitev. Privzeto en neodvisni pregled na zaključen sklop, brez neskončnih
+  krogov pregledov.
+- **Predaja:** povezan issue ali PR, SHA commita, opravljeno delo, odprte ugotovitve, merila sprejemljivosti,
+  rezultati preverjanja – v opisu PR-ja in obstoječi dokumentaciji, brez novih obveznih datotek. Ob koncu sklopa
+  dokumentacija odraža dejansko stanje repozitorija; nova seja začne z branjem dokumentov in povezanega issueja ali
+  PR-ja, zgodovina klepeta je samo dopolnilo. Necommitane lokalne spremembe niso vidne drugemu agentu.
+- **Vzporedno delo:** raziskave, specifikacije in pregledi lahko tečejo hkrati z implementacijo; spremembe produkcijske
+  kode samo na ločenih vejah in z usklajenim obsegom.
+
+**Dopolnitve (sprejete vse):**
+
+1. **Pravila točnosti veljajo za vse agente.** Vsaka ugotovitev ali predlog o pinih, napetostih ali specifikacijah
+   navede stran datasheeta UNO Q rev 16 (za primerjavo z R3 stran datasheeta R3, D-053). Brez strani je samo hipoteza,
+   ki jo Claude pred spremembo preveri v PDF-ju. Raziskave iz drugih virov so dobrodošle za UX in didaktiko, ne pa za
+   podatke o plošči.
+2. **Prednosti P0–P3.** P0: kritična napaka varnosti, zaščite ali celovitosti podatkov – v tem projektu tudi napačen
+   varnostni podatek za otroka (npr. pin prikazan kot toleranten na 5 V, čeprav ni; manjkajoče opozorilo pri A0, A1
+   ali D3). P1: blokirajoča napaka delovanja ali meril sprejemljivosti. P2: neblokirajoča izboljšava delovanja,
+   testov, dostopnosti ali arhitekture. P3: manjša izboljšava ali prihodnja nadgradnja. Oblika ID-jev ostane
+   `P<n>-<PODROČJE>-<zap. št.>` (npr. `P1-SAFETY-002`), statusi **FIXED** / **DEFERRED** / **REJECTED** (z razlogom).
+   P2 / P3 se lahko odložijo v `KNOWN-ISSUES.md` (D-036).
+3. **Kraj pregleda in odziva.** ChatGPT pregled zapiše v komentar ali pregled PR-ja. Claude odgovori v PR-ju; datoteko
+   `docs/reviews/<sklop>-pr<NN>-review.md` (oblika kot obstoječi) ustvari samo, kadar pregled vsebuje ugotovitve P0
+   ali P1. Odložene točke gredo v `KNOWN-ISSUES.md`.
+4. **Prototipi na vejah `chatgpt/*` so samo referenca.** Ne združijo se neposredno ne v `main` ne v veje `claude/*`;
+   v produkcijsko kodo jih prenese Claude skozi `npm run verify` in teste. Referenčnih vizualnih posnetkov noben agent
+   ne commita ročno – ustvarja jih samo workflow »Visual baselines«.
+5. **Majhne stvari brez postopka.** Potek predloga velja samo za nov sklop ali spremembo obsega. Manjše tehnične
+   odločitve in popravki ostanejo po D-036 brez predloga in vmesnih potrditev.
+6. **Jezik.** Projektna dokumentacija, issueji s predlogi, pregledi in odzivi ter druga komunikacija prek GitHuba so
+   v slovenščini.
+7. **Zapis protokola.** Protokol je zapisan samo v tej odločitvi; `CLAUDE.md` ima kratek razdelek s kazalom nanjo.
+   Brez novih dokumentacijskih datotek.
+
+- **Avtonomija:** protokol ne dovoljuje samodejne združitve, izdaje ali širitve obsega projekta.
+- **Posledice:** brez sprememb aplikacije, testov ali infrastrukture.

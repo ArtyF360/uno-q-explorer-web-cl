@@ -101,3 +101,17 @@ export async function zoomLevel(page: Page) {
     return m ? Number(m[1]) : 1;
   });
 }
+
+/** Prikaže želeno stran plošče (gumb za obrat), če ni že prikazana. */
+export async function onSide(page: Page, side: 'top' | 'bottom') {
+  if ((await page.getByTestId('hotspots').getAttribute('data-side')) !== side) {
+    await page.getByTestId('flip').click();
+    await expect(page.getByTestId('hotspots')).toHaveAttribute('data-side', side);
+  }
+}
+
+/** Izbira s tipkovnico (fokus + Enter) – deluje tudi, kadar del delno prekrivajo pini. */
+export async function pick(page: Page, id: string) {
+  await page.locator(`#${id}`).focus();
+  await page.keyboard.press('Enter');
+}

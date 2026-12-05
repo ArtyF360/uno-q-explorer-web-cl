@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import board from '../../src/data/board.json' with { type: 'json' };
-import { openApp } from './helpers';
+import { onSide, openApp, pick } from './helpers';
 
 /** Faza 4: primerjava z UNO R3, kviz, vodeni ogled, pomočnik projekta. */
 test.use({ reducedMotion: 'reduce' });
@@ -26,19 +26,6 @@ const FIND: Record<string, { id: string; side: 'top' | 'bottom' }> = {
   matrix: { id: 'part-led-matrix', side: 'top' },
   camera: { id: 'part-jmedia', side: 'bottom' },
 };
-
-async function onSide(page: Page, side: 'top' | 'bottom') {
-  if ((await page.getByTestId('hotspots').getAttribute('data-side')) !== side) {
-    await page.getByTestId('flip').click();
-    await expect(page.getByTestId('hotspots')).toHaveAttribute('data-side', side);
-  }
-}
-
-/** Izbira s tipkovnico (fokus + Enter) – deluje tudi, kadar del delno prekrivajo pini. */
-async function pick(page: Page, id: string) {
-  await page.locator(`#${id}`).focus();
-  await page.keyboard.press('Enter');
-}
 
 test('comparison with UNO R3 marks compatible and extra parts and explains the 5 V pins', async ({
   page,

@@ -39,3 +39,21 @@ test('selected pin 1920x1080 sl', async ({ page }) => {
   await page.mouse.move(1, 1);
   await expect(page).toHaveScreenshot('selected-d13-1920x1080-sl.png', { fullPage: true });
 });
+
+// Prilagodljiv delovni prostor (D-057): učni način (plošča · učni panel · Podrobnosti) z rešenim prvim vprašanjem
+// kviza – oznaka na plošči, odziv in Podrobnosti. Vrstni red vprašanj je določen (Math.random ≈ 1 ne premeša nič).
+test('learning mode 1280x720 sl', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.addInitScript(() => {
+    localStorage.setItem('unoq.lang', 'sl');
+    Math.random = () => 0.9999;
+  });
+  await page.goto('./#view=learn');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByTestId('board-top')).toBeVisible();
+  await page.getByTestId('quiz-start').click();
+  await page.locator('#pin-D13').click();
+  await expect(page.getByTestId('quiz-feedback')).toBeVisible();
+  await page.mouse.move(1, 1);
+  await expect(page).toHaveScreenshot('learning-1280x720-sl.png', { fullPage: true });
+});

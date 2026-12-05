@@ -4,7 +4,8 @@
   import HudFrame from './components/hud/HudFrame.svelte';
   import BoardStage from './components/board/BoardStage.svelte';
   import PartList from './components/panels/PartList.svelte';
-  import DetailPanel from './components/panels/DetailPanel.svelte';
+  import AssistPanel from './components/panels/AssistPanel.svelte';
+  import OwnerStatus from './components/board/OwnerStatus.svelte';
   import SpecsStrip from './components/panels/SpecsStrip.svelte';
   import ComparePanel from './components/panels/ComparePanel.svelte';
   import LearnPanel from './components/panels/LearnPanel.svelte';
@@ -74,11 +75,13 @@
   }
 
   let legendOpen = $state(true);
-  // Ob prvi izbiri se legenda zloži, da imajo podrobnosti prostor (pri vseh ciljnih ločljivostih 16 : 9
-  // je razmerje enako). Ko jo uporabnik sam odpre ali zapre, se to ne zgodi več.
+  // Ob prvi izbiri ali ob odprtju pomočnika projekta se legenda zloži, da imajo podrobnosti oziroma pomočnik
+  // prostor (pri vseh ciljnih ločljivostih 16 : 9 je razmerje enako). Ko jo uporabnik sam odpre ali zapre,
+  // se to ne zgodi več.
   let legendTouched = false;
   $effect(() => {
-    if (ui.selected && !legendTouched) legendOpen = false;
+    const helperOpen = layout === 'learn' && ui.assistTab === 'helper';
+    if ((ui.selected || helperOpen) && !legendTouched) legendOpen = false;
   });
 </script>
 
@@ -103,17 +106,19 @@
         {:else if slot === 'board'}
           <HudFrame id="board" title={t('board.title')} icon="board" cat="var(--cat-mipi-dsi)" class="col">
             <BoardStage />
+            <OwnerStatus />
           </HudFrame>
         {:else}
           <div class="right col">
+            <!-- Učni način: kontekstna pomoč (Podrobnosti · Pomočnik projekta), D-060. -->
             <HudFrame
               id="details"
-              title={t('details.title')}
+              title={t(layout === 'learn' ? 'assist.title' : 'details.title')}
               icon="info"
               cat="var(--cat-soc-gpio)"
               class="grow"
             >
-              <DetailPanel />
+              <AssistPanel tabs={layout === 'learn'} />
             </HudFrame>
 
             <HudFrame id="legend" title={t('legend.title')} icon="legend" cat="var(--cat-other)">

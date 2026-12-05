@@ -1,23 +1,16 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
   import { i18n, t } from '../../../i18n/index.svelte';
   import { board, datasheetUrl, homeSide, partById, pinById } from '../../../lib/board';
   import { QUIZ_LENGTH, accepts, answersOf, shuffled } from '../../../lib/learn';
   import type { QuizQuestion, Selection } from '../../../lib/types';
-  import {
-    fitBoard,
-    frameItems,
-    markAll,
-    select,
-    setPickListener,
-    showSide,
-    ui,
-  } from '../../../lib/ui.svelte';
+  import { boardContext, markAll, registerOwner, ui } from '../../../lib/ui.svelte';
 
   /**
    * Kviz: vprašanja »Kje je …?« (klik na ploščo) in vprašanja z izbiro. Po dveh napačnih poskusih
    * lahko otrok pokaže odgovor; točko dobi samo za odgovor brez pomoči.
+   * Ploščo spreminja samo prek konteksta lastnika `quiz` (D-060): ko kviz ni lastnik, se plošče ne dotakne.
    */
+  const ctx = boardContext('quiz');
   let questions = $state<QuizQuestion[]>([]);
   let index = $state(0);
   let score = $state(0);
@@ -37,6 +30,7 @@
   }
 
   function start() {
+    ctx.claim();
     questions = shuffled(board.quiz).slice(0, QUIZ_LENGTH);
     index = 0;
     score = 0;
@@ -50,10 +44,25 @@
     revealed = false;
     feedback = null;
     picked = null;
-    ui.marks = {};
-    select(null);
-    fitBoard();
-    setPickListener(questions[index]?.type === 'find' ? onPick : null);
+    ctx.marks({});
+    ctx.select(null);
+    ctx.fit();
+    ctx.listen(questions[index]?.type === 'find' ? onPick : null);
+  }
+
+  /** Ponastavitev samo te dejavnosti: kviz se vrne na začetek, točke in vprašanja se izbrišejo. */
+  function reset() {
+    ctx.claim();
+    questions = [];
+    index = 0;
+    score = 0;
+    wrong = 0;
+    solved = false;
+    revealed = false;
+    feedback = null;
+    picked = null;
+    finished = false;
+    ctx.clear();
   }
 
   function onPick(sel: Selection) {
@@ -63,8 +72,8 @@
       if (!revealed) score++;
       picked = sel;
       feedback = { ok: true, text: t('learn.quiz.correctItem', { name: nameOf(sel) }) };
-      ui.marks = markAll([sel], 'ok');
-      setPickListener(null);
+      ctx.marks(markAll([sel], 'ok'));
+      ctx.listen(null);
     } else {
       wrong++;
       feedback = { ok: false, text: t('learn.quiz.wrongItem', { name: nameOf(sel) }) };
@@ -85,6 +94,7 @@
 
   function reveal() {
     if (!q) return;
+    ctx.claim();
     revealed = true;
     if (q.type === 'choice') {
       solved = true;
@@ -99,42 +109,40 @@
   function showAnswers(question: QuizQuestion) {
     const answers = answersOf(question);
     // Če ni nobenega odgovora na prikazani strani, obrni ploščo (npr. STM32U585 je spodaj).
-    if (!answers.some((a) => homeSide(a) === ui.side) && answers[0]) showSide(homeSide(answers[0]));
-    ui.marks = markAll(answers, 'hint');
-    frameItems(answers);
+    if (!answers.some((a) => homeSide(a) === ui.side) && answers[0]) ctx.side(homeSide(answers[0]));
+    ctx.marks(markAll(answers, 'hint'));
+    ctx.frame(answers);
   }
 
   function next() {
+    ctx.claim();
     if (index + 1 >= questions.length) {
       finished = true;
-      ui.marks = {};
-      setPickListener(null);
+      ctx.marks({});
+      ctx.listen(null);
       return;
     }
     index++;
     ask();
   }
 
-  $effect(() => () => setPickListener(null));
-
   /**
-   * Ob vrnitvi v učni način (D-057) kviz nadaljuje pri istem vprašanju: menjava načina je počistila izbiro,
-   * oznake in poslušalca klikov (D-052), zato tu spet postavimo stanje plošče; točke, napredek in odziv ostanejo.
+   * Obnova konteksta, ko kviz spet postane lastnik (vrnitev v učni način, menjava zavihka, konec prekrivanja;
+   * D-057, D-058, D-060). Točke, napredek in odziv ostanejo v stanju komponente; plošča se postavi znova:
    * - rešeno s klikom: kliknjeni element je spet označen in izbran (Podrobnosti), plošča na njegovi strani;
    * - pokazan odgovor: oznake pomoči, prava stran in okvir odgovorov kot po kliku »Pokaži odgovor«;
    * - nerešeno vprašanje »Kje je …?«: klik na ploščo spet šteje.
    */
-  $effect(() => {
-    if (ui.mode !== 'learn') return;
-    untrack(() => {
-      if (!q || finished || q.type !== 'find') return;
-      if (picked) {
-        ui.marks = markAll([picked], 'ok');
-        select(picked, 'board');
-      } else if (revealed) showAnswers(q);
-      if (!solved) setPickListener(onPick);
-    });
-  });
+  function restore() {
+    if (!q || finished || q.type !== 'find') return;
+    if (picked) {
+      ctx.marks(markAll([picked], 'ok'));
+      ctx.select(picked, 'board');
+    } else if (revealed) showAnswers(q);
+    if (!solved) ctx.listen(onPick);
+  }
+
+  $effect(() => registerOwner('quiz', { restore }));
 </script>
 
 <div class="mp" data-testid="quiz">
@@ -201,6 +209,9 @@
           {index + 1 >= questions.length ? t('learn.quiz.finish') : t('learn.quiz.next')}
         </button>
       {/if}
+      <button type="button" class="mp-btn secondary" data-testid="quiz-reset" onclick={reset}>
+        {t('learn.reset')}
+      </button>
     </div>
   {/if}
 </div>

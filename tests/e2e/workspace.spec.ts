@@ -73,6 +73,20 @@ for (const size of SIZES) {
       expect((await tabs.boundingBox())!.height).toBeLessThan(
         2 * (await page.getByRole('tab', { name: 'Kviz' }).boundingBox())!.height,
       );
+      // Kontekstna pomoč: zavihka v eni vrstici, vrstica stanja pod ploščo, pomočnik brez vodoravnega preliva.
+      const assist = page.getByRole('tablist', { name: 'Pomoč' });
+      expect((await assist.boundingBox())!.height).toBeLessThan(
+        2 * (await page.getByRole('tab', { name: 'Podrobnosti' }).boundingBox())!.height,
+      );
+      const owner = (await page.getByTestId('board-owner').boundingBox())!;
+      expect(owner.y).toBeGreaterThanOrEqual(img.y + img.height - 1);
+      expect(owner.y + owner.height).toBeLessThanOrEqual(size.height);
+      await page.getByRole('tab', { name: 'Pomočnik projekta' }).click();
+      await page.locator('[data-iface=i2c]').click();
+      await page.locator('[data-supply="3v3"]').click();
+      await page.locator('[data-signal="3v3"]').click();
+      const helper = page.locator('#assist-panel-helper');
+      expect(await helper.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
       await noOverflow(page);
     });
   });
@@ -125,16 +139,21 @@ test('returning to learning mode resumes the activity: tour step, quiz progress,
   await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
   await expect(page.getByTestId('details')).toBeVisible();
 
-  // Pomočnik: izbire ostanejo, oznake se ob vrnitvi spet pokažejo.
+  // Pomočnik: izbire ostanejo; menjava načina konča prekrivanje, ploščo spet upravlja ogled (D-060).
   await page.getByRole('tab', { name: 'Pomočnik projekta' }).click();
   await page.locator('[data-iface=analog]').click();
   await page.locator('[data-supply="3v3"]').click();
   await page.locator('[data-signal="3v3"]').click();
+  await page.getByTestId('helper-show').click();
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'ok');
   await page.getByTestId('view-compare').click();
   await expect(page.locator('#pin-A0')).not.toHaveAttribute('data-mark', 'ok');
   await page.getByTestId('view-learn').click();
   await expect(page.locator('[data-iface=analog]')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByTestId('board-owner')).toHaveAttribute('data-owner', 'tour');
+  await expect(page.locator('#pin-A0')).not.toHaveAttribute('data-mark', /.*/);
+  await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
+  await page.getByTestId('helper-show').click();
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'ok');
 
   // Kviz: napredek in točke ostanejo, vprašanje »Kje je …?« spet sprejme klik na ploščo.
@@ -351,4 +370,250 @@ test('without reduced motion the columns slide to the new layout', async ({ page
   await expect
     .poll(() => page.evaluate(() => document.querySelector('[data-slot]')!.getAnimations().length))
     .toBe(0);
+});
+
+/**
+ * Lastništvo konteksta plošče (D-060): ploščo upravlja natanko ena dejavnost; pomočnik jo prevzame samo na
+ * zahtevo (prekrivanje); neaktivne dejavnosti se plošče ne dotaknejo.
+ */
+test.describe('board context ownership', () => {
+  test.use({ reducedMotion: 'reduce' });
+  const q = sl.learn.quiz;
+  const owner = (page: Page) => page.getByTestId('board-owner');
+  const helperTab = (page: Page) => page.getByRole('tab', { name: sl.learn.tab.helper });
+  const chooseHelper = async (page: Page, iface: string, supply: string, signal: string) => {
+    await helperTab(page).click();
+    await page.locator(`[data-iface=${iface}]`).click();
+    await page.locator(`[data-supply="${supply}"]`).click();
+    await page.locator(`[data-signal="${signal}"]`).click();
+  };
+
+  test('switching activities keeps their state (KI-029); each activity resets on its own', async ({
+    page,
+  }) => {
+    await fixedQuiz(page);
+    const errors = await openApp(page, './#view=learn');
+    await page.getByTestId('quiz-start').click();
+    await page.locator('#pin-D13').click();
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+
+    // Ogled prevzame ploščo; oznaka kviza izgine.
+    await page.getByRole('tab', { name: sl.learn.tab.tour }).click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'tour');
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await page.getByTestId('tour-start').click();
+    await page.getByTestId('tour-next').click();
+
+    // Nazaj na kviz: isto vprašanje, točke, odziv, oznaka in izbira.
+    await page.getByRole('tab', { name: sl.learn.tab.quiz }).click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.getByTestId('quiz-question')).toHaveAttribute('data-question', 'spi');
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+    await expect(page.getByTestId('quiz-feedback')).toHaveText(fill(q.correctItem, { name: 'D13' }));
+    await expect(page.locator('#pin-D13')).toHaveAttribute('data-mark', 'ok');
+    await expect(page.locator('[data-mark]')).toHaveCount(1);
+    await expect(page.getByTestId('details')).toHaveAttribute('data-selected', 'D13');
+
+    // Nazaj na ogled: korak 2 z oznako.
+    await page.getByRole('tab', { name: sl.learn.tab.tour }).click();
+    await expect(page.getByTestId('tour-step')).toHaveText(fill(sl.learn.tour.step, { n: 2, total: 12 }));
+    await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
+
+    // Ponastavitev ogleda ne vpliva na kviz in pomočnika.
+    await chooseHelper(page, 'digital', '3v3', '3v3');
+    await page.getByTestId('tour-reset').click();
+    await expect(page.getByTestId('tour-start')).toHaveText(sl.learn.tour.start);
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await expect(page.locator('[data-iface=digital]')).toHaveAttribute('aria-checked', 'true');
+    await page.getByRole('tab', { name: sl.learn.tab.quiz }).click();
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+
+    // Ponastavitev pomočnika ne vpliva na kviz.
+    await helperTab(page).click();
+    await page.getByTestId('helper-reset').click();
+    await expect(page.locator('[data-iface=digital]')).toHaveAttribute('aria-checked', 'false');
+    await expect(page.getByTestId('helper-result')).toContainText(sl.learn.helper.choose);
+    await expect(page.locator('#pin-D13')).toHaveAttribute('data-mark', 'ok');
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+
+    // Ponastavitev kviza: začetek, brez točk in oznak; korak ogleda ostane ponastavljen.
+    await page.getByTestId('quiz-reset').click();
+    await expect(page.getByTestId('quiz-start')).toHaveText(q.start);
+    await expect(page.getByTestId('quiz-score')).toHaveCount(0);
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await expect(page.getByTestId('details-empty')).toBeAttached();
+    expect(errors).toEqual([]);
+  });
+
+  test('the helper is passive during a quiz; in its overlay clicks do not count; back restores the quiz', async ({
+    page,
+  }) => {
+    await fixedQuiz(page);
+    const errors = await openApp(page, './#view=learn');
+    await page.getByTestId('quiz-start').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(owner(page)).toHaveAttribute('data-picking', 'true');
+    await expect(owner(page)).toContainText(sl.owner.quiz);
+    await expect(owner(page)).toContainText(sl.owner.clickAnswer);
+
+    // Pasivna pomoč: izbire pomočnika ne spremenijo plošče, poslušalca ali točk.
+    await chooseHelper(page, 'digital', '3v3', '3v3');
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await expect(owner(page)).toHaveAttribute('data-picking', 'true');
+    await expect(page.getByTestId('quiz-feedback')).toHaveCount(0);
+
+    // Prekrivanje: oznake pomočnika; klik na ploščo pokaže podrobnosti in ne šteje kot odgovor.
+    await page.getByTestId('helper-show').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'helper');
+    await expect(owner(page)).toHaveAttribute('data-picking', 'false');
+    await expect(owner(page)).toContainText(sl.owner.clickInspect);
+    await expect(page.locator('#pin-D2')).toHaveAttribute('data-mark', 'ok');
+    // D13 bi bil pravilen odgovor (SPI), a med prekrivanjem klik ne šteje.
+    await page.locator('#pin-D13').click();
+    await expect(page.getByTestId('details-name')).toHaveText('D13');
+    await expect(page.getByTestId('quiz-feedback')).toHaveCount(0);
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 0 }));
+    expect(
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations.map(
+        (v) => v.id,
+      ),
+    ).toEqual([]);
+
+    // Neveljaven predlog (»Ne vem«) med prekrivanjem: brez zastarelih oznak, prekrivanje se konča.
+    await helperTab(page).click();
+    await page.locator('[data-signal=unknown]').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await expect(owner(page)).toHaveAttribute('data-picking', 'true');
+    await expect(page.getByTestId('helper-show')).toHaveCount(0);
+
+    // Sprememba izbir med prekrivanjem: oznake sledijo novemu predlogu.
+    await page.locator('[data-signal="3v3"]').click();
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await page.getByTestId('helper-show').click();
+    await page.locator('[data-iface=analog]').click();
+    await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'ok');
+    await expect(page.locator('#pin-D2')).not.toHaveAttribute('data-mark', /.*/);
+
+    // Desni zavihek ne konča prekrivanja; »Nazaj na dejavnost« pod ploščo obnovi kviz.
+    await page.getByRole('tab', { name: sl.details.title }).click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'helper');
+    await page.getByTestId('owner-back').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await page.locator('#pin-D13').click();
+    await expect(page.getByTestId('quiz-feedback')).toHaveText(fill(q.correctItem, { name: 'D13' }));
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+
+    // Čip pina v pomočniku: pin pokaže v prekrivanju in Podrobnostih, odziv in točke kviza ostanejo.
+    await helperTab(page).click();
+    await page.locator('[data-testid=helper-signal] [data-pin-chip=A1]').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'helper');
+    await expect(page.getByTestId('details-name')).toHaveText('A1');
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+    // Dejanje dejavnosti med prekrivanjem: kviz spet upravlja ploščo.
+    await page.getByTestId('quiz-next').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.getByTestId('quiz-question')).toHaveAttribute('data-question', 'i2c');
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+
+    // Menjava dejavnosti ali načina konča prekrivanje.
+    await helperTab(page).click();
+    await page.getByTestId('helper-show').click();
+    await page.getByRole('tab', { name: sl.learn.tab.tour }).click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'tour');
+    await expect(page.getByTestId('owner-back')).toHaveCount(0);
+    await page.getByRole('tab', { name: sl.learn.tab.quiz }).click();
+    await page.getByTestId('helper-show').click();
+    await page.getByTestId('view-top').click();
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+    await page.getByTestId('view-learn').click();
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(owner(page)).toHaveAttribute('data-picking', 'true');
+    await page.locator('#pin-A4').click();
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 2 }));
+    expect(errors).toEqual([]);
+  });
+
+  test('direct links, reload and back / forward keep a consistent board context', async ({ page }) => {
+    await fixedQuiz(page);
+    const errors = await openApp(page, './#view=learn&pin=D13');
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    await expect(page.getByTestId('details')).toHaveAttribute('data-selected', 'D13');
+    await expect(page.getByTestId('quiz-start')).toBeVisible();
+
+    await page.getByTestId('quiz-start').click();
+    await page.locator('#pin-D13').click();
+    await expect(page).toHaveURL(/#view=learn&pin=D13$/);
+    // Ponovno nalaganje: stanje dejavnosti samo v seji; izbira iz povezave ostane.
+    await page.reload();
+    await expect(page.getByTestId('quiz-start')).toBeVisible();
+    await expect(page.getByTestId('details')).toHaveAttribute('data-selected', 'D13');
+    await expect(page.locator('[data-mark]')).toHaveCount(0);
+
+    // Nazaj / naprej med načini: kviz obnovi svoj kontekst, primerjava svojega.
+    await page.getByTestId('quiz-start').click();
+    await page.locator('#pin-D13').click();
+    await page.evaluate(() => (location.hash = '#view=compare'));
+    await expect(page.getByTestId('compare-panel')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId('learn-panel')).toBeVisible();
+    await expect(page.getByTestId('quiz-score')).toHaveText(fill(q.score, { score: 1 }));
+    await expect(page.locator('#pin-D13')).toHaveAttribute('data-mark', 'ok');
+    await expect(page.locator('[data-mark]')).toHaveCount(1);
+    await page.goForward();
+    await expect(page.getByTestId('compare-panel')).toBeVisible();
+    await expect(page.locator('#part-jdigital')).toHaveAttribute('data-mark', 'ok');
+    await expect(page.locator('#pin-D13')).not.toHaveAttribute('data-mark', 'ok');
+    await page.goBack();
+    await expect(page.locator('#pin-D13')).toHaveAttribute('data-mark', 'ok');
+    await expect(owner(page)).toHaveAttribute('data-owner', 'quiz');
+    expect(errors).toEqual([]);
+  });
+});
+
+test('rapid switching of activities, modes and the helper overlay ends in the last owner’s context', async ({
+  page,
+}) => {
+  await fixedQuiz(page);
+  const errors = await openApp(page, './#view=learn');
+  await page.getByTestId('quiz-start').click();
+  await page.locator('#pin-D13').click();
+  await page.getByRole('tab', { name: sl.learn.tab.helper }).click();
+  await page.locator('[data-iface=analog]').click();
+  await page.locator('[data-supply="3v3"]').click();
+  await page.locator('[data-signal="3v3"]').click();
+  // Brez čakanja na animacije (obrat, povečava) in brez čakanja na posodobitev DOM med kliki.
+  for (let round = 0; round < 5; round++) {
+    await page.evaluate(() => {
+      const click = (sel: string) => document.querySelector<HTMLElement>(sel)?.click();
+      for (const sel of [
+        '#learn-tab-tour',
+        '[data-testid=tour-start]',
+        '[data-testid=helper-show]',
+        '#learn-tab-quiz',
+        '[data-testid=view-compare]',
+        '[data-testid=view-learn]',
+        '[data-testid=helper-show]',
+        '#learn-tab-tour',
+        '#learn-tab-quiz',
+        '[data-testid=view-bottom]',
+        '[data-testid=view-learn]',
+      ])
+        click(sel);
+    });
+    await page.getByTestId('helper-show').click();
+    await page.getByTestId('owner-back').click();
+  }
+  await expect(page.getByTestId('board-owner')).toHaveAttribute('data-owner', 'quiz');
+  await expect(page.locator('[data-mark]')).toHaveCount(1);
+  await expect(page.locator('#pin-D13')).toHaveAttribute('data-mark', 'ok');
+  await expect(page.getByTestId('details')).toHaveAttribute('data-selected', 'D13');
+  await expect(page.getByTestId('quiz-score')).toHaveText(fill(sl.learn.quiz.score, { score: 1 }));
+  await expect(page.locator('#pin-D13')).toBeVisible();
+  // Ogled je med kliki začel in ostal na koraku 1; ob prevzemu spet pokaže svoj korak.
+  await page.getByRole('tab', { name: sl.learn.tab.tour }).click();
+  await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
+  await expect(page.locator('[data-mark]')).toHaveCount(1);
+  expect(errors).toEqual([]);
 });

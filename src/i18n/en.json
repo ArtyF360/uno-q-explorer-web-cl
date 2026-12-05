@@ -336,8 +336,10 @@
       "bus": "{bus} on {header}",
       "power": "Sensor power",
       "gnd": "Ground (GND)",
-      "notes": "Important"
-    }
+      "notes": "Important",
+      "show": "Show on the board"
+    },
+    "reset": "Reset"
   },
   "focus": {
     "path": "Signal path",
@@ -354,5 +356,17 @@
     "no5v": "Do not tolerate 5 V: {pins}.",
     "unknown5v": "5 V tolerance is not confirmed in the datasheet: {pins}. Use 3.3 V only.",
     "source": "Source"
+  },
+  "owner": {
+    "quiz": "The quiz controls the board now.",
+    "tour": "The guided tour controls the board now.",
+    "helper": "The project helper controls the board now.",
+    "clickAnswer": "Clicking the board is an answer.",
+    "clickInspect": "Clicking the board shows details and does not count as an answer.",
+    "back": "Back to the activity"
+  },
+  "assist": {
+    "title": "Help",
+    "tabs": "Help"
   }
 }

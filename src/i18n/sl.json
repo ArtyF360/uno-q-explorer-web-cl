@@ -336,8 +336,10 @@
       "bus": "{bus} na {header}",
       "power": "Napajanje senzorja",
       "gnd": "Masa (GND)",
-      "notes": "Pomembno"
-    }
+      "notes": "Pomembno",
+      "show": "Pokaži na plošči"
+    },
+    "reset": "Ponastavi"
   },
   "focus": {
     "path": "Signalna pot",
@@ -354,5 +356,17 @@
     "no5v": "Ne prenesejo 5 V: {pins}.",
     "unknown5v": "Toleranca na 5 V v datasheetu ni potrjena: {pins}. Uporabljaj samo 3,3 V.",
     "source": "Vir"
+  },
+  "owner": {
+    "quiz": "Ploščo zdaj upravlja kviz.",
+    "tour": "Ploščo zdaj upravlja vodeni ogled.",
+    "helper": "Ploščo zdaj upravlja pomočnik projekta.",
+    "clickAnswer": "Klik na ploščo je odgovor.",
+    "clickInspect": "Klik na ploščo pokaže podrobnosti in ne šteje kot odgovor.",
+    "back": "Nazaj na dejavnost"
+  },
+  "assist": {
+    "title": "Pomoč",
+    "tabs": "Pomoč"
   }
 }

@@ -2,15 +2,18 @@
   import { i18n, t } from '../../../i18n/index.svelte';
   import { untrack } from 'svelte';
   import { board, datasheetUrl, pinCategoryColor } from '../../../lib/board';
-  import { advise, type SensorVoltage } from '../../../lib/learn';
-  import type { MarkTone, Pin } from '../../../lib/types';
-  import { fitBoard, frameItems, markAll, select, showSide, ui } from '../../../lib/ui.svelte';
+  import { advise, type Advice, type SensorVoltage } from '../../../lib/learn';
+  import type { MarkTone, Pin, Selection } from '../../../lib/types';
+  import { boardContext, endOverlay, markAll, registerOwner, showOverlay, ui } from '../../../lib/ui.svelte';
 
   /**
    * Pomočnik projekta: otrok izbere, kako senzor pošilja podatke, s kakšno napetostjo se napaja in s kakšno
    * napetostjo pošilja signal; stran predlaga pine na konektorjih 3,3 V, napajanje in opozorila s stranmi
    * datasheeta (D-049, D-054). Pri neznani napetosti priklopa ne predlaga.
+   * Pomočnik je kontekstna pomoč v desnem stolpcu (D-060): ploščo označi samo na zahtevo »Pokaži na plošči«
+   * (prekrivanje, lastnik `helper`), dotlej je pasiven in ne spremeni oznak, izbire ali klikov dejavnosti.
    */
+  const ctx = boardContext('helper');
   const headerPart = (h: string) => board.headers.find((x) => x.id === h)?.part ?? h.toLowerCase();
   const VOLTS: SensorVoltage[] = ['3v3', '5v', 'unknown'];
   const BUS = ['spi', 'uart'];
@@ -21,60 +24,54 @@
   const iface = $derived(board.helper.interfaces.find((i) => i.id === ifaceId));
   const advice = $derived(iface && supply && signalVolt ? advise(iface, supply, signalVolt) : null);
 
-  // Panel ostane nameščen tudi v drugih načinih (D-057): oznake postavi samo v učnem načinu, ob vrnitvi
-  // vanj pa predlog spet pokaže na plošči.
-  $effect(() => {
-    if (ui.mode !== 'learn') return;
-    if (!advice) {
-      ui.marks = {};
-      return;
-    }
-    if (!advice.connect) {
-      // Brez znanih napetosti ni predloga priklopa: nič označenega, celotna plošča.
-      ui.marks = {};
-      untrack(() => {
-        select(null);
-        fitBoard();
-      });
-      return;
-    }
-    // Pin brez lege na plošči (QWIIC, KI-009) označi njegov konektor.
-    const pins = (list: Pin[], tone: MarkTone) =>
-      markAll(
-        list.map((p) =>
-          p.x === null
-            ? { kind: 'part' as const, id: headerPart(p.header) }
-            : { kind: 'pin' as const, id: p.id },
-        ),
-        tone,
-      );
-    // Pri 5 V signalu analogno ali I²C pini potrebujejo delilnik / pretvornik nivojev: oranžna oznaka.
+  // Pin brez lege na plošči (QWIIC, KI-009) predstavlja njegov konektor.
+  const onBoard = (p: Pin): Selection =>
+    p.x === null ? { kind: 'part', id: headerPart(p.header) } : { kind: 'pin', id: p.id };
+  const pins = (list: Pin[], tone: MarkTone) => markAll(list.map(onBoard), tone);
+
+  /** Predlog na plošči: napajanje modro, signal zeleno (oranžno, če potrebuje delilnik / pretvornik nivojev). */
+  function show(a: Advice) {
     const care = signalVolt === '5v' && (ifaceId === 'analog' || ifaceId === 'i2c');
-    const power = [
-      advice.power!,
-      advice.gnd!,
-      ...advice.buses.flatMap((b) => (b.power && b.gnd ? [b.power, b.gnd] : [])),
-    ];
-    const signal = [...advice.signal, ...advice.buses.flatMap((b) => [b.sda, b.scl])];
-    ui.marks = { ...pins(power, 'hint'), ...pins(signal, care ? 'warn' : 'ok') };
-    // Nov predlog je nov kontekst: stara izbira se počisti, plošča pokaže vse predlagane pine (D-052).
-    const all = [...signal, ...power];
+    const power = [a.power!, a.gnd!, ...a.buses.flatMap((b) => (b.power && b.gnd ? [b.power, b.gnd] : []))];
+    const signal = [...a.signal, ...a.buses.flatMap((b) => [b.sda, b.scl])];
+    ctx.marks({ ...pins(power, 'hint'), ...pins(signal, care ? 'warn' : 'ok') });
+    if (ui.side !== 'top') ctx.side('top');
+    ctx.frame([...signal, ...power].map(onBoard));
+  }
+
+  // Prevzem konteksta (»Pokaži na plošči«): predlog se pokaže samo, če je veljaven.
+  $effect(() =>
+    registerOwner('helper', {
+      restore: () => {
+        if (advice?.connect) show(advice);
+      },
+    }),
+  );
+
+  // Sprememba izbir med prekrivanjem: nov predlog je nov kontekst (stara izbira se počisti, D-052); če predloga
+  // ni več (manjka izbira ali neznana napetost), se prekrivanje varno konča in dejavnost obnovi svoj kontekst.
+  $effect(() => {
+    const a = advice;
     untrack(() => {
-      select(null);
-      if (ui.side !== 'top') showSide('top');
-      frameItems(
-        all.map((p) =>
-          p.x === null
-            ? { kind: 'part' as const, id: headerPart(p.header) }
-            : { kind: 'pin' as const, id: p.id },
-        ),
-      );
+      if (!ctx.active) return;
+      if (!a?.connect) return endOverlay();
+      ctx.select(null);
+      show(a);
     });
   });
 
+  /** Čip pina: pin pokaže na plošči (prekrivanje) in odpre njegove Podrobnosti; ne šteje kot odgovor kviza. */
   function choosePin(p: Pin) {
-    showSide('top');
-    select({ kind: 'pin', id: p.id });
+    if (!ctx.active) showOverlay();
+    ctx.select({ kind: 'pin', id: p.id });
+    ui.assistTab = 'details';
+  }
+
+  /** Ponastavitev samo pomočnika: izbire se izbrišejo, prekrivanje se konča. */
+  function reset() {
+    ifaceId = null;
+    supply = null;
+    signalVolt = null;
   }
 
   function onRadioKey(e: KeyboardEvent, ids: string[], cur: string | null, set: (id: string) => void) {
@@ -150,6 +147,23 @@
 
   {@render voltGroup('supply', supply, (v) => (supply = v))}
   {@render voltGroup('signal', signalVolt, (v) => (signalVolt = v))}
+
+  <div class="mp-actions">
+    {#if ui.overlay === 'helper'}
+      <button type="button" class="mp-btn" data-testid="helper-back" onclick={endOverlay}>
+        {t('owner.back')}
+      </button>
+    {:else if advice?.connect && ui.mode === 'learn'}
+      <button type="button" class="mp-btn" data-testid="helper-show" onclick={showOverlay}>
+        {t('learn.helper.show')}
+      </button>
+    {/if}
+    {#if ifaceId || supply || signalVolt}
+      <button type="button" class="mp-btn secondary" data-testid="helper-reset" onclick={reset}>
+        {t('learn.reset')}
+      </button>
+    {/if}
+  </div>
 
   <div aria-live="polite" class="mp" data-testid="helper-result">
     {#if advice && iface && !advice.connect}

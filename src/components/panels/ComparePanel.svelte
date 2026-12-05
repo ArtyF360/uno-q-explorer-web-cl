@@ -2,7 +2,7 @@
   import { i18n, t } from '../../i18n/index.svelte';
   import { board, datasheetUrl, members, r3Url } from '../../lib/board';
   import type { CompareItem, MarkTone } from '../../lib/types';
-  import { fitBoard, markAll, select, ui } from '../../lib/ui.svelte';
+  import { boardContext, fitBoard, markAll, select, ui } from '../../lib/ui.svelte';
 
   /**
    * Primerjava z UNO R3 (D-047): samo to, kar datasheet UNO Q pove o združljivosti z UNO. Brez izbrane
@@ -11,6 +11,8 @@
    */
   const TONE: Record<string, string> = { ok: '#1fa47a', warn: '#e9a93a', new: '#8a5cd6' };
   const active = $derived(ui.selected?.kind === 'compare' ? ui.selected.id : null);
+  // Oznake primerjave postavi samo lastnik `compare` (način primerjave, D-060).
+  const ctx = boardContext('compare');
 
   $effect(() => {
     if (ui.mode !== 'compare') return;
@@ -19,7 +21,7 @@
       for (const it of g.items)
         if (active ? it.id === active : g.tone !== 'warn')
           marks = { ...marks, ...markAll(members({ kind: 'compare', id: it.id }), g.tone) };
-    ui.marks = marks;
+    ctx.marks(marks);
   });
 
   function choose(it: CompareItem) {

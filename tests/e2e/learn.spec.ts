@@ -136,8 +136,10 @@ test('project helper: separate supply and signal voltage, no wiring when unknown
   page,
 }) => {
   await openApp(page, './#view=learn');
+  // Pomočnik je v desnem stolpcu (kontekstna pomoč, D-060).
   await page.getByRole('tab', { name: 'Pomočnik projekta' }).click();
   await expect(page.getByTestId('helper-result')).toContainText('Izberi vse tri možnosti');
+  await expect(page.getByTestId('helper-show')).toHaveCount(0);
   // Analogni senzor, napajanje 5 V, signal 5 V.
   await page.locator('[data-iface=analog]').click();
   await page.locator('[data-supply="5v"]').click();
@@ -146,6 +148,9 @@ test('project helper: separate supply and signal voltage, no wiring when unknown
   await expect(page.locator('[data-note=divider]')).toBeVisible();
   await expect(page.locator('[data-note=out5v]')).toContainText('Največjega toka datasheet ne navaja');
   await expect(page.locator('[data-testid=helper-power] [data-pin-chip="5V"]')).toBeVisible();
+  // Plošča se označi samo na zahtevo »Pokaži na plošči«.
+  await expect(page.locator('[data-mark]')).toHaveCount(0);
+  await page.getByTestId('helper-show').click();
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
   // PWM pri 5 V signalu: D3 ne prenese 5 V, zato ga ni med predlogi.
   await page.locator('[data-iface=pwm]').click();
@@ -164,11 +169,15 @@ test('project helper: separate supply and signal voltage, no wiring when unknown
   await expect(page.locator('[data-note=check]')).toBeVisible();
   await expect(page.getByTestId('helper-signal')).toHaveCount(0);
   await expect(page.getByTestId('helper-power')).toHaveCount(0);
+  // Brez veljavnega predloga se prekrivanje konča: nič označenega, plošča spet pripada kvizu.
   await expect(page.locator('[data-mark]')).toHaveCount(0);
+  await expect(page.getByTestId('board-owner')).toHaveAttribute('data-owner', 'quiz');
+  await expect(page.getByTestId('helper-show')).toHaveCount(0);
   // I²C pri 3,3 V: tri ločena vodila s svojima SDA in SCL; QWIIC z napajanjem +3V3 OUT.
   await page.locator('[data-iface=i2c]').click();
   await page.locator('[data-supply="3v3"]').click();
   await page.locator('[data-signal="3v3"]').click();
+  await page.getByTestId('helper-show').click();
   const buses = page.getByTestId('helper-buses');
   await expect(buses.locator('[data-bus]')).toHaveCount(3);
   await expect(buses.locator('[data-bus=I2C2]')).toContainText('D20');
@@ -182,8 +191,11 @@ test('project helper: separate supply and signal voltage, no wiring when unknown
   await expect(buses.locator('[data-bus]')).toHaveCount(2);
   await expect(buses.locator('[data-bus=I2C4]')).toHaveCount(0);
   await expect(page.locator('[data-note=qwiic]')).toBeVisible();
+  // Čip pina odpre Podrobnosti (desni zavihek) in pin pokaže na plošči.
   await buses.locator('[data-pin-chip=D20]').click();
+  await expect(page.getByRole('tab', { name: 'Podrobnosti' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByTestId('details-name')).toHaveText('D20');
+  await expect(page.locator('#pin-D20')).toHaveClass(/selected/);
   expect(await axe(page)).toEqual([]);
 });
 
@@ -195,4 +207,11 @@ test('learning mode in English and its tabs work with the keyboard', async ({ pa
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab', { name: 'Guided tour' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByTestId('tour-start')).toHaveText('Start the tour');
+  // Desni stolpec: Details · Project helper, s puščicami.
+  await page.getByRole('tab', { name: 'Details' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Project helper' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'Project helper' })).toBeFocused();
+  await expect(page.getByTestId('helper')).toBeVisible();
+  await expect(page.getByTestId('board-owner')).toContainText('The guided tour controls the board now.');
 });

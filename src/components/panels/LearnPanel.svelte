@@ -1,20 +1,18 @@
 <script lang="ts">
   import { t } from '../../i18n/index.svelte';
-  import { resetContext } from '../../lib/ui.svelte';
+  import type { Activity } from '../../lib/owner';
+  import { setLearnTab, ui } from '../../lib/ui.svelte';
   import Quiz from './learn/Quiz.svelte';
   import Tour from './learn/Tour.svelte';
-  import ProjectHelper from './learn/ProjectHelper.svelte';
 
-  /** Učni način: zavihki Kviz · Vodeni ogled · Pomočnik projekta (vzorec ARIA tabs kot v Podrobnostih). */
-  const tabs = ['quiz', 'tour', 'helper'] as const;
-  type Tab = (typeof tabs)[number];
-  let active = $state<Tab>('quiz');
-
-  function choose(tab: Tab) {
-    if (tab === active) return;
-    active = tab;
-    resetContext();
-  }
+  /**
+   * Učni način: dejavnosti Kviz · Vodeni ogled (vzorec ARIA tabs kot v Podrobnostih). Obe ostaneta nameščeni,
+   * zato menjava zavihka stanja ne izgubi (KI-029); kontekst plošče prevzame izbrana dejavnost (D-060).
+   * Pomočnik projekta je v desnem stolpcu (kontekstna pomoč).
+   */
+  const tabs: Activity[] = ['quiz', 'tour'];
+  const active = $derived(ui.learnTab);
+  const choose = (tab: Activity) => setLearnTab(tab);
 
   function onKey(e: KeyboardEvent) {
     const i = tabs.indexOf(active);
@@ -48,21 +46,18 @@
       </button>
     {/each}
   </div>
-  <div
-    class="panel mp-scroll"
-    role="tabpanel"
-    id="learn-panel-{active}"
-    aria-labelledby="learn-tab-{active}"
-    tabindex="-1"
-  >
-    {#if active === 'quiz'}
-      <Quiz />
-    {:else if active === 'tour'}
-      <Tour />
-    {:else}
-      <ProjectHelper />
-    {/if}
-  </div>
+  {#each tabs as tab (tab)}
+    <div
+      class="panel mp-scroll"
+      role="tabpanel"
+      id="learn-panel-{tab}"
+      aria-labelledby="learn-tab-{tab}"
+      tabindex="-1"
+      hidden={tab !== active}
+    >
+      {#if tab === 'quiz'}<Quiz />{:else}<Tour />{/if}
+    </div>
+  {/each}
 </div>
 
 <style>

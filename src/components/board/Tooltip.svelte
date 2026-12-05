@@ -36,7 +36,7 @@
       <p class="warn" data-testid="tooltip-warn">⚠ {t('voltage.no5v')}</p>
     {:else if pin.domain === 'mpu'}
       <p class="warn mpu" data-testid="tooltip-warn">⚠ {t('voltage.mpuShort')}</p>
-    {:else if pin.domain === 'mcu' && pin.tolerant5V === null}
+    {:else if (pin.domain === 'mcu' || pin.category === 'audio') && pin.tolerant5V === null}
       <p class="warn unknown" data-testid="tooltip-warn">⚠ {t('voltage.unknownShort')}</p>
     {/if}
     <p class="text">{pin.text[i18n.lang]}</p>

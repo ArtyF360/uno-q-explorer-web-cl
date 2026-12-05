@@ -46,3 +46,21 @@ export function t(key: string, params: Record<string, string | number> = {}): st
   const text = lookup(dictionaries[i18n.lang], key) ?? key;
   return text.replace(/\{(\w+)\}/g, (m, name: string) => (name in params ? String(params[name]) : m));
 }
+
+/** Slovenske množinske oblike: 1 zadetek, 2 zadetka, 3–4 zadetki, 5+ zadetkov (angleščina: one / other). */
+export function pluralForm(lang: Lang, n: number): 'one' | 'two' | 'few' | 'other' {
+  if (lang === 'en') return n === 1 ? 'one' : 'other';
+  const m = n % 100;
+  if (m === 1) return 'one';
+  if (m === 2) return 'two';
+  if (m === 3 || m === 4) return 'few';
+  return 'other';
+}
+
+/** Prevod s številom: ključ `<key>.one|two|few|other`, `{n}` je število. */
+export function tn(key: string, n: number): string {
+  const form = pluralForm(i18n.lang, n);
+  const dict = dictionaries[i18n.lang];
+  const k = lookup(dict, `${key}.${form}`) !== undefined ? `${key}.${form}` : `${key}.other`;
+  return t(k, { n });
+}

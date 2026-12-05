@@ -80,7 +80,8 @@ docs/        ROADMAP, PROGRESS, DECISIONS, KNOWN-ISSUES
 ## Potek dela
 
 - Razvoj na ločeni veji, nikoli neposredno na `main`. **Brez združitve v `main` brez izrecne potrditve uporabnika.**
-- Delo poteka po fazah iz `docs/ROADMAP.md`. Po vsaki fazi: `npm run verify`, posodobi `docs/PROGRESS.md`,
-  `docs/DECISIONS.md`, `docs/KNOWN-ISSUES.md`, `CHANGELOG.md`, smiseln commit, pull request.
-  Pred naslednjo fazo počakaj na potrditev uporabnika.
-- Sproti vzdržuj dokumente v `docs/` in `CHANGELOG.md`; odločitve zapiši z razlogom.
+- Delo poteka po sklopih iz `docs/ROADMAP.md` po strategiji Lean AI Development (D-036): manjše tehnične odločitve
+  brez vmesnih potrditev, brez novih postopkov in orodij, neblokirajoče ugotovitve (P2 / P3) v `KNOWN-ISSUES.md`.
+- Ob koncu sklopa: `npm run verify`, skupaj posodobi `docs/PROGRESS.md`, `docs/DECISIONS.md` (z razlogom),
+  `docs/KNOWN-ISSUES.md`, `CHANGELOG.md`, malo smiselnih commitov, en pull request. Pred naslednjim sklopom počakaj na
+  pregled in potrditev uporabnika.

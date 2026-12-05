@@ -65,6 +65,8 @@ export interface Part {
   header?: string;
   related: string[];
   datasheetPage: number | null;
+  /** Del se vidi na obeh straneh (skozi ploščo), npr. headerji JDIGITAL; spodaj je zrcaljen (x' = 373 − x). */
+  mirror?: boolean;
 }
 
 export interface Header {
@@ -72,6 +74,26 @@ export interface Header {
   designator: string;
   pins: number;
   part: string;
+  /** Pini skozi ploščo: spodaj so vidni kot spajkalne točke na zrcaljenem mestu. */
+  mirror?: boolean;
+}
+
+/** Signalna pot, ki jo opiše datasheet: zaporedne stopnje delov (puščice med sosednjimi stopnjami). */
+export interface SignalPath {
+  id: string;
+  category: PinCategory;
+  stages: string[][];
+  label: Localized;
+  text: Localized;
+  note?: Localized;
+  page: number;
+}
+
+export interface Specs {
+  items: { label: Localized; value: Localized; page: number }[];
+  variants: { sku: string; ram: Localized; storage: Localized; page: number }[];
+  variantNote: Localized;
+  variantNotePage: number;
 }
 
 export interface Board {
@@ -95,6 +117,8 @@ export interface Board {
   headers: Header[];
   pins: Pin[];
   parts: Part[];
+  paths: SignalPath[];
+  specs: Specs;
 }
 
 export interface Box {
@@ -105,3 +129,5 @@ export interface Box {
 }
 
 export type Selection = { kind: 'pin' | 'part'; id: string };
+
+export type PlacedPin = Pin & { x: number; y: number };

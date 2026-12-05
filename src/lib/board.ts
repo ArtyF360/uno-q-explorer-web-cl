@@ -1,11 +1,12 @@
 import raw from '../data/board.json';
 import categories from '../data/categories.json';
-import type { Board, Box, Lang, Part, Pin, Shape, Side } from './types';
+import type { Board, Box, Lang, Part, Pin, PlacedPin, Selection, Shape, Side } from './types';
 
 export const board = raw as unknown as Board;
 
 export const pinById = new Map<string, Pin>(board.pins.map((p) => [p.id, p]));
 export const partById = new Map<string, Part>(board.parts.map((p) => [p.id, p]));
+export const pathById = new Map(board.paths.map((p) => [p.id, p]));
 
 const pinColor = new Map(categories.pinCategories.map((c) => [c.id, c.color]));
 const partColorOf = new Map(categories.partCategories.map((c) => [c.id, c.colorOf]));
@@ -17,20 +18,68 @@ export function partCategoryColor(id: string): string {
   return pinCategoryColor(partColorOf.get(id) ?? 'other');
 }
 
-/** Pini z znano lego na izbrani strani (samo ti dobijo vročo točko). */
-export function placedPins(side: Side): (Pin & { x: number; y: number })[] {
-  return board.pins.filter(
-    (p): p is Pin & { x: number; y: number } => p.side === side && p.x !== null && p.y !== null,
-  );
+/** Spodnja stran je zrcalna slika zgornje: x' = širina − x (predajni opis, »Spodnja stran«). */
+const W = board.meta.board.width;
+export const mirrorX = (x: number): number => Math.round((W - x) * 100) / 100;
+function mirrorShape(s: Shape): Shape {
+  return s.type === 'rect' ? { ...s, x: mirrorX(s.x + s.w) } : { ...s, cx: mirrorX(s.cx) };
 }
+
+const mirroredHeaders = new Set(board.headers.filter((h) => h.mirror).map((h) => h.id));
+const other = (side: Side): Side => (side === 'top' ? 'bottom' : 'top');
+
+function computePlaced(side: Side): PlacedPin[] {
+  const own = board.pins.filter((p): p is PlacedPin => p.side === side && p.x !== null && p.y !== null);
+  const through = board.pins
+    .filter((p): p is PlacedPin => p.side === other(side) && p.x !== null && mirroredHeaders.has(p.header))
+    .map((p) => ({ ...p, x: mirrorX(p.x) }));
+  return [...own, ...through];
+}
+function computeParts(side: Side): Part[] {
+  const own = board.parts.filter((p) => p.side === side);
+  const through = board.parts
+    .filter((p) => p.side === other(side) && p.mirror)
+    .map((p) => ({ ...p, shapes: p.shapes.map(mirrorShape) }));
+  return [...own, ...through];
+}
+const placedCache: Record<Side, PlacedPin[]> = { top: computePlaced('top'), bottom: computePlaced('bottom') };
+const partsCache: Record<Side, Part[]> = { top: computeParts('top'), bottom: computeParts('bottom') };
+
+/** Pini z znano lego na izbrani strani (samo ti dobijo vročo točko); pini skozi ploščo so na obeh. */
+export function placedPins(side: Side): PlacedPin[] {
+  return placedCache[side];
+}
+/** Deli na izbrani strani; deli skozi ploščo (headerji, luknje) so spodaj zrcaljeni. */
 export function partsOn(side: Side): Part[] {
-  return board.parts.filter((p) => p.side === side);
+  return partsCache[side];
 }
+/** Ali je pin ali del viden na tej strani (pin brez lege velja za svojo stran). */
+export function visibleOn(sel: Selection, side: Side): boolean {
+  if (sel.kind === 'part') return partsCache[side].some((p) => p.id === sel.id);
+  const pin = pinById.get(sel.id);
+  if (!pin) return false;
+  return pin.side === side || placedCache[side].some((p) => p.id === sel.id);
+}
+/** Domača stran pina ali dela. */
+export function homeSide(sel: Selection): Side {
+  return (sel.kind === 'pin' ? pinById.get(sel.id)?.side : partById.get(sel.id)?.side) ?? 'top';
+}
+
+/** Vroča točka pina: krog r = 7,5 pri headerjih s korakom 2,54 mm, pravokotnik pri gostih B1 / B2. */
+export const PIN_R = 7.5;
+export const DENSE_PIN = { w: 9, h: 16 };
+export function isDense(p: Pin): boolean {
+  return p.header === 'JMISC' || p.header === 'JMEDIA';
+}
+
 export function pinsOfHeader(header: string): Pin[] {
   return board.pins.filter((p) => p.header === header).sort((a, b) => a.headerPin - b.headerPin);
 }
 export function pinsInGroup(group: string): Pin[] {
   return board.pins.filter((p) => p.groups.includes(group));
+}
+export function pathsWithPart(id: string) {
+  return board.paths.filter((p) => p.stages.some((s) => s.includes(id)));
 }
 
 export function localized(text: Record<Lang, string>, lang: Lang): string {

@@ -315,3 +315,101 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Dopolnitev po drugem pregledu: druga povezava »Referenčna kopija PDF (rev. 16)« kaže na datoteko v repozitoriju na
   nespremenljivem commitu (`meta.datasheet.referenceUrl`, commit `35a1954`). Predpostavka je, da je objava kopije v
   javnem repozitoriju dovoljena (dokument Arduino javno objavlja). Če ni, je treba odstraniti povezavo in datoteko.
+
+## D-036 · Lean AI Development: fazi 2 in 3 v enem sklopu (5. 12. 2026)
+
+- Uporabnik je spremenil strategijo razvoja: arhitektura, infrastruktura in testi ostanejo; brez novih postopkov in
+  orodij; manjše tehnične odločitve brez vmesnih potrditev; neblokirajoče ugotovitve (P2 / P3) v `KNOWN-ISSUES.md` do
+  končne izdaje; dokumentacija se posodobi skupaj ob koncu večjega sklopa; manj commitov in PR-jev.
+- Prvotni fazi 2 (Raziskovanje) in 3 (Deljenje) sta en sklop z enim PR-jem in enim neodvisnim pregledom.
+- Prednost: delujoča aplikacija > pravilnost in varnost podatkov > uporabniška izkušnja > stabilnost > vzdrževanje >
+  optimizacije. Obvezni funkcionalni testi ostanejo enako strogi. Pravilo »združitev v `main` samo s potrditvijo«
+  ostane.
+
+## D-037 · Geometrija spodnje strani (5. 12. 2026)
+
+- Spodnja ilustracija je zrcalna slika zgornje: x' = 373 − x (enote SVG, preverjeno na izvirnem SVG-ju).
+- Skoznji konektorji (JDIGITAL, JANALOG, JSPI) in luknje za vijake so vidni na obeh straneh (`mirror: true`):
+  vroče točke ležijo na srebrnih spajkalnih točkah spodnje slike (e2e vzorči piksle za D13, A0, JSPI-1).
+  JCTL in QWIIC sta SMD na zgornji strani, zato ju spodaj ni.
+- B1 JMISC in B2 JMEDIA: x = 50,29 + 9,58 · ⌊(n − 1) / 2⌋; JMEDIA sodi pini y = 64, lihi y = 90; JMISC sodi 400,
+  lihi 426. Odčitano iz zlatih ploščic izvirnega SVG; unit test preveri tudi barvne oznake ilustracije
+  (y 56 / 98 / 392 / 434) proti kategorijam vseh 120 pinov, e2e preveri zlato barvo pod vročimi točkami.
+- Gosti pini B1 / B2 imajo pravokotno vročo točko 9 × 16 (krog bi segal na sosednji pin), drugi krog r = 7,5.
+- Deli spodnje strani: JMEDIA, JMISC, STM32U585, eMMC, kristala. Lege iz fotografije spodnje strani; kristala
+  datasheet ne opisuje, zato imata samo kratek opis brez strani in funkcij (kot tuljava 3R3, D-029).
+
+## D-038 · Podatki pinov B1 / B2 (5. 12. 2026)
+
+- Vir: pin mape JMISC (str. 22–24) in JMEDIA (str. 25–26). Oznaka pina = oznaka iz datasheeta.
+- JMISC 1–25 so pini MCU (domena `mcu`, 3,3 V, `mcuPin` iz pin mape), skupine PSSI, SDMMC1, TRACE, I2C4, OPAMP1.
+- Zvok (EAR, MIC2, LINEOUT, HPH): kategorija `audio`, **domena ni navedena** (datasheet je ne poda); ker gre za
+  signalne pine z neznano toleranco, velja D-033: »toleranca na 5 V ni potrjena«.
+- SoC GPIO, MIPI-DSI, MIPI-CSI in CCI / MCLK: domena `mpu` (1,8 V), zato opozorilo 1,8 V v oblačku in podrobnostih.
+- Napajanje po D-034: +3V3 izhod; +5V_SYS vhod 5 V / 3 A (str. 10) in izhod 5 V (str. 24); VIN vhod 7–24 V; VCOIN
+  vhod; VBAT izhod (omrežje PWR_3P8V, rezervirano).
+- JMISC-57 +1V8: datasheet smeri ne navaja enotno (str. 24 IN, str. 9 OUT, str. 13 »na voljo«). Smer ostane prazna,
+  opomba pove neskladje in previdnostno navodilo »nanj ne priklapljaj napajanja« (varnostna izjema, kot D-033;
+  ni izmišljena vrednost). Glej KI-017.
+
+## D-039 · 3D obrat plošče (5. 12. 2026)
+
+- Gumb »Obrni ploščo« in pogleda Zgornja / Spodnja stran v glavi. Obrat traja 0,7 s (CSS 3D, `rotateY`).
+- Med animacijo je plast Hotspots `inert` in nevidna, oblaček skrit. Po obratu je prikazana samo slika trenutne strani
+  brez transforma animacije, zato je poravnava natančna (enak test sinhronizacije kot na zgornji strani).
+- Pri `prefers-reduced-motion` je preklop takojšen. Izbira pina / dela z druge strani (iskanje, povezava, signalna
+  pot) ploščo obrne samodejno.
+
+## D-040 · Iskanje (5. 12. 2026)
+
+- Normalizacija: NFKD, brez naglasov, velikih črk in ločil (»I²C« = »i2c«).
+- Stopnje: 3 = ime / id enak; 2 = ime se začne z nizom ali je funkcija / skupina / MCU pin / omrežje enako ali se z
+  njim začne; 1 = podniz kjerkoli (tudi v lastnostih dela). Pri pinih in delih ostanejo samo zadetki najboljše
+  stopnje (»A0« ne najde PA0), končni seznam je razvrščen po stopnji (»D13« najprej pokaže pin D13).
+- Ujemajoče vroče točke so označene na plošči; seznam pokaže stran (zgoraj / spodaj), največ 40 zadetkov, število
+  zadetkov se prebere bralniku zaslona. Tipkovnica: puščici, Enter, Esc.
+- Spustni seznami (iskanje, izvoz) so preneseni v `<body>` (`portal`), ker jih je `clip-path` okvirja glave odrezal.
+
+## D-041 · Filtri kategorij (5. 12. 2026)
+
+- Izklopljena kategorija pine **posivi** (ne skrije): otrok še vedno vidi, da pin obstaja in kje je. Gumb »Pokaži
+  vse« vrne vse. Stanje je `aria-pressed`, izklop je viden tudi s prečrtanim besedilom (ne samo z barvo).
+
+## D-042 · Stanje v URL (5. 12. 2026)
+
+- `#pin=D13`, `#part=stm32u585`, `#side=bottom`. Stran se zapiše samo, če se razlikuje od strani izbranega elementa
+  (npr. `#pin=D13&side=bottom` – D13 na zrcaljenem konektorju spodaj), sicer samo izbira.
+- `history.replaceState` (brez novega vnosa v zgodovino ob vsakem kliku) in poslušalec `hashchange` (ročna
+  sprememba naslova). Neznan id se prezre.
+
+## D-043 · Zavihek Koda (5. 12. 2026)
+
+- Vir: `arduino/app-bricks-examples` na commitu `e2ee4d8` (licenca MPL-2.0, navedena pod izsekom). Repozitorij nima več
+  mape `examples/` iz predajnega opisa; primeri so v `core-and-foundational/` in `inspirational/` (KI-018).
+- `src/data/code.json`: izseki dobesedno (≤ 15 vrstic na blok), z datoteko in vrsticami; povezava kaže na točne
+  vrstice na tem commitu in na celoten primer. Unit test preveri dolžino, in če je repozitorij klonan ob projektu na
+  istem commitu, tudi dobesednost.
+- Primeri: RGB LED (Blink LED with Python, Color your LEDs), LED matrika (Air Quality Monitoring), QWIIC (Home Climate
+  Monitoring), STM32U585 / QRB2210 (Bridge). Zavihek je pri delu brez primera skrit; pini nimajo lastnih primerov.
+  LED_BUILTIN = LED3_R po uradnem primeru.
+
+## D-044 · Signalne poti (5. 12. 2026)
+
+- Samo poti, ki jih datasheet opiše v **besedilu**: zaslon prek USB-C (str. 30) in prek JMEDIA, kamera, brezžično
+  (str. 8), most MPU–MCU (str. 17), I/O mikrokrmilnika (str. 16), LED (str. 15), napajanje 1,8 V (str. 13).
+  Poti do pomnilnika so samo na blokovni shemi (sliki), zato jih ne prikazujemo.
+- Puščice povezujejo robove okvirjev delov in pomenijo **zaporedje stopenj**, ne dejanskih vodnikov na plošči.
+  Vsaka pot ima besedilo, opombo in povezavo na stran. Pas poti pokaže tudi, kateri del je na drugi strani.
+
+## D-045 · Izvoz PNG in PDF (5. 12. 2026)
+
+- PNG: platno v merilu 3 – naslovna vrstica (stran, izbira), izvirna slika strani, oznaka izbire / skupine / poti in
+  noga z virom (datasheet rev. 16). Datoteka `uno-q-<stran>[-<id>].png`.
+- PDF: brskalnikov tisk z `@media print` – ležeča stran A4 s ploščo, podrobnostmi in specifikacijami; orodja, filtri,
+  seznam in legenda se ne natisnejo. Brez nove knjižnice (D-036).
+
+## D-046 · Pas specifikacij in primerjava različic (5. 12. 2026)
+
+- Šest postavk s stranmi datasheeta (MPU, MCU, brezžično, USB-C, napajanje, logika) in tabela ABX00162 2 GB / 16 GB
+  proti ABX00173 4 GB / 32 GB (str. 6) z opombo, da datasheet za App Lab neposredno na plošči priporoča 4 GB (str. 31).
+- Brezžično: »Wi-Fi 5 (dvopasovni) · Bluetooth 5.1«. Frekvenčnih pasov 2,4 / 5 GHz datasheet ne navaja, zato jih ni.

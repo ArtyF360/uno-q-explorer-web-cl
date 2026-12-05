@@ -74,7 +74,9 @@ describe('geometry', () => {
 
 describe('spatial navigation', () => {
   const board = boardJson as unknown as Board;
-  const pts = board.pins.filter((p) => p.x !== null).map((p) => ({ id: p.id, x: p.x!, y: p.y! }));
+  const pts = board.pins
+    .filter((p) => p.side === 'top' && p.x !== null)
+    .map((p) => ({ id: p.id, x: p.x!, y: p.y! }));
 
   it('moves along a header column', () => {
     expect(nearestInDirection(pts, 'D13', 'down')).toBe('D12');

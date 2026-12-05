@@ -4,6 +4,22 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+### Sklop faz 2 + 3 · Raziskovanje in deljenje
+
+- Spodnja stran: 120 pinov B1 JMISC in B2 JMEDIA (str. 22–26), deli JMEDIA, JMISC, STM32U585, eMMC, kristala;
+  zrcaljeni skoznji konektorji JDIGITAL, JANALOG, JSPI (D-037, D-038).
+- 3D obrat plošče, pogleda Zgornja / Spodnja stran, samodejni obrat ob izbiri z druge strani (D-039).
+- Iskanje pinov in delov na obeh straneh (SPI, A0, PWM, I²C …) z označevanjem na plošči (D-040).
+- Filtri kategorij (posivijo, »Pokaži vse«) (D-041).
+- Stanje v URL: `#pin=…`, `#part=…`, `#side=bottom` (D-042).
+- Zavihek Koda z izseki uradnih primerov Arduino App Lab, pripetih na commit, z licenco MPL-2.0 (D-043).
+- Signalne poti iz besedila datasheeta s številčenimi stopnjami in stranmi (D-044).
+- Izvoz PNG (z virom) in PDF (tisk, ležeče A4) (D-045).
+- Pas specifikacij in primerjava ABX00162 2 GB / 16 GB in ABX00173 4 GB / 32 GB (D-046).
+- Opozorila: 1,8 V za MPU pine spodaj, »toleranca na 5 V ni potrjena« tudi za zvočne pine; smer +1V8 (KI-017).
+- Testi: 72 unit (+ spodnja stran, poti, specifikacije, primeri kode, iskanje, URL), 44 functional e2e (+ 10: obrat
+  s preverjanjem pikslov, animacija, iskanje, filtri, URL, opozorila spodaj, Koda, poti, izvoz, axe).
+
 ### Faza 1 · Zgornja stran
 
 - `board.json`: vsi pini in deli zgornje strani iz datasheeta rev 16 (s stranmi).

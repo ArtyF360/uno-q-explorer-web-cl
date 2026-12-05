@@ -5,13 +5,37 @@
   import BoardStage from './components/board/BoardStage.svelte';
   import PartList from './components/panels/PartList.svelte';
   import DetailPanel from './components/panels/DetailPanel.svelte';
+  import SpecsStrip from './components/panels/SpecsStrip.svelte';
   import { i18n, t } from './i18n/index.svelte';
-  import { ui } from './lib/ui.svelte';
+  import { homeSide, partById, pinById } from './lib/board';
+  import { formatHash, parseHash } from './lib/hash';
+  import { select, showSide, ui } from './lib/ui.svelte';
 
   // <html lang> sledi izbranemu jeziku (preklop brez ponovnega nalaganja).
   $effect(() => {
     document.documentElement.lang = i18n.lang;
     document.title = `${t('app.title')} – ${t('app.tagline')}`;
+  });
+
+  // Stanje v URL: #pin=D13, #part=stm32u585, #side=bottom (povezavo lahko deliš).
+  function applyHash() {
+    const h = parseHash(location.hash);
+    const sel = h.selected;
+    const exists = sel && (sel.kind === 'pin' ? pinById.has(sel.id) : partById.has(sel.id));
+    if (h.side) showSide(h.side);
+    if (exists) select(sel);
+    else if (sel) select(null);
+    if (exists && h.side) showSide(h.side);
+  }
+  applyHash();
+  $effect(() => {
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+  });
+  $effect(() => {
+    const sel = ui.selected;
+    const hash = formatHash(sel, ui.side, sel ? homeSide(sel) : null);
+    if (hash !== location.hash) history.replaceState(null, '', hash || location.pathname + location.search);
   });
 
   let legendOpen = $state(true);
@@ -66,9 +90,7 @@
   </main>
 
   <HudFrame id="specs" title={t('specs.title')} icon="spec" cat="var(--cat-analog)" class="specs">
-    <p class="placeholder">
-      {t('specs.empty')} <span class="soon-inline">{t('common.comingSoon', { phase: 2 })}</span>
-    </p>
+    <SpecsStrip />
   </HudFrame>
 
   <footer class="footer">{t('app.source')}</footer>
@@ -131,17 +153,6 @@
   #legend-list {
     overflow: auto;
     min-height: 0;
-  }
-  .placeholder {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-  .soon-inline {
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-muted);
   }
   .legend-toggle {
     align-self: flex-start;

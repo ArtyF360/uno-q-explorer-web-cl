@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { i18n, t } from '../../../i18n/index.svelte';
   import { board, datasheetUrl, homeSide, partById, pinById } from '../../../lib/board';
   import { QUIZ_LENGTH, accepts, answersOf, shuffled } from '../../../lib/learn';
@@ -25,6 +26,8 @@
   let revealed = $state(false);
   let feedback = $state<{ ok: boolean; text: string } | null>(null);
   let finished = $state(false);
+  /** Pravilen odgovor s plošče (za ponovno oznako ob vrnitvi v učni način). */
+  let picked = $state<Selection | null>(null);
 
   const q = $derived(questions[index]);
 
@@ -46,6 +49,7 @@
     solved = false;
     revealed = false;
     feedback = null;
+    picked = null;
     ui.marks = {};
     select(null);
     fitBoard();
@@ -57,6 +61,7 @@
     if (accepts(q, sel)) {
       solved = true;
       if (!revealed) score++;
+      picked = sel;
       feedback = { ok: true, text: t('learn.quiz.correctItem', { name: nameOf(sel) }) };
       ui.marks = markAll([sel], 'ok');
       setPickListener(null);
@@ -86,12 +91,17 @@
       feedback = { ok: true, text: q.options[q.answer][i18n.lang] };
       return;
     }
-    const answers = answersOf(q);
+    showAnswers(q);
+    feedback = { ok: true, text: t('learn.quiz.revealed') };
+  }
+
+  /** Pokaže pravilne odgovore na plošči (pomoč po dveh napačnih poskusih). */
+  function showAnswers(question: QuizQuestion) {
+    const answers = answersOf(question);
     // Če ni nobenega odgovora na prikazani strani, obrni ploščo (npr. STM32U585 je spodaj).
     if (!answers.some((a) => homeSide(a) === ui.side) && answers[0]) showSide(homeSide(answers[0]));
     ui.marks = markAll(answers, 'hint');
     frameItems(answers);
-    feedback = { ok: true, text: t('learn.quiz.revealed') };
   }
 
   function next() {
@@ -106,6 +116,25 @@
   }
 
   $effect(() => () => setPickListener(null));
+
+  /**
+   * Ob vrnitvi v učni način (D-057) kviz nadaljuje pri istem vprašanju: menjava načina je počistila izbiro,
+   * oznake in poslušalca klikov (D-052), zato tu spet postavimo stanje plošče; točke, napredek in odziv ostanejo.
+   * - rešeno s klikom: kliknjeni element je spet označen in izbran (Podrobnosti), plošča na njegovi strani;
+   * - pokazan odgovor: oznake pomoči, prava stran in okvir odgovorov kot po kliku »Pokaži odgovor«;
+   * - nerešeno vprašanje »Kje je …?«: klik na ploščo spet šteje.
+   */
+  $effect(() => {
+    if (ui.mode !== 'learn') return;
+    untrack(() => {
+      if (!q || finished || q.type !== 'find') return;
+      if (picked) {
+        ui.marks = markAll([picked], 'ok');
+        select(picked, 'board');
+      } else if (revealed) showAnswers(q);
+      if (!solved) setPickListener(onPick);
+    });
+  });
 </script>
 
 <div class="mp" data-testid="quiz">

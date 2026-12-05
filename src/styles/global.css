@@ -103,8 +103,12 @@ input {
   [data-testid='path-band'] button:not([aria-pressed='true']) {
     display: none !important;
   }
+  [data-slot='aside'] {
+    display: none !important;
+  }
   .main {
     grid-template-columns: minmax(0, 1fr) 22rem !important;
+    grid-template-areas: 'board right' !important;
     break-inside: avoid;
   }
   [data-frame='board'],

@@ -37,6 +37,17 @@ Pomočnik bo predlagal pine in napetost za izbran senzor, zato potrebuje strojno
   in pravila izbire (npr. senzor 5 V → samo pini z `tolerant5V = input`, sicer pretvornik nivojev). Brez vrednosti, ki
   jih datasheet ne navaja (npr. izhodni tok pinov).
 
+## Naslednji sklop: kontekstna pomoč in stanje učnih dejavnosti (iz neodvisnega pregleda PR #8)
+
+Ni izvedeno; zapisano kot odvisnost za naslednji sklop (po potrditvi uporabnika):
+
+- **Ločitev vlog:** učne dejavnosti (kviz, vodeni ogled) · Podrobnosti in legenda · dejanski `ProjectHelper`, ki bo
+  dosegljiv v desnem območju kontekstne pomoči (KI-030).
+- **Skupni kontekst plošče:** `ui.marks`, `ui.selected`, poslušalec klikov (`setPickListener`) in `resetContext()`
+  si danes deli en sam aktivni zavihek. Če bosta dejavnost in pomočnik delovala hkrati, je treba najprej določiti,
+  kdo je lastnik oznak, izbire in klikov (npr. oznake po virih, prednost aktivne dejavnosti) – ob ohranitvi D-052.
+- **Stanje med zavihki** učnega panela (KI-029).
+
 ## Vedno (vsaka faza)
 
 - `npm run verify` zelen; postavitev preverjena pri 1280 × 720, 1920 × 1080, 2560 × 1440, 3840 × 2160.

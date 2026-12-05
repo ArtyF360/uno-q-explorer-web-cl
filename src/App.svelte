@@ -12,6 +12,7 @@
   import { focusExists, homeSide } from './lib/board';
   import { formatHash, parseHash } from './lib/hash';
   import { select, setMode, showSide, ui } from './lib/ui.svelte';
+  import { cubicOut } from 'svelte/easing';
 
   // <html lang> sledi izbranemu jeziku (preklop brez ponovnega nalaganja).
   $effect(() => {
@@ -41,6 +42,37 @@
     if (hash !== location.hash) history.replaceState(null, '', hash || location.pathname + location.search);
   });
 
+  /**
+   * Prilagodljiv delovni prostor (D-057): isti trije stolpci, razporejeni glede na način.
+   * Raziskovanje in primerjava: stranski panel · plošča · Podrobnosti. Učni način: plošča · učni panel ·
+   * Podrobnosti (učna vsebina → učne dejavnosti → pomoč v kontekstu). Stolpce prerazporedi ključen {#each},
+   * zato se komponente ne namestijo znova (plošča, Podrobnosti in dejavnosti obdržijo stanje), vrstni red
+   * fokusa pa sledi vidnemu vrstnemu redu.
+   */
+  type Slot = 'aside' | 'board' | 'right';
+  const layout = $derived(ui.mode === 'learn' ? 'learn' : 'explore');
+  const order = $derived<Slot[]>(
+    layout === 'learn' ? ['board', 'aside', 'right'] : ['aside', 'board', 'right'],
+  );
+  const ASIDE = {
+    explore: { id: 'parts', title: 'parts.title', icon: 'list', cat: 'var(--cat-digital)' },
+    compare: { id: 'compare', title: 'compare.frame', icon: 'list', cat: 'var(--cat-analog)' },
+    learn: { id: 'learn', title: 'learn.title', icon: 'info', cat: 'var(--cat-soc-gpio)' },
+  } as const;
+  const aside = $derived(ASIDE[ui.mode]);
+
+  // Ob menjavi razporeditve stolpec zdrsne na novo mesto (prostorska orientacija); širina se spremeni takoj.
+  const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  function slide(_node: Element, { from, to }: { from: DOMRect; to: DOMRect }) {
+    const dx = from.left - to.left;
+    if (reduceMotion || Math.abs(dx) < 1) return { duration: 0 };
+    return {
+      duration: 260,
+      easing: cubicOut,
+      css: (_t: number, u: number) => `transform: translateX(${u * dx}px)`,
+    };
+  }
+
   let legendOpen = $state(true);
   // Ob prvi izbiri se legenda zloži, da imajo podrobnosti prostor (pri vseh ciljnih ločljivostih 16 : 9
   // je razmerje enako). Ko jo uporabnik sam odpre ali zapre, se to ne zgodi več.
@@ -58,48 +90,53 @@
     <CategoryChips mode="filters" />
   </div>
 
-  <main class="main">
-    {#if ui.mode === 'compare'}
-      <HudFrame id="compare" title={t('compare.frame')} icon="list" cat="var(--cat-analog)" class="col">
-        <ComparePanel />
-      </HudFrame>
-    {:else if ui.mode === 'learn'}
-      <HudFrame id="learn" title={t('learn.title')} icon="info" cat="var(--cat-soc-gpio)" class="col">
-        <LearnPanel />
-      </HudFrame>
-    {:else}
-      <HudFrame id="parts" title={t('parts.title')} icon="list" cat="var(--cat-digital)" class="col">
-        <PartList />
-      </HudFrame>
-    {/if}
+  <main class="main" class:learn={layout === 'learn'} data-layout={layout}>
+    {#each order as slot (slot)}
+      <div class="slot slot-{slot}" data-slot={slot} animate:slide>
+        {#if slot === 'aside'}
+          <HudFrame id={aside.id} title={t(aside.title)} icon={aside.icon} cat={aside.cat} class="col">
+            <!-- Vsi trije paneli ostanejo nameščeni: dejavnost učnega načina ob vrnitvi nadaljuje (D-057). -->
+            <div class="pane" hidden={ui.mode !== 'explore'}><PartList /></div>
+            <div class="pane" hidden={ui.mode !== 'compare'}><ComparePanel /></div>
+            <div class="pane" hidden={ui.mode !== 'learn'}><LearnPanel /></div>
+          </HudFrame>
+        {:else if slot === 'board'}
+          <HudFrame id="board" title={t('board.title')} icon="board" cat="var(--cat-mipi-dsi)" class="col">
+            <BoardStage />
+          </HudFrame>
+        {:else}
+          <div class="right col">
+            <HudFrame
+              id="details"
+              title={t('details.title')}
+              icon="info"
+              cat="var(--cat-soc-gpio)"
+              class="grow"
+            >
+              <DetailPanel />
+            </HudFrame>
 
-    <HudFrame id="board" title={t('board.title')} icon="board" cat="var(--cat-mipi-dsi)" class="col">
-      <BoardStage />
-    </HudFrame>
-
-    <div class="right col">
-      <HudFrame id="details" title={t('details.title')} icon="info" cat="var(--cat-soc-gpio)" class="grow">
-        <DetailPanel />
-      </HudFrame>
-
-      <HudFrame id="legend" title={t('legend.title')} icon="legend" cat="var(--cat-other)">
-        <button
-          type="button"
-          class="legend-toggle"
-          aria-expanded={legendOpen}
-          aria-controls="legend-list"
-          onclick={() => {
-            legendTouched = true;
-            legendOpen = !legendOpen;
-          }}
-        >
-          {legendOpen ? t('legend.hide') : t('legend.show')}
-        </button>
-        <div id="legend-list" hidden={!legendOpen}>
-          <CategoryChips mode="legend" />
-        </div>
-      </HudFrame>
-    </div>
+            <HudFrame id="legend" title={t('legend.title')} icon="legend" cat="var(--cat-other)">
+              <button
+                type="button"
+                class="legend-toggle"
+                aria-expanded={legendOpen}
+                aria-controls="legend-list"
+                onclick={() => {
+                  legendTouched = true;
+                  legendOpen = !legendOpen;
+                }}
+              >
+                {legendOpen ? t('legend.hide') : t('legend.show')}
+              </button>
+              <div id="legend-list" hidden={!legendOpen}>
+                <CategoryChips mode="legend" />
+              </div>
+            </HudFrame>
+          </div>
+        {/if}
+      </div>
+    {/each}
   </main>
 
   <HudFrame id="specs" title={t('specs.title')} icon="spec" cat="var(--cat-analog)" class="specs">
@@ -148,14 +185,49 @@
     text-transform: uppercase;
     color: var(--text-heading);
   }
+  /*
+   * Razmerja (D-057): raziskovanje ≈ 20 % · 55 % · 25 %, učni način ≈ 46 % · 28 % · 26 %. Stranska stolpca imata
+   * najmanjšo širino v rem (besedilo se skalira z oknom) in največjo, da vrstice ostanejo berljive; plošča dobi
+   * preostanek. Pri vseh ciljnih ločljivostih (od 1280 px) so vsi trije stolpci uporabni hkrati.
+   */
   .main {
     display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr) 22rem;
+    grid-template-columns: clamp(17rem, 20%, 30rem) minmax(0, 1fr) clamp(22rem, 25%, 36rem);
+    grid-template-areas: 'aside board right';
     gap: 1rem;
     min-height: 0;
   }
+  .main.learn {
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 28%, 38rem) clamp(20rem, 26%, 34rem);
+    grid-template-areas: 'board aside right';
+  }
+  .slot {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+  .slot-aside {
+    grid-area: aside;
+  }
+  .slot-board {
+    grid-area: board;
+  }
+  .slot-right {
+    grid-area: right;
+  }
   .main :global(.col) {
     min-height: 0;
+  }
+  .pane {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .pane[hidden] {
+    display: none;
   }
   .right {
     display: flex;

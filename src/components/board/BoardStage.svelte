@@ -224,7 +224,9 @@
   });
 
   const atHome = $derived(ui.view.s === 1 && ui.view.nx === 0 && ui.view.ny === 0);
-  const transform = $derived(`translate(${ui.view.nx * W}px, ${ui.view.ny * H}px) scale(${ui.view.s})`);
+  // Premik v odstotkih velikosti .viewport (= okvir plošče, inset: 0): enako kot nx · W, a brskalnik ga
+  // preračuna takoj ob spremembi okna, brez čakanja na ResizeObserver (sicer en izris s staro velikostjo).
+  const transform = $derived(`translate(${ui.view.nx * 100}%, ${ui.view.ny * 100}%) scale(${ui.view.s})`);
   const zoomLabel = $derived(
     ui.view.s.toLocaleString(i18n.lang === 'sl' ? 'sl-SI' : 'en-GB', { maximumFractionDigits: 1 }),
   );

@@ -89,7 +89,7 @@ test('fit board resets zoom and pan, keeps the selection and is disabled at 1×'
   await expect(fit).toBeEnabled();
   await fit.click();
   await expect.poll(() => zoomLevel(page)).toBe(1);
-  await expect(page.getByTestId('viewport')).toHaveAttribute('style', /translate\(0px, 0px\) scale\(1\)/);
+  await expect(page.getByTestId('viewport')).toHaveAttribute('style', /translate\(0%, 0%\) scale\(1\)/);
   await expect(fit).toBeDisabled();
   await expect(page.getByTestId('details-name')).toHaveText('QRB2210');
 });

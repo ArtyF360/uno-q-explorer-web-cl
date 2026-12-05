@@ -530,3 +530,11 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - CC BY-SA 4.0 dovoljuje javno deljenje z navedbo avtorja, povezavo na licenco in navedbo sprememb. Kopiji sta
   nespremenjeni; navedba je v `reference/datasheet/LICENSE.md` ob datotekah in v README. Povezava »Referenčna kopija
   PDF (rev. 16)« zato ostane. Kopiji ne gresta v build (check-dist).
+
+## D-056 · Premik pogleda v odstotkih okvirja (5. 12. 2026)
+
+- CI #36 je padel na testu »resizing the window …« (vrnitev na 1280 × 720). Napaka je bila že na `main` (lokalno 2–3 od
+  15 ponovitev): premik `translate(nx · W px)` je uporabljal velikost iz ResizeObserverja, ki se posodobi z zamikom,
+  zato je bil prvi izris po spremembi okna lahko s staro velikostjo.
+- Popravek: `translate(nx · 100 %, ny · 100 %)` glede na `.viewport` (inset: 0 = okvir plošče). Vrednost je enaka,
+  brskalnik jo preračuna takoj ob spremembi okna. Test ni spremenjen; 30 / 30 ponovitev uspešnih.

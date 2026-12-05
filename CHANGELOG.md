@@ -4,6 +4,17 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+### Learning Architecture 2.0 · blok A (issue #9)
+
+- Lastništvo konteksta plošče: ploščo upravlja vedno ena dejavnost; menjava dejavnosti ali načina počisti ploščo in
+  jo preda novi dejavnosti, ki obnovi svoje stanje (D-060).
+- Kviz in vodeni ogled ohranita stanje tudi ob menjavi zavihka (KI-029); vsaka dejavnost ima svoj gumb »Ponastavi«.
+- Pomočnik projekta je v desnem stolpcu (»Pomoč«: Podrobnosti · Pomočnik projekta); ploščo označi samo na zahtevo
+  »Pokaži na plošči«, »Nazaj na dejavnost« obnovi dejavnost. Med tem klik na ploščo ne šteje kot odgovor (KI-030).
+- Vrstica pod ploščo pove, kdo upravlja ploščo in ali je klik odgovor.
+- Protokol sodelovanja agentov (D-059).
+- Testi: 98 unit, 82 functional e2e (lastništvo, prekrivanje, povezave URL, nazaj / naprej, hitro zaporedje menjav).
+
 ### Prilagodljiv delovni prostor
 
 - Raziskovanje: stranski panel · plošča · Podrobnosti ≈ 20 / 55 / 25 %; učni način: plošča · učni panel ·

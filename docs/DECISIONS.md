@@ -642,3 +642,42 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 
 - **Avtonomija:** protokol ne dovoljuje samodejne združitve, izdaje ali širitve obsega projekta.
 - **Posledice:** brez sprememb aplikacije, testov ali infrastrukture.
+
+## D-060 · Learning Architecture 2.0, blok A: lastništvo konteksta plošče in kontekstna pomoč (potrjeno, 5. 12. 2026)
+
+- **Vir:** predlog »Learning Architecture 2.0« (ChatGPT), tehnična ocena in potrjeni obseg v issueju #9. Odobren je
+  samo blok A; učna vsebina in točkovanje se ne spremenita (bloki B–D niso izvedeni).
+- **Zakaj:** kviz, ogled in pomočnik so imeli vsak svoj učinek na `ui.mode`, ki je pisal v oznake, izbiro, pogled
+  in poslušalca klikov. To je delovalo samo, ker je bil nameščen en zavihek naenkrat. Ohranjanje stanja med zavihki
+  (KI-029) in pomočnik v desnem stolpcu (KI-030) bi brez pravil povzročila prepisovanje konteksta.
+- **Lastnik konteksta** (`src/lib/owner.ts`, `src/lib/ui.svelte.ts`): ploščo upravlja natanko en lastnik.
+  - Osnovni lastnik je izpeljan, ne shranjen: `mode === 'learn' ? learnTab : mode` (`explore`, `compare`, `quiz`,
+    `tour`). Začasni lastnik je prekrivanje pomočnika (`overlay = 'helper'`, samo v učnem načinu).
+  - Vsaka sprememba načina, dejavnosti ali prekrivanja gre skozi en prehod: če se lastnik zamenja, se kontekst
+    počisti (D-052), nato ga novi lastnik obnovi s `restore()` iz svojega stanja. Učinki dejavnosti na `ui.mode`
+    so odstranjeni.
+  - Dejavnosti ploščo spreminjajo samo prek `boardContext(id)`; vsaka sprememba je brez učinka, kadar `id` ni
+    trenutni lastnik (neaktivne dejavnosti se plošče ne dotaknejo). Poslušalec klikov ni več izvožen.
+  - Registracija `registerOwner(id, { restore })`: trenutni lastnik ob prijavi takoj obnovi kontekst (neposredna
+    povezava); odjava velja samo za isti objekt (ponovna namestitev ne izbriše nove prijave); odjava trenutnega
+    lastnika počisti ploščo.
+- **Prekrivanje pomočnika** (odločitve lastnika 2 in 3): ploščo označi samo »Pokaži na plošči« ali čip pina (ta še
+  izbere pin in odpre Podrobnosti). Med prekrivanjem klik na ploščo pokaže podrobnosti in ne šteje kot odgovor.
+  Sprememba izbir med prekrivanjem pokaže nov predlog (stara izbira se počisti); če predloga ni več (manjka izbira
+  ali neznana napetost), se prekrivanje konča. Konec: »Nazaj na dejavnost« (v pomočniku in pod ploščo), menjava
+  dejavnosti ali načina, dejanje dejavnosti (npr. »Naprej« v kvizu). **Menjava desnega zavihka prekrivanja ne
+  konča** – gumb pod ploščo je viden ne glede na zavihek, čip pina pa sam odpre Podrobnosti.
+- **Postavitev:** učni panel ima zavihka Kviz · Vodeni ogled (oba ostaneta nameščena, `hidden`); desni stolpec je
+  v učnem načinu »Pomoč« z zavihkoma Podrobnosti · Pomočnik projekta (vzorec ARIA tabs), legenda ostane spodaj in se
+  zloži tudi ob odprtju pomočnika (dokler je uporabnik ne odpre ali zapre sam). Raziskovanje in primerjava sta
+  nespremenjena (samo Podrobnosti).
+- **Kdo upravlja ploščo:** vrstica pod ploščo v učnem načinu (`role="status"`) pove lastnika in ali je klik na ploščo
+  odgovor (samo kviz z nerešenim vprašanjem »Kje je …?«).
+- **Ponastavitev in hramba** (odločitvi 4 in 5): »Ponastavi« ločeno v kvizu, ogledu in pomočniku; stanje dejavnosti
+  samo v pomnilniku seje (ob ponovnem nalaganju se začne znova, izbira iz povezave URL ostane).
+- **D-052:** pravila 1–4 ostanejo; menjava načina še vedno počisti izbiro, oznake, iskanje in poslušalca.
+  Pravilo 5 se glasi: kviz šteje samo izbire na plošči, ko je kviz lastnik konteksta. Menjava zavihka dejavnosti ne
+  ponastavi več (KI-029), ampak preda kontekst. Izbire iz panelov (čipi, Podrobnosti → Povezano) nikoli niso
+  odgovor.
+- **Zavrnjeno:** oznake po virih z združevanjem (enaki odtenki iz dveh virov zmedejo; izbire in pogleda ni mogoče
+  združiti); samodejne oznake pomočnika, kadar dejavnost miruje (skrito pravilo).

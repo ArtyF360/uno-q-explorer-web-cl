@@ -39,6 +39,9 @@ Interaktivna spletna stran, na kateri otrok raziskuje ploščo Arduino UNO Q. Gl
   Vsak pin/del ima stabilen `id` (`pin-D13`, `part-qrb2210`), je fokusirljiv in ima `aria-label`.
   Slika in plast sta v istem vsebniku z enim CSS transformom (zoom/premik); matematika v `src/lib/geometry.ts`,
   test sinhronizacije v `tests/e2e/sync.spec.ts`. `?hotspots=outline` obrobi vse vroče točke.
+- Kontekst plošče (oznake, izbira, pogled, poslušalec klikov kviza) ima vedno enega lastnika (D-060,
+  `src/lib/owner.ts`): način, dejavnost učnega načina ali prekrivanje pomočnika. Dejavnosti ploščo spreminjajo samo
+  prek `boardContext(id)` in se prijavijo z `registerOwner(id, { restore })`; ne pišejo neposredno v `ui.marks`.
 - `board.json`: `domain` (`mcu` 3,3 V / `mpu` 1,8 V / `power`), `tolerant5V` (`input`/`digital`/`no`/`null`),
   opisne funkcije kot ključi `fn:<ključ>` (prevod v i18n `fn.*`), skupine v i18n `groups.*`. Pin brez znane lege
   ima `x/y = null` in nima vroče točke.

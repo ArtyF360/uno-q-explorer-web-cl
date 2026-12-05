@@ -149,3 +149,87 @@ Posnetki iz razvojnega okolja so bili v PR #3 zamenjani s posnetki iz CI (workfl
 enaki; razlike so samo v izrisu besedila (glajenje robov, CI izriše črke za malenkost širše) in v neopaznih
 odtenkih prelivov (delta ≤ 8 od 255). Večjih razlik (delta > 64) je 1,7–2,1 % pikslov, vse na črkah.
 Od tega commita je vizualni korak v CI obvezen.
+
+## D-021 · Podatkovni model `board.json` (faza 1)
+
+- Pin: `id`, `label`, `header`, `headerPin`, `side`, `x`/`y` (središče v enotah plošče ali `null`), `category`,
+  `domain` (`mcu` = 3,3 V, `mpu` = 1,8 V, `power`, `null`), `mcuPin`, `net`, `alias`, `functions`, `tolerant5V`,
+  `groups`, `text {sl,en}`, `note {sl,en}`, `datasheetPage`.
+- `tolerant5V` po datasheetu (pogl. 9.4, 9.6, 9.7, str. 27–29): `input` (FT: kot vhod prenese 5 V, izhod 3,3 V),
+  `digital` (A2–A5: 5 V samo v digitalnem načinu, kot analogni vhod ne), `no` (A0, A1, D3), `null` (ni navedeno).
+  Unit test zahteva, da so `no` natanko A0, A1 in D3.
+- `functions` so imena signalov iz datasheeta (npr. `SPI2_SCK`). Opisne funkcije so ključi `fn:<ključ>`, ki se
+  prevedejo prek `i18n` (npr. `fn:ground` → »Masa« / »Ground«), da v slovenskem vmesniku ni angleških opisov.
+- Del: `label {sl,en}`, `category` (`mpu`/`mcu`/`power`/`other` → barva kategorije pinov), `shapes` (pravokotniki in
+  krogi v enotah plošče), `text`, `features[]`, `electrical`, `header`, `related[]`, `datasheetPage`.
+- Imena skupin (`SPI2`, `I2C2`, … `GND`) in njihove razlage so v `i18n` pod `groups.<id>`.
+
+## D-022 · Kategorije pinov in barve delov
+
+- JCTL: signalni pini so `soc-gpio` (1,8 V, MPU), +1V8 `power`, GND `gnd`.
+- JANALOG: BOOT, RESET in IOREF so `other` (kot v legendi »Ostalo (BOOT, IOREF, RESET, AREF)«); AREF na JDIGITAL tudi.
+- JSPI: MISO / SCK / MOSI `digital` (MCU 3,3 V), RESET `other`, +5V `power`, GND `gnd`.
+- Deli s konektorji so obarvani po domeni: JCTL `mpu`; JDIGITAL, JANALOG, JSPI, QWIIC `mcu`. RGB LED 1–2 `mpu`
+  (GPIO procesorja), RGB LED 3–4 in LED matrika `mcu` (STM32U585), PM4125 `power` (str. 15, 13).
+
+## D-023 · Koordinate pinov iz izvirnega SVG; številčenje iz pin mape
+
+- Središče pina = središče zlate ploščice (5 × 5) v `reference/svg/board-top.svg` (npr. D21: ploščica
+  354…359 × 129,3…134,3 → 356,5 / 131,8). S tem je rešen del KI-004 (JSPI).
+- Razpored številk JCTL in JSPI iz pin mape na str. 12: JCTL – v vrstici _i_ (od zgoraj) levo pin 10 − 2_i_, desno
+  9 − 2_i_; JSPI – zgornja vrstica 5 · 3 · 1, spodnja 6 · 4 · 2.
+- **QWIIC brez posameznih vročih točk:** datasheet podaja signale pinov 1–4, ne pa, kateri kontakt na priključku je
+  pin 1. Pini QWIIC so v `board.json` z `x/y = null`, dosegljivi so prek dela QWIIC (zavihek Povezano); v podrobnostih
+  piše, da lega v datasheetu ni označena (KI-009).
+- Testi preverijo, da so vsi pini znotraj obrisa svojega konektorja in da se vroče točke (r = 7,5) ne prekrivajo.
+
+## D-024 · Povečava in premik: en transform za ilustracijo in plast
+
+- Slika in SVG plast Hotspots sta v istem vsebniku `.viewport`, ki ga premika in povečuje en sam
+  `transform: translate() scale()` (izhodišče 0 0). Obe plasti zapolnita isti okvir z isto preslikavo
+  (`object-fit: contain` = `preserveAspectRatio="xMidYMid meet"`), zato je neskladje nemogoče po zasnovi.
+- Pogled je shranjen relativno na velikost okvirja (`nx = tx / W`), zato sprememba velikosti okna ohrani izrez.
+- Povečava 1–8 ×; gumba ± (× 1,5 okoli središča), kolešček (okoli kazalca), vlečenje pri povečavi > 1 (prag 4 px,
+  da klik ostane klik); klik na del v seznamu približa del na sredino. Robovi so omejeni, praznine ni.
+- Animacija (0,26 s) samo pri gumbih in kliku na del; pri `prefers-reduced-motion` je ni. Med animacijo je oblaček
+  skrit, nato se postavi po dejanskem zaslonskem položaju vroče točke.
+- Matematika je v `src/lib/geometry.ts` (unit testi), sinhronizacijo preverja `tests/e2e/sync.spec.ts`: geometrija
+  (< 0,5 px za vseh 48 pinov) in dejanski piksli (pod središčem vroče točke je zlata ploščica, pol koraka stran ni).
+
+## D-025 · Tipkovnica: dve tabulatorski postaji in puščice
+
+- Plast ima dve skupini z `roving tabindex`: deli in pini. Tab vstopi v skupino, puščice se premikajo prostorsko
+  (`src/lib/spatial.ts`: najbližja točka v smeri, odmik pravokotno šteje 3 ×), Enter / preslednica izbere, Esc počisti.
+  Tako ni 68 tabulatorskih postankov, vsak pin in del pa je dosegljiv. Vsak del je dosegljiv s Tab tudi v seznamu
+  komponent.
+- Fokus pokaže oblaček (kot miška); pri povečavi se pogled premakne, da je fokusirana točka vidna.
+- Zavihki v podrobnostih po vzorcu WAI-ARIA Tabs (puščice, Home, End).
+
+## D-026 · Obroba skupine
+
+Ob kliku na pin se obrobijo pini njegove prve skupine (pri D13: SPI2 = D10–D13 in JSPI MISO / SCK / MOSI). V zavihku
+Povezano lahko otrok izbere drugo skupino pina (npr. PWM pri ~D11). Pri delu s konektorjem se obrobijo vsi pini
+konektorja. Obroba je bel obroč – loči se od izbranega pina (temno moder obroč) in od lebdenja (barva kategorije).
+
+## D-027 · Opozorila o napetosti
+
+- Vsak signalni pin ima oznako »MCU pin · logika 3,3 V« ali »MPU pin · logika 1,8 V«.
+- `tolerant5V = no` (A0, A1, D3) → opozorilo »Ta pin ne prenese 5 V.« v podrobnostih **in** v oblačku.
+- Pini MPU (JCTL) → opozorilo, da so signali 1,8 V in da 3,3 V ali 5 V ne priklapljaj (datasheet str. 27: vsi
+  signali JCTL so 1,8 V).
+- Unit test prepove napačno poenostavitev »uniči« / »destroy« v vseh besedilih.
+
+## D-028 · Legenda se ob prvi izbiri zloži
+
+Ker se korenska pisava skalira z oknom, je razmerje stolpcev pri vseh ciljnih ločljivostih 16 : 9 enako, zato je bil
+panel podrobnosti povsod enako utesnjen (zavihek Povezano je bil skrit pod robom). Legenda (zložljiva po predajnem
+opisu) se zato ob prvi izbiri zloži; ko jo otrok sam odpre ali zapre, ostane tako, kot jo je nastavil.
+
+## D-029 · Viri besedil delov
+
+- Vsa dejstva o delih so iz datasheeta (strani v `datasheetPage`): QRB2210 str. 6, LPDDR4X / WCBN3536A / USB-C /
+  ANX7625 str. 7 (USB-C tudi str. 30: pri DisplayPort Alt-Mode je prenos USB počasnejši), PM4125 str. 13,
+  LED str. 15, gumb POWER str. 34, luknje str. 35.
+- Fotografija odloča samo o legi: proizvajalca pomnilnika, ki se vidi na fotografiji, ne navajamo.
+- Tuljava 3R3 je na ilustraciji, datasheet je ne opisuje: samo najkrajši opis, brez strani in brez vrednosti (KI-012).
+- Zavihek brez podatkov se ne prikaže (npr. Električno pri delu brez električnih podatkov); zavihek Koda pride v fazi 3.

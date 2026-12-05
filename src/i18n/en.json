@@ -31,12 +31,20 @@
   },
   "parts": {
     "title": "Components",
-    "empty": "The list of board parts will be here. Clicking a part will zoom to it on the board."
+    "empty": "The list of board parts will be here. Clicking a part will zoom to it on the board.",
+    "hint": "Click a part to zoom to it on the board.",
+    "listLabel": "Parts on the top side"
   },
   "board": {
     "title": "Interactive board",
     "altTop": "Illustration of the Arduino UNO Q board from the top. USB-C and the POWER button are at the top, the JANALOG header on the left, JDIGITAL on the right, the LED matrix at the bottom left.",
-    "altBottom": "Illustration of the bottom side of the Arduino UNO Q board. Connector B2 JMEDIA is at the top, B1 JMISC at the bottom."
+    "altBottom": "Illustration of the bottom side of the Arduino UNO Q board. Connector B2 JMEDIA is at the top, B1 JMISC at the bottom.",
+    "pins": "Pins on the top side",
+    "parts": "Parts on the top side",
+    "keys": "On the board: arrow keys move between pins or parts, Enter selects, Esc clears the selection. The mouse wheel or the + and − buttons zoom, drag to move the board.",
+    "pinLabel": "{label} – {category}, {header} pin {n}",
+    "partLabel": "{label} – {category}",
+    "zoomLevel": "Zoom {value} ×"
   },
   "toolbar": {
     "label": "Board tools",
@@ -48,7 +56,32 @@
   },
   "details": {
     "title": "Details",
-    "empty": "Click a part or a pin on the board. You will read what it does here."
+    "empty": "Click a part or a pin on the board. You will read what it does here.",
+    "tabs": "Detail tabs",
+    "tab": {
+      "functions": "Functions",
+      "electrical": "Electrical",
+      "code": "Code",
+      "related": "Related"
+    },
+    "datasheet": "Datasheet, page {page}",
+    "datasheetAria": "Open the datasheet at page {page} (new window)",
+    "clear": "Clear selection",
+    "pinOf": "{header} · pin {n}",
+    "alias": "Other name",
+    "header": "Connector",
+    "mcuPin": "Microcontroller pin",
+    "net": "Net",
+    "logic": "Logic",
+    "tolerance": "5 V",
+    "note": "Important",
+    "groups": "Groups",
+    "groupPins": "Pins in group {group}",
+    "showGroup": "Outline group {group}",
+    "headerPins": "Connector pins",
+    "relatedParts": "Related parts",
+    "noPosition": "The datasheet does not mark where this pin sits on the board.",
+    "features": "What it does"
   },
   "legend": {
     "title": "Legend",
@@ -63,15 +96,93 @@
     "comingSoon": "Available in phase {phase}"
   },
   "categories": {
-    "digital": { "name": "Digital pins / MCU 3.3 V", "short": "Digital" },
-    "analog": { "name": "Analog pins", "short": "Analog" },
-    "power": { "name": "Power", "short": "Power" },
-    "gnd": { "name": "Ground (GND)", "short": "GND" },
-    "other": { "name": "Other (BOOT, IOREF, RESET, AREF)", "short": "Other" },
-    "mipi-dsi": { "name": "MIPI-DSI (display)", "short": "MIPI-DSI" },
-    "mipi-csi": { "name": "MIPI-CSI (camera)", "short": "MIPI-CSI" },
-    "cci": { "name": "CCI / MCLK", "short": "CCI / MCLK" },
-    "soc-gpio": { "name": "SoC GPIO 1.8 V", "short": "SoC GPIO" },
-    "audio": { "name": "Audio", "short": "Audio" }
+    "digital": {
+      "name": "Digital pins / MCU 3.3 V",
+      "short": "Digital"
+    },
+    "analog": {
+      "name": "Analog pins",
+      "short": "Analog"
+    },
+    "power": {
+      "name": "Power",
+      "short": "Power"
+    },
+    "gnd": {
+      "name": "Ground (GND)",
+      "short": "GND"
+    },
+    "other": {
+      "name": "Other (BOOT, IOREF, RESET, AREF)",
+      "short": "Other"
+    },
+    "mipi-dsi": {
+      "name": "MIPI-DSI (display)",
+      "short": "MIPI-DSI"
+    },
+    "mipi-csi": {
+      "name": "MIPI-CSI (camera)",
+      "short": "MIPI-CSI"
+    },
+    "cci": {
+      "name": "CCI / MCLK",
+      "short": "CCI / MCLK"
+    },
+    "soc-gpio": {
+      "name": "SoC GPIO 1.8 V",
+      "short": "SoC GPIO"
+    },
+    "audio": {
+      "name": "Audio",
+      "short": "Audio"
+    }
+  },
+  "voltage": {
+    "mcu": "MCU pin · 3.3 V logic",
+    "mpu": "MPU pin · 1.8 V logic",
+    "power": "Power pin",
+    "no5v": "This pin does not tolerate 5 V.",
+    "input": "As an input it tolerates 5 V. As an output it gives 3.3 V.",
+    "digital": "It tolerates 5 V only in digital mode. As an analog input it does not tolerate 5 V.",
+    "mpuWarn": "This pin's signals are 1.8 V. Do not connect 3.3 V or 5 V.",
+    "warning": "Warning"
+  },
+  "partCategories": {
+    "mpu": "Processor (MPU) · 1.8 V",
+    "mcu": "Microcontroller (MCU) · 3.3 V",
+    "power": "Power",
+    "other": "Other"
+  },
+  "fn": {
+    "ground": "Ground",
+    "aref": "Analog reference",
+    "bootStrap": "Boot mode selection",
+    "ioref": "I/O voltage reference",
+    "mcuReset": "Microcontroller reset",
+    "supply3v3": "3.3 V supply",
+    "supply5v": "5 V supply (input or output)",
+    "vin": "7–24 V power input",
+    "adc": "Analog input (ADC)",
+    "consoleTx": "Console UART TX (SE4)",
+    "consoleRx": "Console UART RX (SE4)",
+    "pmicReset": "PM4125 reset",
+    "vbusDisable": "VBUS power disable"
+  },
+  "groups": {
+    "SPI2": "SPI2 – an SPI bus. The board and a device exchange data over separate wires for clock, sending and receiving.",
+    "I2C2": "I²C2 – an I²C bus. Over two wires (SDA and SCL) the board talks to devices.",
+    "I2C3": "I²C3 – an I²C bus. Over two wires (SDA and SCL) the board talks to devices.",
+    "I2C4": "I²C4 – the I²C bus on the QWIIC connector.",
+    "USART1": "USART1 – a UART serial link. TX sends, RX receives.",
+    "FDCAN1": "FDCAN1 – a CAN bus for messages between devices. TX sends, RX receives.",
+    "PWM": "PWM – the pin switches its output on and off very fast. This way you can, for example, dim a light.",
+    "ADC": "ADC – analog inputs that measure voltage.",
+    "DAC": "DAC – the pin can produce a voltage by itself.",
+    "OPAMP2": "OPAMP2 – an amplifier inside the microcontroller with two inputs and an output.",
+    "SE4": "SE4 – the processor's system console (UART).",
+    "5V_SYS": "5V_SYS – the board's 5 V net.",
+    "PWR_3P3V": "PWR_3P3V – the board's 3.3 V net.",
+    "MCU_NRST": "MCU_NRST – the microcontroller reset.",
+    "GND": "GND – ground, the common 0 V point."
   }
 }

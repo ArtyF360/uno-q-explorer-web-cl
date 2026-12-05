@@ -16,3 +16,26 @@ for (const res of RESOLUTIONS) {
     });
   }
 }
+
+// Faza 1: obrobe vseh vročih točk (?hotspots=outline) – neskladje med plastjo in ilustracijo je takoj vidno.
+test('hotspot outlines 1280x720 sl', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.addInitScript(() => localStorage.setItem('unoq.lang', 'sl'));
+  await page.goto('./?hotspots=outline');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByTestId('board-top')).toBeVisible();
+  await expect(page).toHaveScreenshot('hotspots-outline-1280x720-sl.png', { fullPage: true });
+});
+
+// Faza 1: izbran pin D13 z obrobljeno skupino SPI2, oznakami pinov in zavihkom Povezano.
+test('selected pin 1920x1080 sl', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.addInitScript(() => localStorage.setItem('unoq.lang', 'sl'));
+  await page.goto('./');
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByTestId('toggle-labels').click();
+  await page.locator('#pin-D13').click();
+  await page.getByRole('tab', { name: 'Povezano' }).click();
+  await page.mouse.move(1, 1);
+  await expect(page).toHaveScreenshot('selected-d13-1920x1080-sl.png', { fullPage: true });
+});

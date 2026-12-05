@@ -1,5 +1,23 @@
 # Napredek
 
+## Faza 1 · Zgornja stran – na veji `claude/phase-1-top-side` (5. 12. 2026)
+
+- **`src/data/board.json`** za zgornjo stran: 52 pinov (JDIGITAL 18, JANALOG 14, JCTL 10, JSPI 6, QWIIC 4) in 20 delov,
+  vsak podatek s stranjo v datasheetu rev 16 (D-021–D-023, D-029). Pini QWIIC brez koordinat (KI-009).
+- **Plast Hotspots** (`Hotspots.svelte`): 48 vročih točk pinov in 20 delov, `id` `pin-…` / `part-…`, `role="button"`,
+  `aria-label`, lebdenje, izbira, obroba skupine (D-026), oznake pinov, način `?hotspots=outline`.
+- **Oblaček** ob miški in fokusu (ime, kategorija, napetost, opozorilo 5 V, kratek opis).
+- **Seznam komponent:** klik izbere in približa del (D-024).
+- **Podrobnosti:** zavihki Funkcije · Električno · Povezano (Koda v fazi 3), oznaka MCU 3,3 V / MPU 1,8 V,
+  opozorilo 5 V za A0, A1, D3 in 1,8 V za JCTL (D-027), povezava na stran datasheeta.
+- **Povečava** ± in kolešček, premik z vlečenjem, en transform za ilustracijo in plast (D-024).
+- **Tipkovnica:** dve tabulatorski postaji (deli, pini), puščice, Enter / preslednica, Esc (D-025).
+- **Legenda** se ob prvi izbiri zloži (D-028).
+- **Testi:** 39 unit (podatki, pravila točnosti, geometrija, navigacija), 31 functional e2e (+ 18 novih: interakcije,
+  tipkovnica, axe v izbranem stanju, sinhronizacija pri povečavi, kolesčku, premiku in velikosti okna 1280 × 720 …
+  3840 × 2160 z vzorčenjem pikslov), 2 nova vizualna posnetka (obrobe vročih točk, izbran D13).
+- `npm run verify` zelen. Vizualne referenčne posnetke ustvari workflow »Visual baselines« na PR-ju (KI-011).
+
 ## Infrastruktura pred fazo 1 – PR #3 (4. 12. 2026)
 
 - PR #2 združen v `main` po potrditvi (obvezno preverjanje zeleno).

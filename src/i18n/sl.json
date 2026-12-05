@@ -31,12 +31,20 @@
   },
   "parts": {
     "title": "Komponente",
-    "empty": "Tukaj bo seznam delov plošče. Klik na del ga bo približal na plošči."
+    "empty": "Tukaj bo seznam delov plošče. Klik na del ga bo približal na plošči.",
+    "hint": "Klikni del, da ga približaš na plošči.",
+    "listLabel": "Deli zgornje strani"
   },
   "board": {
     "title": "Interaktivna plošča",
     "altTop": "Ilustracija plošče Arduino UNO Q od zgoraj. USB-C in gumb POWER sta zgoraj, header JANALOG levo, JDIGITAL desno, LED matrika levo spodaj.",
-    "altBottom": "Ilustracija spodnje strani plošče Arduino UNO Q. Konektor B2 JMEDIA je zgoraj, B1 JMISC spodaj."
+    "altBottom": "Ilustracija spodnje strani plošče Arduino UNO Q. Konektor B2 JMEDIA je zgoraj, B1 JMISC spodaj.",
+    "pins": "Pini zgornje strani",
+    "parts": "Deli zgornje strani",
+    "keys": "Na plošči: puščice premikajo med pini ali deli, Enter izbere, Esc počisti izbiro. Kolešček miške ali gumba + in − povečata, plošča se premika z vlečenjem.",
+    "pinLabel": "{label} – {category}, {header} pin {n}",
+    "partLabel": "{label} – {category}",
+    "zoomLevel": "Povečava {value} ×"
   },
   "toolbar": {
     "label": "Orodja plošče",
@@ -48,7 +56,32 @@
   },
   "details": {
     "title": "Podrobnosti",
-    "empty": "Klikni del ali pin na plošči. Tukaj boš prebral, kaj dela."
+    "empty": "Klikni del ali pin na plošči. Tukaj boš prebral, kaj dela.",
+    "tabs": "Zavihki podrobnosti",
+    "tab": {
+      "functions": "Funkcije",
+      "electrical": "Električno",
+      "code": "Koda",
+      "related": "Povezano"
+    },
+    "datasheet": "Datasheet, stran {page}",
+    "datasheetAria": "Odpri datasheet na strani {page} (novo okno)",
+    "clear": "Počisti izbiro",
+    "pinOf": "{header} · pin {n}",
+    "alias": "Drugo ime",
+    "header": "Konektor",
+    "mcuPin": "Pin mikrokrmilnika",
+    "net": "Omrežje",
+    "logic": "Logika",
+    "tolerance": "5 V",
+    "note": "Pomembno",
+    "groups": "Skupine",
+    "groupPins": "Pini v skupini {group}",
+    "showGroup": "Obrobi skupino {group}",
+    "headerPins": "Pini konektorja",
+    "relatedParts": "Povezani deli",
+    "noPosition": "Lega tega pina na plošči v datasheetu ni označena.",
+    "features": "Kaj zna"
   },
   "legend": {
     "title": "Legenda",
@@ -63,15 +96,93 @@
     "comingSoon": "Na voljo v fazi {phase}"
   },
   "categories": {
-    "digital": { "name": "Digitalni pini / MCU 3,3 V", "short": "Digitalni" },
-    "analog": { "name": "Analogni pini", "short": "Analogni" },
-    "power": { "name": "Napajanje", "short": "Napajanje" },
-    "gnd": { "name": "Masa (GND)", "short": "GND" },
-    "other": { "name": "Ostalo (BOOT, IOREF, RESET, AREF)", "short": "Ostalo" },
-    "mipi-dsi": { "name": "MIPI-DSI (zaslon)", "short": "MIPI-DSI" },
-    "mipi-csi": { "name": "MIPI-CSI (kamera)", "short": "MIPI-CSI" },
-    "cci": { "name": "CCI / MCLK", "short": "CCI / MCLK" },
-    "soc-gpio": { "name": "SoC GPIO 1,8 V", "short": "SoC GPIO" },
-    "audio": { "name": "Avdio", "short": "Avdio" }
+    "digital": {
+      "name": "Digitalni pini / MCU 3,3 V",
+      "short": "Digitalni"
+    },
+    "analog": {
+      "name": "Analogni pini",
+      "short": "Analogni"
+    },
+    "power": {
+      "name": "Napajanje",
+      "short": "Napajanje"
+    },
+    "gnd": {
+      "name": "Masa (GND)",
+      "short": "GND"
+    },
+    "other": {
+      "name": "Ostalo (BOOT, IOREF, RESET, AREF)",
+      "short": "Ostalo"
+    },
+    "mipi-dsi": {
+      "name": "MIPI-DSI (zaslon)",
+      "short": "MIPI-DSI"
+    },
+    "mipi-csi": {
+      "name": "MIPI-CSI (kamera)",
+      "short": "MIPI-CSI"
+    },
+    "cci": {
+      "name": "CCI / MCLK",
+      "short": "CCI / MCLK"
+    },
+    "soc-gpio": {
+      "name": "SoC GPIO 1,8 V",
+      "short": "SoC GPIO"
+    },
+    "audio": {
+      "name": "Avdio",
+      "short": "Avdio"
+    }
+  },
+  "voltage": {
+    "mcu": "MCU pin · logika 3,3 V",
+    "mpu": "MPU pin · logika 1,8 V",
+    "power": "Napajalni pin",
+    "no5v": "Ta pin ne prenese 5 V.",
+    "input": "Kot vhod prenese 5 V. Kot izhod da 3,3 V.",
+    "digital": "5 V prenese samo v digitalnem načinu. Kot analogni vhod ne prenese 5 V.",
+    "mpuWarn": "Signali tega pina so 1,8 V. Ne priklapljaj 3,3 V ali 5 V.",
+    "warning": "Opozorilo"
+  },
+  "partCategories": {
+    "mpu": "Procesor (MPU) · 1,8 V",
+    "mcu": "Mikrokrmilnik (MCU) · 3,3 V",
+    "power": "Napajanje",
+    "other": "Ostalo"
+  },
+  "fn": {
+    "ground": "Masa",
+    "aref": "Analogna referenca",
+    "bootStrap": "Izbira načina zagona",
+    "ioref": "Referenca napetosti I/O",
+    "mcuReset": "Ponastavitev mikrokrmilnika",
+    "supply3v3": "Napajanje 3,3 V",
+    "supply5v": "Napajanje 5 V (vhod ali izhod)",
+    "vin": "Vhod napajanja 7–24 V",
+    "adc": "Analogni vhod (ADC)",
+    "consoleTx": "Konzola UART TX (SE4)",
+    "consoleRx": "Konzola UART RX (SE4)",
+    "pmicReset": "Ponastavitev PM4125",
+    "vbusDisable": "Izklop napajanja VBUS"
+  },
+  "groups": {
+    "SPI2": "SPI2 – vodilo SPI. Plošča in naprava si izmenjujeta podatke po ločenih žicah za takt, pošiljanje in sprejem.",
+    "I2C2": "I²C2 – vodilo I²C. Po dveh žicah (SDA in SCL) se plošča pogovarja z napravami.",
+    "I2C3": "I²C3 – vodilo I²C. Po dveh žicah (SDA in SCL) se plošča pogovarja z napravami.",
+    "I2C4": "I²C4 – vodilo I²C na priključku QWIIC.",
+    "USART1": "USART1 – serijska povezava UART. TX pošilja, RX sprejema.",
+    "FDCAN1": "FDCAN1 – vodilo CAN za sporočila med napravami. TX pošilja, RX sprejema.",
+    "PWM": "PWM – pin zelo hitro vklaplja in izklaplja izhod. Tako lahko na primer zatemniš lučko.",
+    "ADC": "ADC – analogni vhodi, ki merijo napetost.",
+    "DAC": "DAC – pin lahko sam ustvari napetost.",
+    "OPAMP2": "OPAMP2 – ojačevalnik v mikrokrmilniku z dvema vhodoma in izhodom.",
+    "SE4": "SE4 – sistemska konzola procesorja (UART).",
+    "5V_SYS": "5V_SYS – omrežje 5 V na plošči.",
+    "PWR_3P3V": "PWR_3P3V – omrežje 3,3 V na plošči.",
+    "MCU_NRST": "MCU_NRST – ponastavitev mikrokrmilnika.",
+    "GND": "GND – masa, skupna točka 0 V."
   }
 }

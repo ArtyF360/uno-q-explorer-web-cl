@@ -4,6 +4,16 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+### Faza 1 · Zgornja stran
+
+- `board.json`: vsi pini in deli zgornje strani iz datasheeta rev 16 (s stranmi).
+- Plast Hotspots z vročimi točkami, oblački, obrobo skupine, oznakami pinov in načinom `?hotspots=outline`.
+- Seznam komponent (klik približa del) in panel podrobnosti z zavihki Funkcije, Električno, Povezano.
+- Opozorila: MCU 3,3 V / MPU 1,8 V, »Ta pin ne prenese 5 V« pri A0, A1, D3.
+- Povečava (± in kolešček), premik z vlečenjem, tipkovnica (Tab, puščice, Enter, Esc).
+- Legenda se ob prvi izbiri zloži.
+- Testi: podatki in pravila točnosti, geometrija, sinhronizacija ilustracije in plasti, interakcije, axe.
+
 ### Infrastruktura (PR #3)
 
 - CI v uradni Playwright Docker sliki `v1.63.0-noble` (pripeta na digest) na `ubuntu-24.04`, z `--init`.

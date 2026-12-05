@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { board, partById, pinById } from '../../src/lib/board';
 import { accepts, advise, answersOf, shuffled } from '../../src/lib/learn';
@@ -7,7 +9,7 @@ const pages = board.meta.datasheet.pages;
 const localized = (l: Localized) => l.sl.trim().length > 0 && l.en.trim().length > 0;
 const quiz = (id: string) => board.quiz.find((q) => q.id === id)!;
 
-describe('comparison with UNO R3 (only UNO Q datasheet statements)', () => {
+describe('comparison with UNO R3 (UNO Q datasheet + official UNO R3 datasheet, D-053)', () => {
   const items = board.compare.groups.flatMap((g) => g.items);
   it('has the three groups with items, pages and both languages', () => {
     expect(board.compare.groups.map((g) => g.id)).toEqual(['compatible', 'careful', 'added']);
@@ -27,8 +29,36 @@ describe('comparison with UNO R3 (only UNO Q datasheet statements)', () => {
     for (const id of no5v.pins) expect(pinById.get(id)!.tolerant5V, id).not.toBe('input');
     expect(no5v.pins).toEqual(expect.arrayContaining(['A0', 'A1', 'D3']));
   });
-  it('states no UNO R3 values (the datasheet has none)', () => {
-    for (const it of items) expect(`${it.text.sl} ${it.text.en}`, it.id).not.toMatch(/R3/);
+  it('UNO Q statements stay UNO Q only; UNO R3 values are separate and cite the R3 datasheet', () => {
+    const r3 = board.compare.r3;
+    for (const it of items) {
+      expect(`${it.text.sl} ${it.text.en}`, it.id).not.toMatch(/R3/);
+      if (!it.r3) continue;
+      expect(localized(it.r3.text), it.id).toBe(true);
+      expect(it.r3.page, it.id).toBeGreaterThanOrEqual(1);
+      expect(it.r3.page, it.id).toBeLessThanOrEqual(r3.pages);
+    }
+    expect(items.find((i) => i.id === 'logic')!.r3!.page).toBe(10);
+  });
+  it('the table cites pages of both datasheets for every value', () => {
+    const r3 = board.compare.r3;
+    expect(board.compare.table.length).toBeGreaterThanOrEqual(6);
+    for (const row of board.compare.table) {
+      expect(localized(row.label) && localized(row.q.value) && localized(row.r3.value), row.id).toBe(true);
+      expect(row.q.pages.length && row.r3.pages.length, row.id).toBeTruthy();
+      for (const pg of row.q.pages) expect(pg, row.id).toBeLessThanOrEqual(pages);
+      for (const pg of row.r3.pages) expect(pg, row.id).toBeLessThanOrEqual(r3.pages);
+    }
+    const logic = board.compare.table.find((r) => r.id === 'logic')!;
+    expect(logic.r3.value.sl).toContain('5 V');
+    expect(logic.q.value.sl).toContain('3,3 V');
+  });
+  it('pins the official UNO R3 datasheet (sha256 of the reference copy, CC BY-SA 4.0)', () => {
+    const r3 = board.compare.r3;
+    expect(r3.sku).toBe('A000066');
+    expect(r3.url).toBe('https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf');
+    expect(createHash('sha256').update(readFileSync(r3.file)).digest('hex')).toBe(r3.sha256);
+    expect(r3.license).toBe('CC BY-SA 4.0');
   });
 });
 
@@ -95,65 +125,99 @@ describe('guided tour', () => {
   });
 });
 
-describe('project helper (safety rules)', () => {
+describe('project helper (safety rules, D-049 / D-054)', () => {
   const ifaces = board.helper.interfaces;
+  const iface = (id: string) => ifaces.find((i) => i.id === id)!;
   const volts = ['3v3', '5v', 'unknown'] as const;
+  const known = ['3v3', '5v'] as const;
+  const allSignal = (a: ReturnType<typeof advise>) => [
+    ...a.signal,
+    ...a.buses.flatMap((b) => [b.sda, b.scl]),
+  ];
+
   it('suggests only 3.3 V MCU pins on JDIGITAL, JANALOG, JSPI and QWIIC', () => {
     for (const it of ifaces)
-      for (const id of it.pins) {
+      for (const id of [...it.pins, ...(it.buses ?? []).flatMap((b) => [b.sda, b.scl])]) {
         const p = pinById.get(id)!;
         expect(p.domain, id).toBe('mcu');
         expect(['JDIGITAL', 'JANALOG', 'JSPI', 'QWIIC'], id).toContain(p.header);
       }
   });
-  it('every advice has the 3.3 V logic and 1.8 V notes, valid note pages and power / ground pins', () => {
+
+  it('unknown supply or signal voltage: no pins, no power pin, »do not connect yet« note', () => {
     for (const it of ifaces)
-      for (const v of volts) {
-        const a = advise(it, v);
-        expect(a.notes, `${it.id} ${v}`).toEqual(expect.arrayContaining(['logic', 'mpu']));
-        for (const n of a.notes) expect(board.helper.notes[n].page, n).toBeLessThanOrEqual(pages);
-        expect(a.gnd.category).toBe('gnd');
-        expect(a.signal.length, `${it.id} ${v}`).toBeGreaterThan(0);
+      for (const s of volts)
+        for (const g of volts) {
+          if (s !== 'unknown' && g !== 'unknown') continue;
+          const a = advise(it, s, g);
+          expect(a.connect, `${it.id} ${s} ${g}`).toBe(false);
+          expect(allSignal(a)).toEqual([]);
+          expect(a.power).toBeNull();
+          expect(a.gnd).toBeNull();
+          expect(a.notes).toEqual(expect.arrayContaining(['check', 'logic', 'mpu']));
+        }
+  });
+
+  it('known voltages: logic and 1.8 V notes, valid note pages, signal, power and ground pins', () => {
+    for (const it of ifaces)
+      for (const s of known)
+        for (const g of known) {
+          const a = advise(it, s, g);
+          expect(a.connect).toBe(true);
+          expect(a.notes, `${it.id} ${s} ${g}`).toEqual(expect.arrayContaining(['logic', 'mpu']));
+          for (const n of a.notes) expect(board.helper.notes[n].page, n).toBeLessThanOrEqual(pages);
+          expect(a.gnd!.category).toBe('gnd');
+          expect(allSignal(a).length, `${it.id} ${s} ${g}`).toBeGreaterThan(0);
+        }
+  });
+
+  it('the power pin follows the supply voltage, independent of the signal voltage', () => {
+    for (const it of ifaces)
+      for (const g of known) {
+        const low = advise(it, '3v3', g);
+        expect(low.power!.supply?.output?.voltage, it.id).toBe(3.3);
+        expect(low.notes).toContain('out3v3');
+        const high = advise(it, '5v', g);
+        expect(high.power!.id).toBe('5V');
+        expect(high.notes).toContain('out5v');
       }
   });
-  it('3.3 V sensors get +3V3; 5 V sensors get +5V with the »current not stated« note', () => {
-    for (const it of ifaces) {
-      expect(advise(it, '3v3').power.supply?.output?.voltage, it.id).toBe(3.3);
-      expect(advise(it, 'unknown').power.supply?.output?.voltage, it.id).toBe(3.3);
-      const five = advise(it, '5v');
-      expect(five.power.id).toBe('5V');
-      expect(five.notes).toContain('out5v');
-    }
-  });
-  it('5 V: never suggests a pin that does not tolerate 5 V, except analog with the divider note', () => {
-    for (const it of ifaces) {
-      const a = advise(it, '5v');
-      if (it.id === 'analog') expect(a.notes).toContain('divider');
-      else for (const p of a.signal) expect(p.tolerant5V, `${it.id} ${p.id}`).not.toBe('no');
-    }
-    const pwm = advise(
-      ifaces.find((i) => i.id === 'pwm')!,
-      '5v',
-    );
+
+  it('5 V signal: never suggests a pin that does not tolerate 5 V, except analog with the divider note', () => {
+    for (const it of ifaces)
+      for (const s of known) {
+        const a = advise(it, s, '5v');
+        if (it.id === 'analog') expect(a.notes).toContain('divider');
+        else for (const p of allSignal(a)) expect(p.tolerant5V, `${it.id} ${p.id}`).not.toBe('no');
+      }
+    const pwm = advise(iface('pwm'), '5v', '5v');
     expect(pwm.signal.map((p) => p.id)).not.toContain('D3');
     expect(pwm.notes).toContain('d3');
-    expect(
-      advise(
-        ifaces.find((i) => i.id === 'i2c')!,
-        '5v',
-      ).notes,
-    ).toContain('i2c5v');
-    expect(
-      advise(
-        ifaces.find((i) => i.id === 'spi')!,
-        '5v',
-      ).notes,
-    ).toContain('spi5v');
-    expect(
-      advise(
-        ifaces.find((i) => i.id === 'digital')!,
-        '5v',
-      ).notes,
-    ).toContain('ft');
+    expect(advise(iface('pwm'), '5v', '3v3').signal.map((p) => p.id)).toContain('D3');
+    expect(advise(iface('i2c'), '3v3', '5v').notes).toContain('i2c5v');
+    expect(advise(iface('spi'), '5v', '5v').notes).toContain('spi5v');
+    expect(advise(iface('digital'), '3v3', '5v').notes).toContain('ft');
+  });
+
+  it('I²C: whole buses with SDA and SCL from the same bus; QWIIC only at 3.3 V supply and signal', () => {
+    const groupOf = (id: string) => pinById.get(id)!.groups.find((g) => g.startsWith('I2C'));
+    for (const s of known)
+      for (const g of known) {
+        const a = advise(iface('i2c'), s, g);
+        expect(a.signal).toEqual([]);
+        for (const b of a.buses) {
+          expect(groupOf(b.sda.id), b.group).toBe(b.group);
+          expect(groupOf(b.scl.id), b.group).toBe(b.group);
+          expect(b.sda.label).toMatch(/SDA|A4|D20/);
+        }
+        const hasQwiic = a.buses.some((b) => b.sda.header === 'QWIIC');
+        expect(hasQwiic, `${s} ${g}`).toBe(s === '3v3' && g === '3v3');
+        expect(a.notes).toEqual(expect.arrayContaining(['buses', 'pullup', 'qwiic', 'qwiicPower']));
+      }
+    const low = advise(iface('i2c'), '3v3', '3v3');
+    expect(low.buses.map((b) => b.group)).toEqual(['I2C4', 'I2C2', 'I2C3']);
+    const qwiic = low.buses[0];
+    expect(qwiic.power!.supply?.output?.voltage).toBe(3.3);
+    expect(qwiic.gnd!.category).toBe('gnd');
   });
 });

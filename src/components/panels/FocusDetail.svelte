@@ -9,6 +9,7 @@
     pinById,
     pinCategoryColor,
     pinsInGroup,
+    r3Url,
     visibleOn,
   } from '../../lib/board';
   import type { Focus, Pin } from '../../lib/types';
@@ -192,6 +193,21 @@
     {@render electrical()}
   {:else if item}
     <p class="text">{item.text[i18n.lang]}</p>
+    {#if item.r3}
+      <p class="text r3" data-testid="focus-r3">
+        <strong>{t('compare.r3')}:</strong>
+        {item.r3.text[i18n.lang]}
+        <a
+          class="ds"
+          href={r3Url(item.r3.page)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t('compare.r3PageAria', { page: item.r3.page, sku: board.compare.r3.sku })}
+        >
+          {t('compare.r3Page', { page: item.r3.page })} ↗
+        </a>
+      </p>
+    {/if}
     {#if item.parts.length || item.pins.length}
       <h4 class="sect">{t('focus.members')}</h4>
       <div class="chips" data-testid="focus-members">
@@ -238,6 +254,10 @@
 </div>
 
 <style>
+  .r3 {
+    padding-left: 0.5rem;
+    border-left: 3px solid #b4c5d3;
+  }
   .card {
     display: flex;
     flex-direction: column;

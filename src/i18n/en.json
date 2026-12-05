@@ -265,7 +265,7 @@
   },
   "compare": {
     "title": "Comparison with UNO R3",
-    "intro": "The UNO Q datasheet says which parts of the board are compatible with UNO. It gives no UNO R3 data, so there are no UNO R3 numbers here. Click a row to see it on the board.",
+    "intro": "UNO Q compared with the UNO R3, from the official datasheets of both boards. Click a row below to see it on the board.",
     "groups": {
       "compatible": "Compatible with UNO",
       "careful": "Be careful",
@@ -274,7 +274,13 @@
     "page": "p. {page}",
     "pageAria": "Datasheet rev. {rev}, page {page}",
     "showAll": "Show all marks",
-    "frame": "UNO Q · UNO R3"
+    "frame": "UNO Q · UNO R3",
+    "table": "UNO Q and UNO R3 in numbers",
+    "q": "UNO Q",
+    "r3": "UNO R3",
+    "r3Page": "R3 p. {page}",
+    "r3PageAria": "UNO R3 datasheet ({sku}), page {page}",
+    "r3Source": "Source for the UNO R3: {title} ({sku}), licence {license}."
   },
   "learn": {
     "title": "Learning mode",
@@ -314,16 +320,20 @@
       "bottom": "This part is on the bottom side, so the board flipped."
     },
     "helper": {
-      "intro": "Choose how the sensor sends data and which voltage it uses. The page suggests pins and power.",
+      "intro": "Choose how the sensor sends data, what voltage powers it and what voltage its signals use. The page suggests pins and power.",
       "iface": "How does the sensor send data?",
-      "volt": "Which voltage does the sensor use?",
+      "supplyQ": "What voltage powers the sensor?",
+      "signalQ": "What voltage are the sensor's signals?",
       "v3v3": "3.3 V",
       "v5v": "5 V",
       "vunknown": "I don't know",
-      "choose": "Choose both options.",
+      "choose": "Choose all three options.",
+      "unknown": "Do not connect the sensor yet. First find out what voltage powers it and what voltage its signals use.",
       "result": "Suggestion",
       "signal": "Signal: pick one of these pins",
       "signalBus": "Signal: bus pins",
+      "buses": "Signal: choose one bus (SDA and SCL from the same bus)",
+      "bus": "{bus} on {header}",
       "power": "Sensor power",
       "gnd": "Ground (GND)",
       "notes": "Important"

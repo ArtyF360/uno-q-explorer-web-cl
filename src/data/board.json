@@ -5052,6 +5052,188 @@
     "variantNotePage": 31
   },
   "compare": {
+    "r3": {
+      "title": "Arduino UNO R3 User Manual",
+      "revision": 5,
+      "sku": "A000066",
+      "modified": "2026-11-19",
+      "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+      "file": "reference/datasheet/ArduinoUNO-R3_datasheet_A000066.pdf",
+      "pages": 14,
+      "sha256": "6bfbbc1b50da5ed84e7311b9639e62cc456e93e70a55d9c2e1eb9b7355212f21",
+      "license": "CC BY-SA 4.0",
+      "verified": "2026-12-05"
+    },
+    "table": [
+      {
+        "id": "chip",
+        "label": {
+          "sl": "Glavni čip",
+          "en": "Main chip"
+        },
+        "q": {
+          "value": {
+            "sl": "QRB2210 (procesor z Linuxom) in STM32U585 (mikrokrmilnik)",
+            "en": "QRB2210 (processor with Linux) and STM32U585 (microcontroller)"
+          },
+          "pages": [6]
+        },
+        "r3": {
+          "value": {
+            "sl": "ATmega328P (AVR, do 16 MHz) in ATmega16U2",
+            "en": "ATmega328P (AVR, up to 16 MHz) and ATmega16U2"
+          },
+          "pages": [2]
+        }
+      },
+      {
+        "id": "memory",
+        "label": {
+          "sl": "Pomnilnik",
+          "en": "Memory"
+        },
+        "q": {
+          "value": {
+            "sl": "2 GB ali 4 GB RAM · 16 GB ali 32 GB eMMC",
+            "en": "2 GB or 4 GB RAM · 16 GB or 32 GB eMMC"
+          },
+          "pages": [6]
+        },
+        "r3": {
+          "value": {
+            "sl": "32 kB flash · 2 kB SRAM · 1 kB EEPROM",
+            "en": "32 kB flash · 2 kB SRAM · 1 kB EEPROM"
+          },
+          "pages": [2]
+        }
+      },
+      {
+        "id": "logic",
+        "label": {
+          "sl": "Logika pinov",
+          "en": "Pin logic"
+        },
+        "q": {
+          "value": {
+            "sl": "MCU 3,3 V · MPU 1,8 V · IOREF = 3,3 V",
+            "en": "MCU 3.3 V · MPU 1.8 V · IOREF = 3.3 V"
+          },
+          "pages": [16, 29]
+        },
+        "r3": {
+          "value": {
+            "sl": "5 V · IOREF = 5 V",
+            "en": "5 V · IOREF = 5 V"
+          },
+          "pages": [10]
+        }
+      },
+      {
+        "id": "pins",
+        "label": {
+          "sl": "Pini UNO",
+          "en": "UNO pins"
+        },
+        "q": {
+          "value": {
+            "sl": "JDIGITAL: D0–D13, D20, D21 · JANALOG: A0–A5",
+            "en": "JDIGITAL: D0–D13, D20, D21 · JANALOG: A0–A5"
+          },
+          "pages": [28, 29]
+        },
+        "r3": {
+          "value": {
+            "sl": "14 digitalnih (6 PWM) · 6 analognih vhodov",
+            "en": "14 digital (6 PWM) · 6 analog inputs"
+          },
+          "pages": [2, 4]
+        }
+      },
+      {
+        "id": "i2c",
+        "label": {
+          "sl": "Vodila I²C",
+          "en": "I²C buses"
+        },
+        "q": {
+          "value": {
+            "sl": "D20/D21 (I2C2) · A4/A5 (I2C3) · QWIIC (I2C4)",
+            "en": "D20/D21 (I2C2) · A4/A5 (I2C3) · QWIIC (I2C4)"
+          },
+          "pages": [21, 28]
+        },
+        "r3": {
+          "value": {
+            "sl": "eno vodilo: A4/SDA, A5/SCL (podvojena na JDIGITAL)",
+            "en": "one bus: A4/SDA, A5/SCL (duplicated on JDIGITAL)"
+          },
+          "pages": [2, 10]
+        }
+      },
+      {
+        "id": "usb",
+        "label": {
+          "sl": "USB",
+          "en": "USB"
+        },
+        "q": {
+          "value": {
+            "sl": "USB-C · USB 3.1 · slika (DisplayPort)",
+            "en": "USB-C · USB 3.1 · video (DisplayPort)"
+          },
+          "pages": [7]
+        },
+        "r3": {
+          "value": {
+            "sl": "USB-B",
+            "en": "USB-B"
+          },
+          "pages": [6, 8]
+        }
+      },
+      {
+        "id": "power",
+        "label": {
+          "sl": "Napajanje",
+          "en": "Power"
+        },
+        "q": {
+          "value": {
+            "sl": "USB-C 5 V / 3 A · VIN 7–24 V",
+            "en": "USB-C 5 V / 3 A · VIN 7–24 V"
+          },
+          "pages": [10]
+        },
+        "r3": {
+          "value": {
+            "sl": "USB največ 5,5 V · vtičnica VIN 7–12 V",
+            "en": "USB up to 5.5 V · barrel jack VIN 7–12 V"
+          },
+          "pages": [5]
+        }
+      },
+      {
+        "id": "wireless",
+        "label": {
+          "sl": "Brezžično",
+          "en": "Wireless"
+        },
+        "q": {
+          "value": {
+            "sl": "Wi-Fi 5 · Bluetooth 5.1",
+            "en": "Wi-Fi 5 · Bluetooth 5.1"
+          },
+          "pages": [7]
+        },
+        "r3": {
+          "value": {
+            "sl": "datasheet R3 ga ne navaja",
+            "en": "not listed in the R3 datasheet"
+          },
+          "pages": [6]
+        }
+      }
+    ],
     "groups": [
       {
         "id": "compatible",
@@ -5069,7 +5251,14 @@
             },
             "parts": ["jdigital", "janalog"],
             "pins": [],
-            "page": 9
+            "page": 9,
+            "r3": {
+              "text": {
+                "sl": "Datasheet UNO R3 navaja konektorja JANALOG in JDIGITAL s pini D0–D13 in A0–A5.",
+                "en": "The UNO R3 datasheet lists the JANALOG and JDIGITAL headers with pins D0–D13 and A0–A5."
+              },
+              "page": 10
+            }
           },
           {
             "id": "form",
@@ -5097,7 +5286,14 @@
             },
             "parts": [],
             "pins": ["IOREF"],
-            "page": 30
+            "page": 30,
+            "r3": {
+              "text": {
+                "sl": "Na UNO R3 je IOREF povezan s 5 V.",
+                "en": "On the UNO R3, IOREF is connected to 5 V."
+              },
+              "page": 10
+            }
           }
         ]
       },
@@ -5117,7 +5313,14 @@
             },
             "parts": ["jdigital"],
             "pins": [],
-            "page": 28
+            "page": 28,
+            "r3": {
+              "text": {
+                "sl": "UNO R3 dela s 5 V logiko. Ščiti za UNO R3 so lahko narejeni za 5 V signale.",
+                "en": "The UNO R3 uses 5 V logic. Shields for the UNO R3 may be made for 5 V signals."
+              },
+              "page": 10
+            }
           },
           {
             "id": "no5v",
@@ -5165,7 +5368,14 @@
             },
             "parts": ["qrb2210", "lpddr4x", "emmc"],
             "pins": [],
-            "page": 6
+            "page": 6,
+            "r3": {
+              "text": {
+                "sl": "UNO R3 ima mikrokrmilnik ATmega328P z 32 kB pomnilnika flash in 2 kB SRAM.",
+                "en": "The UNO R3 has an ATmega328P microcontroller with 32 kB flash and 2 kB SRAM."
+              },
+              "page": 2
+            }
           },
           {
             "id": "bridge",
@@ -5207,7 +5417,14 @@
             },
             "parts": ["usb-c", "anx7625"],
             "pins": [],
-            "page": 7
+            "page": 7,
+            "r3": {
+              "text": {
+                "sl": "UNO R3 ima priključek USB-B.",
+                "en": "The UNO R3 has a USB-B connector."
+              },
+              "page": 8
+            }
           },
           {
             "id": "leds",
@@ -5235,7 +5452,14 @@
             },
             "parts": ["qwiic", "jspi", "jctl"],
             "pins": [],
-            "page": 9
+            "page": 9,
+            "r3": {
+              "text": {
+                "sl": "UNO R3 ima eno vodilo I²C, na A4 in A5.",
+                "en": "The UNO R3 has one I²C bus, on A4 and A5."
+              },
+              "page": 10
+            }
           },
           {
             "id": "bottom",
@@ -5655,9 +5879,27 @@
           "sl": "Vodilo I²C (npr. Modulino)",
           "en": "I²C bus (e.g. Modulino)"
         },
-        "pins": ["QWIIC-3", "QWIIC-4", "D20", "D21", "A4", "A5"],
-        "power3v3": "QWIIC-2",
-        "gnd": "QWIIC-1"
+        "pins": [],
+        "buses": [
+          {
+            "group": "I2C4",
+            "sda": "QWIIC-3",
+            "scl": "QWIIC-4",
+            "power": "QWIIC-2",
+            "gnd": "QWIIC-1",
+            "qwiic": true
+          },
+          {
+            "group": "I2C2",
+            "sda": "D20",
+            "scl": "D21"
+          },
+          {
+            "group": "I2C3",
+            "sda": "A4",
+            "scl": "A5"
+          }
+        ]
       },
       {
         "id": "spi",
@@ -5689,15 +5931,15 @@
       },
       "match": {
         "text": {
-          "sl": "Senzor s 3,3 V se ujema z napetostjo pinov plošče.",
-          "en": "A 3.3 V sensor matches the voltage of the board's pins."
+          "sl": "Signal s 3,3 V se ujema z napetostjo pinov plošče.",
+          "en": "A 3.3 V signal matches the voltage of the board's pins."
         },
         "page": 21
       },
       "check": {
         "text": {
-          "sl": "Najprej v navodilih senzorja preveri, ali dela s 3,3 V ali 5 V. Dokler ne veš, uporabi 3,3 V.",
-          "en": "First check in the sensor's manual whether it uses 3.3 V or 5 V. Until you know, use 3.3 V."
+          "sl": "Senzorja še ne priklapljaj. V navodilih senzorja najprej poišči, s kakšno napetostjo se napaja in s kakšno napetostjo pošilja signal. Pini plošče delajo s 3,3 V, nekateri samo z 1,8 V.",
+          "en": "Do not connect the sensor yet. First look in the sensor's manual for the voltage that powers it and the voltage of its signals. The board's pins use 3.3 V, some only 1.8 V."
         },
         "page": 16
       },
@@ -5724,10 +5966,38 @@
       },
       "i2c5v": {
         "text": {
-          "sl": "QWIIC dela s 3,3 V. Pri A4 in A5 za I²C uporabi upore pull-up samo na 3,3 V. Za senzor s 5 V dodaj pretvornik nivojev.",
-          "en": "QWIIC uses 3.3 V. For I²C on A4 and A5, use pull-up resistors to 3.3 V only. For a 5 V sensor, add a level shifter."
+          "sl": "Za senzor s 5 V signalom dodaj pretvornik nivojev (level shifter) med senzor in vodilo.",
+          "en": "For a sensor with 5 V signals, add a level shifter between the sensor and the bus."
         },
         "page": 21
+      },
+      "buses": {
+        "text": {
+          "sl": "Plošča ima več ločenih vodil I²C. Izberi eno vodilo: SDA in SCL morata biti z istega vodila.",
+          "en": "The board has several separate I²C buses. Choose one bus: SDA and SCL must come from the same bus."
+        },
+        "page": 21
+      },
+      "pullup": {
+        "text": {
+          "sl": "Pri A4 in A5 (vodilo I2C3) uporabi upore pull-up samo na 3,3 V.",
+          "en": "On A4 and A5 (bus I2C3), use pull-up resistors to 3.3 V only."
+        },
+        "page": 21
+      },
+      "qwiic": {
+        "text": {
+          "sl": "QWIIC je dodatno vodilo I²C (I2C4) s 3,3 V logiko. Senzorja s 5 V signalom ne priklopi neposredno nanj.",
+          "en": "QWIIC is an additional I²C bus (I2C4) with 3.3 V logic. Do not connect a sensor with 5 V signals directly to it."
+        },
+        "page": 21
+      },
+      "qwiicPower": {
+        "text": {
+          "sl": "QWIIC napaja senzor samo s 3,3 V (+3V3 OUT). Senzorja, ki potrebuje 5 V napajanje, ne priklopi nanj. Največjega toka datasheet ne navaja.",
+          "en": "QWIIC powers the sensor with 3.3 V only (+3V3 OUT). Do not connect a sensor that needs 5 V power to it. The datasheet does not state the maximum current."
+        },
+        "page": 27
       },
       "spi5v": {
         "text": {
@@ -5749,6 +6019,13 @@
           "en": "The +5V pin (5V_SYS) can power a 5 V sensor. The datasheet does not state the maximum current."
         },
         "page": 30
+      },
+      "out3v3": {
+        "text": {
+          "sl": "Pin +3V3 je samo izhod za napajanje senzorja. Največjega toka datasheet ne navaja.",
+          "en": "The +3V3 pin is an output only, for powering the sensor. The datasheet does not state the maximum current."
+        },
+        "page": 29
       },
       "mpu": {
         "text": {

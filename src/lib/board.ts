@@ -174,3 +174,7 @@ export function partCenter(part: Part): { x: number; y: number } {
 export function datasheetUrl(page: number): string {
   return `${board.meta.datasheet.url}#page=${page}`;
 }
+/** Uradni datasheet UNO R3 – dodatni vir samo za primerjavo (D-053). */
+export function r3Url(page: number): string {
+  return `${board.compare.r3.url}#page=${page}`;
+}

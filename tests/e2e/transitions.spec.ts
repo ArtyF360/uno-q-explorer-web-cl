@@ -211,7 +211,8 @@ test('learning tabs: tour frames its step, switching tabs and quiz questions res
   await expect(page.getByTestId('details-empty')).toBeVisible();
   await expect(page.locator('[data-mark]')).toHaveCount(0);
   await page.locator('[data-iface=analog]').click();
-  await page.locator('[data-volt="5v"]').click();
+  await page.locator('[data-supply="5v"]').click();
+  await page.locator('[data-signal="5v"]').click();
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
   await expect(page.getByTestId('details-empty')).toBeVisible();
   await expectAllInView(page, '[data-mark]', 2);

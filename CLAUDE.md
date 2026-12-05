@@ -8,6 +8,9 @@ Interaktivna spletna stran, na kateri otrok raziskuje ploščo Arduino UNO Q. Gl
 - **Edini vir tehničnih podatkov** (pini, funkcije, napetosti, specifikacije, pin mape) je
   `reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf` (User Manual, SKU ABX00162 / ABX00173, revizija 16;
   sha256 v `board.json` → `meta.datasheet`, `npm run check:datasheet` preveri uradni URL).
+- Izjema samo za primerjavo z UNO R3 (D-053): uradni datasheet UNO R3
+  (`reference/datasheet/ArduinoUNO-R3_datasheet_A000066.pdf`, sha256 v `board.json` → `compare.r3`); podatki R3 so
+  vedno označeni »UNO R3« s svojo stranjo. Oba PDF-ja sta pod CC BY-SA 4.0 (`reference/datasheet/LICENSE.md`, D-055).
 - Fotografiji v `reference/photos/` odločata samo o legi čipov. Fotografiji sta ležeči (USB-C levo);
   plošča na strani je pokonci (USB-C zgoraj).
 - **Nobenih izmišljenih vrednosti.** Manjkajoč podatek ostane prazen in se v vmesniku ne prikaže. Izjema je varnost:

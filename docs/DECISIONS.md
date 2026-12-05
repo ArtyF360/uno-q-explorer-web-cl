@@ -315,6 +315,8 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Dopolnitev po drugem pregledu: druga povezava »Referenčna kopija PDF (rev. 16)« kaže na datoteko v repozitoriju na
   nespremenljivem commitu (`meta.datasheet.referenceUrl`, commit `35a1954`). Predpostavka je, da je objava kopije v
   javnem repozitoriju dovoljena (dokument Arduino javno objavlja). Če ni, je treba odstraniti povezavo in datoteko.
+  **Razrešeno v D-055:** dokumentacija Arduino je pod licenco CC BY-SA 4.0, objava nespremenjene kopije z navedbo je
+  dovoljena.
 
 ## D-036 · Lean AI Development: fazi 2 in 3 v enem sklopu (5. 12. 2026)
 
@@ -490,3 +492,41 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
   izbere in prikaže svoj element (nadomešča »brez približevanja« iz D-048 – omejitev 3× ohrani pregled). Rezultat
   pomočnika počisti prejšnje Podrobnosti in prikaže vse predlagane pine.
 - URL: `#path=…`, `#group=…`, `#compare=…` poleg `#pin=…` / `#part=…`.
+
+## D-053 · Uradni datasheet UNO R3 kot dodatni vir za primerjavo (5. 12. 2026)
+
+- Uporabnik je razrešil KI-022: uradna dokumentacija UNO R3 je dovoljen **dodatni** vir, samo za primerjavo.
+  Vir: Arduino UNO R3 User Manual, SKU A000066, revizija 5 (19. 11. 2026),
+  `https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf`; nespremenjena kopija
+  `reference/datasheet/ArduinoUNO-R3_datasheet_A000066.pdf`, sha256 v `board.json` → `compare.r3` (preverja unit test).
+- Za vse podatke o UNO Q ostaja edini vir datasheet UNO Q rev. 16. Podatki R3 so v vmesniku vedno označeni »UNO R3«
+  in imajo svojo povezavo »R3 str. N«.
+- Primerjava ima tabelo »UNO Q in UNO R3 v številkah« (glavni čip, pomnilnik, logika pinov, pini UNO, vodila I²C,
+  USB, napajanje, brezžično); vsaka vrednost ima strani obeh datasheetov. Postavke primerjave imajo dodano vrstico
+  UNO R3, kjer jo vir podpira (ščiti, IOREF, logika 5 V, procesor, USB-B, eno vodilo I²C).
+- Ne navajamo, česar datasheet R3 ne pove: toleranc pinov, toka in porabe (»xx«); pri brezžičnem »datasheet R3 ga
+  ne navaja«. Neskladje takta 16 / 20 MHz v viru: navajamo 16 MHz iz seznama lastnosti (KI-026).
+
+## D-054 · Pomočnik projekta: napajanje in signal ločeno, brez priklopa pri neznani napetosti, vodila I²C (5. 12. 2026)
+
+- Dopolnitev D-049 po pregledu uporabnika. Otrok izbere **napajalno napetost** in **napetost signala** senzorja
+  posebej (3,3 V, 5 V, ne vem). Napajalni pin sledi napajanju (+3V3 ali +5V, obakrat »največjega toka datasheet ne
+  navaja«), signalni pini sledijo napetosti signala (pri 5 V brez pinov, ki 5 V ne prenesejo; delilnik /
+  pretvornik nivojev).
+- **Pri neznani napetosti** (napajanja ali signala) pomočnik ne predlaga priklopa: ni pinov, ni napajalnega pina,
+  nič ni označeno na plošči; jasno sporočilo »Senzorja še ne priklapljaj« in kje poiskati napetosti.
+- **I²C:** predlog so cela vodila s pari SDA / SCL z istega vodila: I2C4 na QWIIC (SDA PD13, SCL PD12, str. 21, 27),
+  I2C2 na D20 / D21 (str. 28), I2C3 na A4 / A5 (pull-up samo na 3,3 V, str. 21). Opomba: izberi eno vodilo.
+- **QWIIC:** 3,3 V logika (str. 21) in napajanje samo +3V3 OUT (str. 27), toka datasheet ne navaja. QWIIC je predlagan
+  samo pri 3,3 V napajanju in 3,3 V signalu; opozorilo je prikazano pri vsakem predlogu I²C.
+
+## D-055 · Javna objava referenčnih PDF-jev: CC BY-SA 4.0 (5. 12. 2026)
+
+- Razrešuje predpostavko iz D-035. Datasheeta UNO Q in UNO R3 nastajata v javnem repozitoriju `arduino/docs-content`
+  (`content/hardware/uno/boards/uno-q/datasheet/`, `.../uno-rev3/datasheet/`). Njegova datoteka `LICENSE.md`
+  (commit `733fec5`, preverjeno 5. 12. 2026) navaja, da je dokumentacija Arduino objavljena pod
+  **Creative Commons Attribution-ShareAlike 4.0** (besedilo licence v datoteki je CC BY-SA 4.0; uvodni stavek ima
+  okrajšano ime, povezava kaže na BY-SA). Sam PDF licence ne navaja.
+- CC BY-SA 4.0 dovoljuje javno deljenje z navedbo avtorja, povezavo na licenco in navedbo sprememb. Kopiji sta
+  nespremenjeni; navedba je v `reference/datasheet/LICENSE.md` ob datotekah in v README. Povezava »Referenčna kopija
+  PDF (rev. 16)« zato ostane. Kopiji ne gresta v build (check-dist).

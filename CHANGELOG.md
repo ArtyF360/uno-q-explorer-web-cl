@@ -6,6 +6,16 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [1.0.0] – kandidat za izdajo (čaka končni pregled in potrditev)
 
+### Zaključna dopolnitev pred objavo
+
+- Primerjava z UNO R3 iz uradnega datasheeta UNO R3 (A000066) kot dodatnega vira: tabela »UNO Q in UNO R3 v
+  številkah« in vrstice UNO R3 pri postavkah, vse s stranmi obeh datasheetov (D-053, KI-022 rešen).
+- Pomočnik projekta: ločeni napajalna napetost in napetost signala; pri neznani napetosti ne predlaga priklopa;
+  vodila I²C ločeno s pari SDA / SCL (I2C2, I2C3, I2C4 / QWIIC); jasne napajalne in signalne omejitve QWIIC (D-054).
+- Licenca referenčnih PDF-jev razrešena: dokumentacija Arduino je pod CC BY-SA 4.0, navedba v
+  `reference/datasheet/LICENSE.md` (D-055).
+- Testi: 94 unit, 60 functional e2e (posodobljena testa primerjave in pomočnika).
+
 ### Zaključne UX izboljšave · Sinhronizacija vmesnika
 
 - Enotna pravila za izbiro, povečavo, oznake in Podrobnosti pri vseh prehodih (D-052): zadnja vsebinska izbira

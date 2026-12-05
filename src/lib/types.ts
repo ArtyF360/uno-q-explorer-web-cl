@@ -105,6 +105,18 @@ export interface CompareItem {
   parts: string[];
   pins: string[];
   page: number;
+  /** Primerjalni podatek iz datasheeta UNO R3 (D-053), stran v tem dokumentu. */
+  r3?: { text: Localized; page: number };
+}
+export interface CompareCell {
+  value: Localized;
+  pages: number[];
+}
+export interface CompareRow {
+  id: string;
+  label: Localized;
+  q: CompareCell;
+  r3: CompareCell;
 }
 export interface CompareGroup {
   id: 'compatible' | 'careful' | 'added';
@@ -129,12 +141,20 @@ export type QuizQuestion =
       page: number;
     };
 
+/** Eno vodilo I²C: SDA in SCL z istega vodila; QWIIC ima še lastno napajanje +3V3 OUT in maso. */
+export interface HelperBus {
+  group: string;
+  sda: string;
+  scl: string;
+  power?: string;
+  gnd?: string;
+  qwiic?: boolean;
+}
 export interface HelperInterface {
   id: string;
   label: Localized;
   pins: string[];
-  power3v3?: string;
-  gnd?: string;
+  buses?: HelperBus[];
 }
 export interface Helper {
   interfaces: HelperInterface[];
@@ -167,7 +187,22 @@ export interface Board {
   parts: Part[];
   paths: SignalPath[];
   specs: Specs;
-  compare: { groups: CompareGroup[] };
+  compare: {
+    r3: {
+      title: string;
+      revision: number;
+      sku: string;
+      modified: string;
+      url: string;
+      file: string;
+      pages: number;
+      sha256: string;
+      license: string;
+      verified: string;
+    };
+    table: CompareRow[];
+    groups: CompareGroup[];
+  };
   quiz: QuizQuestion[];
   tour: Selection[];
   helper: Helper;

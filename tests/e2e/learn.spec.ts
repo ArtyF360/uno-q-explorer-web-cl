@@ -51,6 +51,18 @@ test('comparison with UNO R3 marks compatible and extra parts and explains the 5
   await expect(page.locator('#part-jdigital')).toHaveAttribute('data-mark', 'ok');
   await expect(page.locator('#part-qwiic')).toHaveAttribute('data-mark', 'new');
   await expect(page.locator('[data-group=compatible] [data-compare=shields]')).toContainText('JDIGITAL');
+  // Številke UNO R3 iz uradnega datasheeta R3 (D-053), z ločenimi viri.
+  const logic = page.locator('[data-testid=compare-table] [data-row=logic]');
+  await expect(logic).toContainText('MCU 3,3 V');
+  await expect(logic).toContainText('5 V · IOREF = 5 V');
+  await expect(logic.getByRole('link', { name: 'Datasheet UNO R3 (A000066), stran 10' })).toHaveAttribute(
+    'href',
+    'https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf#page=10',
+  );
+  await expect(page.locator('[data-r3=logic]')).toContainText('5 V logiko');
+  await expect(page.getByTestId('r3-source')).toContainText('CC BY-SA 4.0');
+  await page.locator('[data-compare=logic]').click();
+  await expect(page.getByTestId('focus-r3')).toContainText('UNO R3 dela s 5 V logiko');
   await page.locator('[data-compare=no5v]').click();
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
   await expect(page.locator('#pin-D3')).toHaveAttribute('data-mark', 'warn');
@@ -133,32 +145,57 @@ test('guided tour walks through the steps, flips to the bottom side and ends', a
   await expect(page.getByTestId('tour-start')).toHaveText('Začni znova');
 });
 
-test('project helper suggests 3.3 V-safe pins, power and the right warnings', async ({ page }) => {
+test('project helper: separate supply and signal voltage, no wiring when unknown, I²C buses, QWIIC limits', async ({
+  page,
+}) => {
   await openApp(page, './#view=learn');
   await page.getByRole('tab', { name: 'Pomočnik projekta' }).click();
-  await expect(page.getByTestId('helper-result')).toContainText('Izberi obe možnosti');
+  await expect(page.getByTestId('helper-result')).toContainText('Izberi vse tri možnosti');
+  // Analogni senzor, napajanje 5 V, signal 5 V.
   await page.locator('[data-iface=analog]').click();
-  await page.locator('[data-volt="5v"]').click();
+  await page.locator('[data-supply="5v"]').click();
+  await page.locator('[data-signal="5v"]').click();
   await expect(page.locator('[data-testid=helper-signal] [data-pin-chip=A0]')).toBeVisible();
   await expect(page.locator('[data-note=divider]')).toBeVisible();
   await expect(page.locator('[data-note=out5v]')).toContainText('Največjega toka datasheet ne navaja');
   await expect(page.locator('[data-testid=helper-power] [data-pin-chip="5V"]')).toBeVisible();
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
-  // PWM pri 5 V: D3 ne prenese 5 V, zato ga ni med predlogi.
+  // PWM pri 5 V signalu: D3 ne prenese 5 V, zato ga ni med predlogi.
   await page.locator('[data-iface=pwm]').click();
   await expect(page.locator('[data-testid=helper-signal] [data-pin-chip=D3]')).toHaveCount(0);
   await expect(page.locator('[data-note=d3]')).toBeVisible();
-  // Tipkovnica: puščica premakne izbiro napetosti na »Ne vem«.
-  await page.locator('[data-volt="5v"]').focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.locator('[data-volt=unknown]')).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('[data-note=check]')).toBeVisible();
+  // Napajanje 5 V, signal 3,3 V: napajalni pin sledi napajanju, signalni pini signalu (D3 spet primeren).
+  await page.locator('[data-signal="3v3"]').click();
   await expect(page.locator('[data-testid=helper-signal] [data-pin-chip=D3]')).toBeVisible();
-  await expect(page.locator('[data-testid=helper-power] [data-pin-chip="3V3"]')).toBeVisible();
-  // I²C: QWIIC nima vročih točk pinov, zato je označen konektor.
+  await expect(page.locator('[data-testid=helper-power] [data-pin-chip="5V"]')).toBeVisible();
+  // Tipkovnica: puščica premakne izbiro napetosti signala na »Ne vem« – priklopa ne predlagamo.
+  await page.locator('[data-signal="3v3"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('[data-signal=unknown]')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByTestId('helper-unknown')).toContainText('Senzorja še ne priklapljaj');
+  await expect(page.locator('[data-note=check]')).toBeVisible();
+  await expect(page.getByTestId('helper-signal')).toHaveCount(0);
+  await expect(page.getByTestId('helper-power')).toHaveCount(0);
+  await expect(page.locator('[data-mark]')).toHaveCount(0);
+  // I²C pri 3,3 V: tri ločena vodila s svojima SDA in SCL; QWIIC z napajanjem +3V3 OUT.
   await page.locator('[data-iface=i2c]').click();
-  await expect(page.locator('#part-qwiic')).toHaveAttribute('data-mark', 'ok');
-  await page.locator('[data-testid=helper-signal] [data-pin-chip=D20]').click();
+  await page.locator('[data-supply="3v3"]').click();
+  await page.locator('[data-signal="3v3"]').click();
+  const buses = page.getByTestId('helper-buses');
+  await expect(buses.locator('[data-bus]')).toHaveCount(3);
+  await expect(buses.locator('[data-bus=I2C2]')).toContainText('D20');
+  await expect(buses.locator('[data-bus=I2C2]')).toContainText('D21');
+  await expect(buses.locator('[data-bus=I2C3]')).toContainText('A4');
+  await expect(buses.locator('[data-bus=I2C4] [data-pin-chip=QWIIC-2]')).toBeVisible();
+  await expect(page.locator('[data-note=qwiicPower]')).toContainText('samo s 3,3 V');
+  await expect(page.locator('#part-qwiic')).toHaveAttribute('data-mark', /ok|hint/);
+  // I²C s 5 V napajanjem: QWIIC ni predlagan, opozorilo ostane.
+  await page.locator('[data-supply="5v"]').click();
+  await expect(buses.locator('[data-bus]')).toHaveCount(2);
+  await expect(buses.locator('[data-bus=I2C4]')).toHaveCount(0);
+  await expect(page.locator('[data-note=qwiic]')).toBeVisible();
+  await buses.locator('[data-pin-chip=D20]').click();
   await expect(page.getByTestId('details-name')).toHaveText('D20');
   expect(await axe(page)).toEqual([]);
 });

@@ -2,6 +2,12 @@
 
 ## Faza 4 in končna izdaja v1.0 – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 
+- **Zaključna dopolnitev pred objavo** (po potrditvi UX popravka, `c1bfaab`, CI #34): primerjava z UNO R3 iz uradnega
+  datasheeta R3 (D-053), pomočnik projekta z ločeno napajalno in signalno napetostjo, brez priklopa pri neznani
+  napetosti, z vodili I²C in omejitvami QWIIC (D-054), licenca referenčnih PDF-jev CC BY-SA 4.0 (D-055).
+  `npm run verify` zelen – 94 unit, 60 functional e2e. Oznaka v1.0.0 in GitHub Release šele po uporabnikovem
+  praktičnem pregledu objavljene strani.
+
 - PR #6 (sklop faz 2 + 3) združen v `main` po potrditvi (`54f5d3e`), objava na Pages uspešna (HTTP 200).
 - **Primerjava z UNO R3** (D-047), **kviz** in **vodeni ogled** (D-048), **pomočnik projekta** (D-049) – v obeh jezikih,
   vsa tehnična besedila s stranmi datasheeta (strani preverjene v PDF-ju po straneh).

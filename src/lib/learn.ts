@@ -38,35 +38,70 @@ export function shuffled<T>(items: T[], rand: () => number = Math.random): T[] {
 export const QUIZ_LENGTH = 8;
 
 export type SensorVoltage = '3v3' | '5v' | 'unknown';
+export interface BusAdvice {
+  group: string;
+  sda: Pin;
+  scl: Pin;
+  power?: Pin;
+  gnd?: Pin;
+}
 export interface Advice {
+  /** Ali sme otrok senzor priklopiti: ne, dokler ne pozna napajalne napetosti in napetosti signala. */
+  connect: boolean;
   signal: Pin[];
-  power: Pin;
-  gnd: Pin;
+  buses: BusAdvice[];
+  power: Pin | null;
+  gnd: Pin | null;
   notes: string[];
 }
 
 /**
- * Pomočnik projekta: za vrsto senzorja in njegovo napetost predlaga pine na konektorjih 3,3 V
- * (JDIGITAL, JANALOG, JSPI, QWIIC), napajalni pin in opozorila. Pri 5 V izpusti pine, ki 5 V ne prenesejo.
+ * Pomočnik projekta (D-049, D-054): za vrsto povezave, napajalno napetost in napetost signala senzorja
+ * predlaga pine na konektorjih 3,3 V (JDIGITAL, JANALOG, JSPI, QWIIC), napajalni pin in opozorila.
+ * Napajanje in signal sta ločena: napajalni pin izbere napajalna napetost, signalne pine napetost signala.
+ * Pri neznani napetosti ne predlaga priklopa. Pri I²C predlaga cela vodila (SDA in SCL z istega vodila);
+ * QWIIC samo pri 3,3 V napajanju in 3,3 V signalu, ker daje samo 3,3 V in dela s 3,3 V logiko.
  */
-export function advise(iface: HelperInterface, volt: SensorVoltage): Advice {
+export function advise(iface: HelperInterface, supply: SensorVoltage, signalVolt: SensorVoltage): Advice {
   const h = board.helper;
-  const pins = iface.pins.map((id) => pinById.get(id)!);
-  const five = volt === '5v';
+  const pin = (id: string) => pinById.get(id)!;
+  const i2c = iface.id === 'i2c';
+  if (supply === 'unknown' || signalVolt === 'unknown') {
+    const notes = ['check', 'logic'];
+    if (i2c) notes.push('qwiic', 'qwiicPower');
+    notes.push('mpu');
+    return { connect: false, signal: [], buses: [], power: null, gnd: null, notes };
+  }
+  const five = signalVolt === '5v';
+  const pins = iface.pins.map(pin);
   const signal = five ? pins.filter((p) => p.tolerant5V !== 'no' || iface.id === 'analog') : pins;
-  const power = pinById.get(five ? h.power5v : (iface.power3v3 ?? h.power3v3))!;
-  const gnd = pinById.get(iface.gnd ?? h.gnd)!;
+  const buses = (iface.buses ?? [])
+    .filter((b) => !b.qwiic || (supply === '3v3' && signalVolt === '3v3'))
+    .map((b) => ({
+      group: b.group,
+      sda: pin(b.sda),
+      scl: pin(b.scl),
+      ...(b.power ? { power: pin(b.power) } : {}),
+      ...(b.gnd ? { gnd: pin(b.gnd) } : {}),
+    }));
   const notes = ['logic'];
-  if (volt === '3v3') notes.push('match');
-  if (volt === 'unknown') notes.push('check');
-  if (five) {
+  if (!five) notes.push('match');
+  else {
     if (iface.id === 'analog') notes.push('divider');
-    else if (iface.id === 'i2c') notes.push('i2c5v');
+    else if (i2c) notes.push('i2c5v');
     else if (iface.id === 'spi') notes.push('spi5v');
     else notes.push('ft');
     if (pins.some((p) => p.id === 'D3')) notes.push('d3');
-    notes.push('out5v');
-  } else if (iface.id === 'spi') notes.push('cs');
-  notes.push('mpu');
-  return { signal, power, gnd, notes };
+  }
+  if (i2c) notes.push('buses', 'pullup', 'qwiic', 'qwiicPower');
+  if (iface.id === 'spi' && !five) notes.push('cs');
+  notes.push(supply === '5v' ? 'out5v' : 'out3v3', 'mpu');
+  return {
+    connect: true,
+    signal,
+    buses,
+    power: pin(supply === '5v' ? h.power5v : h.power3v3),
+    gnd: pin(h.gnd),
+    notes,
+  };
 }

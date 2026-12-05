@@ -1,0 +1,1936 @@
+{
+  "$comment": "Vir: Arduino UNO Q User Manual, SKU ABX00162 / ABX00173, revizija 16 (reference/datasheet). Koordinate v enotah SVG plošče (373 × 480, USB-C zgoraj, izhodišče zgoraj levo).",
+  "meta": {
+    "datasheet": {
+      "title": "Arduino UNO Q User Manual",
+      "revision": 16,
+      "modified": "2026-11-19",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf",
+      "referenceUrl": "https://github.com/ArtyF360/uno-q-explorer-web-cl/blob/35a1954880c740bc81630c00f55eadccada27544/reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf",
+      "sku": "ABX00162 / ABX00173",
+      "file": "reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf",
+      "pages": 44,
+      "sha256": "93908da8ce79e44e408401998efd1ec8ba986cb17761d7025f614bad3114667f",
+      "verified": "2026-12-05"
+    },
+    "board": {
+      "width": 373,
+      "height": 480
+    },
+    "viewBox": [-24, -24, 421, 528]
+  },
+  "headers": [
+    {
+      "id": "JDIGITAL",
+      "designator": "A2",
+      "pins": 18,
+      "part": "jdigital"
+    },
+    {
+      "id": "JANALOG",
+      "designator": "A3",
+      "pins": 14,
+      "part": "janalog"
+    },
+    {
+      "id": "JCTL",
+      "designator": "A1",
+      "pins": 10,
+      "part": "jctl"
+    },
+    {
+      "id": "JSPI",
+      "designator": "A5",
+      "pins": 6,
+      "part": "jspi"
+    },
+    {
+      "id": "QWIIC",
+      "designator": "A4",
+      "pins": 4,
+      "part": "qwiic"
+    }
+  ],
+  "pins": [
+    {
+      "id": "D21",
+      "label": "D21",
+      "header": "JDIGITAL",
+      "headerPin": 18,
+      "side": "top",
+      "x": 356.5,
+      "y": 131.8,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB10",
+      "functions": ["I2C2_SCL", "TIM2_CH3"],
+      "tolerant5V": "input",
+      "groups": ["I2C2"],
+      "text": {
+        "sl": "Digitalni pin D21. Pri I²C daje takt (SCL).",
+        "en": "Digital pin D21. For I²C it provides the clock (SCL)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D20",
+      "label": "D20",
+      "header": "JDIGITAL",
+      "headerPin": 17,
+      "side": "top",
+      "x": 356.5,
+      "y": 149.7,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB11",
+      "functions": ["I2C2_SDA", "TIM2_CH4"],
+      "tolerant5V": "input",
+      "groups": ["I2C2"],
+      "text": {
+        "sl": "Digitalni pin D20. Pri I²C prenaša podatke (SDA).",
+        "en": "Digital pin D20. For I²C it carries the data (SDA)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "AREF",
+      "label": "AREF",
+      "header": "JDIGITAL",
+      "headerPin": 16,
+      "side": "top",
+      "x": 356.5,
+      "y": 167.6,
+      "category": "other",
+      "domain": null,
+      "functions": ["fn:aref"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Referenca za analogne meritve. To ni navaden pin za vhod ali izhod.",
+        "en": "Reference for analog measurements. It is not a normal input or output pin."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "JDIGITAL-GND",
+      "label": "GND",
+      "header": "JDIGITAL",
+      "headerPin": 15,
+      "side": "top",
+      "x": 356.5,
+      "y": 185.5,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D13",
+      "label": "D13",
+      "header": "JDIGITAL",
+      "headerPin": 14,
+      "side": "top",
+      "x": 356.5,
+      "y": 203.4,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB13",
+      "functions": ["SPI2_SCK", "TIM1_CH1N"],
+      "tolerant5V": "input",
+      "groups": ["SPI2"],
+      "text": {
+        "sl": "Digitalni pin D13. Pri SPI daje takt, ki usklajuje pošiljanje (SCK).",
+        "en": "Digital pin D13. For SPI it provides the clock that keeps the transfer in step (SCK)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D12",
+      "label": "D12",
+      "header": "JDIGITAL",
+      "headerPin": 13,
+      "side": "top",
+      "x": 356.5,
+      "y": 221.3,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB14",
+      "functions": ["SPI2_MISO", "TIM1_CH2N"],
+      "tolerant5V": "input",
+      "groups": ["SPI2"],
+      "text": {
+        "sl": "Digitalni pin D12. Pri SPI sprejema podatke od naprave (MISO).",
+        "en": "Digital pin D12. For SPI it receives data from the device (MISO)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D11",
+      "label": "~D11",
+      "header": "JDIGITAL",
+      "headerPin": 12,
+      "side": "top",
+      "x": 356.5,
+      "y": 239.2,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB15",
+      "functions": ["SPI2_MOSI", "TIM1_CH3N"],
+      "tolerant5V": "input",
+      "groups": ["SPI2", "PWM"],
+      "text": {
+        "sl": "Digitalni pin D11 s PWM. Pri SPI pošilja podatke napravi (MOSI).",
+        "en": "Digital pin D11 with PWM. For SPI it sends data to the device (MOSI)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D10",
+      "label": "~D10",
+      "header": "JDIGITAL",
+      "headerPin": 11,
+      "side": "top",
+      "x": 356.5,
+      "y": 257.1,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB9",
+      "functions": ["SPI2_SS", "TIM4_CH4"],
+      "tolerant5V": "input",
+      "groups": ["SPI2", "PWM"],
+      "text": {
+        "sl": "Digitalni pin D10 s PWM. Pri SPI izbere napravo, s katero se plošča pogovarja (SS).",
+        "en": "Digital pin D10 with PWM. For SPI it selects the device the board talks to (SS)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D9",
+      "label": "~D9",
+      "header": "JDIGITAL",
+      "headerPin": 10,
+      "side": "top",
+      "x": 356.5,
+      "y": 275.0,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB8",
+      "functions": ["TIM4_CH3"],
+      "tolerant5V": "input",
+      "groups": ["PWM"],
+      "text": {
+        "sl": "Digitalni pin D9 s PWM.",
+        "en": "Digital pin D9 with PWM."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D8",
+      "label": "D8",
+      "header": "JDIGITAL",
+      "headerPin": 9,
+      "side": "top",
+      "x": 356.5,
+      "y": 292.9,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB4",
+      "functions": ["TIM3_CH1"],
+      "tolerant5V": "input",
+      "groups": [],
+      "text": {
+        "sl": "Digitalni pin D8. Lahko je vhod ali izhod.",
+        "en": "Digital pin D8. It can be an input or an output."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D7",
+      "label": "D7",
+      "header": "JDIGITAL",
+      "headerPin": 8,
+      "side": "top",
+      "x": 356.5,
+      "y": 320.4,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB2",
+      "functions": ["TIM8_CH4N"],
+      "tolerant5V": "input",
+      "groups": [],
+      "text": {
+        "sl": "Digitalni pin D7. Lahko je vhod ali izhod.",
+        "en": "Digital pin D7. It can be an input or an output."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D6",
+      "label": "~D6",
+      "header": "JDIGITAL",
+      "headerPin": 7,
+      "side": "top",
+      "x": 356.5,
+      "y": 338.3,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB1",
+      "functions": ["TIM3_CH4"],
+      "tolerant5V": "input",
+      "groups": ["PWM"],
+      "text": {
+        "sl": "Digitalni pin D6 s PWM.",
+        "en": "Digital pin D6 with PWM."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D5",
+      "label": "~D5",
+      "header": "JDIGITAL",
+      "headerPin": 6,
+      "side": "top",
+      "x": 356.5,
+      "y": 356.2,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA11",
+      "functions": ["FDCAN1_RX", "TIM1_CH4"],
+      "tolerant5V": "input",
+      "groups": ["FDCAN1", "PWM"],
+      "text": {
+        "sl": "Digitalni pin D5 s PWM. Lahko sprejema sporočila po vodilu CAN (RX).",
+        "en": "Digital pin D5 with PWM. It can receive messages on the CAN bus (RX)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D4",
+      "label": "D4",
+      "header": "JDIGITAL",
+      "headerPin": 5,
+      "side": "top",
+      "x": 356.5,
+      "y": 374.1,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA12",
+      "functions": ["FDCAN1_TX", "TIM1_ETR"],
+      "tolerant5V": "input",
+      "groups": ["FDCAN1"],
+      "text": {
+        "sl": "Digitalni pin D4. Lahko pošilja sporočila po vodilu CAN (TX).",
+        "en": "Digital pin D4. It can send messages on the CAN bus (TX)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D3",
+      "label": "~D3",
+      "header": "JDIGITAL",
+      "headerPin": 4,
+      "side": "top",
+      "x": 356.5,
+      "y": 392.0,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB0",
+      "functions": ["OPAMP2_OUTPUT", "TIM3_CH3"],
+      "tolerant5V": "no",
+      "groups": ["PWM", "OPAMP2"],
+      "text": {
+        "sl": "Digitalni pin D3 s PWM. Ta pin ne prenese 5 V, tudi kot vhod ne.",
+        "en": "Digital pin D3 with PWM. This pin does not tolerate 5 V, not even as an input."
+      },
+      "note": {
+        "sl": "D3 (PB0) ima vhod vrste TT in prenese največ 3,6 V. Nanj ne priklapljaj 5 V v nobenem načinu.",
+        "en": "D3 (PB0) has a TT-type input and tolerates at most 3.6 V. Do not apply 5 V to it in any mode."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D2",
+      "label": "D2",
+      "header": "JDIGITAL",
+      "headerPin": 3,
+      "side": "top",
+      "x": 356.5,
+      "y": 409.9,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB3",
+      "functions": ["TIM2_CH2"],
+      "tolerant5V": "input",
+      "groups": [],
+      "text": {
+        "sl": "Digitalni pin D2. Lahko je vhod ali izhod.",
+        "en": "Digital pin D2. It can be an input or an output."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D1",
+      "label": "D1",
+      "header": "JDIGITAL",
+      "headerPin": 2,
+      "side": "top",
+      "x": 356.5,
+      "y": 427.8,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB6",
+      "functions": ["USART1_TX", "TIM4_CH1"],
+      "tolerant5V": "input",
+      "groups": ["USART1"],
+      "text": {
+        "sl": "Digitalni pin D1. Lahko pošilja podatke po UART (TX).",
+        "en": "Digital pin D1. It can send data over UART (TX)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "D0",
+      "label": "D0",
+      "header": "JDIGITAL",
+      "headerPin": 1,
+      "side": "top",
+      "x": 356.5,
+      "y": 445.7,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PB7",
+      "functions": ["USART1_RX", "TIM4_CH2"],
+      "tolerant5V": "input",
+      "groups": ["USART1"],
+      "text": {
+        "sl": "Digitalni pin D0. Lahko sprejema podatke po UART (RX).",
+        "en": "Digital pin D0. It can receive data over UART (RX)."
+      },
+      "datasheetPage": 28
+    },
+    {
+      "id": "BOOT",
+      "label": "BOOT",
+      "header": "JANALOG",
+      "headerPin": 1,
+      "side": "top",
+      "x": 17.5,
+      "y": 196.2,
+      "category": "other",
+      "domain": "mcu",
+      "net": "MCU_BOOT0",
+      "functions": ["fn:bootStrap"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Pin BOOT izbere, kako se mikrokrmilnik zažene.",
+        "en": "The BOOT pin selects how the microcontroller starts."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "IOREF",
+      "label": "IOREF",
+      "header": "JANALOG",
+      "headerPin": 2,
+      "side": "top",
+      "x": 17.5,
+      "y": 214.2,
+      "category": "other",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["fn:ioref"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 29
+        }
+      },
+      "text": {
+        "sl": "IOREF pove ščitom (shield), da plošča dela s 3,3 V.",
+        "en": "IOREF tells shields that the board works at 3.3 V."
+      },
+      "note": {
+        "sl": "Samo izhod, povezan s 3,3 V. Vanj ne dovajaj napajanja.",
+        "en": "Output only, connected to the 3.3 V rail. Do not feed power into it."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "RESET",
+      "label": "RESET",
+      "header": "JANALOG",
+      "headerPin": 3,
+      "side": "top",
+      "x": 17.5,
+      "y": 232.2,
+      "category": "other",
+      "domain": "mcu",
+      "net": "MCU_NRST",
+      "functions": ["fn:mcuReset"],
+      "tolerant5V": null,
+      "groups": ["MCU_NRST"],
+      "text": {
+        "sl": "RESET ponovno zažene mikrokrmilnik.",
+        "en": "RESET restarts the microcontroller."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "3V3",
+      "label": "+3V3",
+      "header": "JANALOG",
+      "headerPin": 4,
+      "side": "top",
+      "x": 17.5,
+      "y": 250.2,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["fn:supply3v3"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 29
+        }
+      },
+      "text": {
+        "sl": "Izhod napajanja 3,3 V.",
+        "en": "3.3 V power output."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "5V",
+      "label": "+5V",
+      "header": "JANALOG",
+      "headerPin": 5,
+      "side": "top",
+      "x": 17.5,
+      "y": 268.2,
+      "category": "power",
+      "domain": "power",
+      "net": "5V_SYS",
+      "functions": ["fn:supply5v"],
+      "tolerant5V": null,
+      "groups": ["5V_SYS"],
+      "supply": {
+        "direction": "in-out",
+        "input": {
+          "voltage": 5,
+          "maxCurrentA": 3,
+          "page": 10
+        },
+        "output": {
+          "voltage": 5,
+          "page": 29
+        }
+      },
+      "text": {
+        "sl": "Pin 5 V je povezan s sistemskim vodilom 5V_SYS. Lahko je izhod ali vhod napajanja.",
+        "en": "The 5 V pin is connected to the 5V_SYS system bus. It can be a power output or a power input."
+      },
+      "note": {
+        "sl": "Kot izhod: ko plošča dobi napajanje prek USB-C ali VIN, je na tem pinu 5 V sistemskega vodila. Kot vhod: ploščo lahko napajaš z urejenim virom 5 V. Vir in napajanje plošče sta združena prek Schottky diod.",
+        "en": "As an output: when the board is powered over USB-C or VIN, this pin carries the 5 V of the system bus. As an input: you can power the board from a regulated 5 V source. The source and the board supply are combined through Schottky diodes."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "JANALOG-GND1",
+      "label": "GND",
+      "header": "JANALOG",
+      "headerPin": 6,
+      "side": "top",
+      "x": 17.5,
+      "y": 286.2,
+      "category": "gnd",
+      "domain": "power",
+      "net": "GND",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "JANALOG-GND2",
+      "label": "GND",
+      "header": "JANALOG",
+      "headerPin": 7,
+      "side": "top",
+      "x": 17.5,
+      "y": 304.2,
+      "category": "gnd",
+      "domain": "power",
+      "net": "GND",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "VIN",
+      "label": "VIN",
+      "header": "JANALOG",
+      "headerPin": 8,
+      "side": "top",
+      "x": 17.5,
+      "y": 322.2,
+      "category": "power",
+      "domain": "power",
+      "net": "DC_IN",
+      "functions": ["fn:vin"],
+      "tolerant5V": null,
+      "groups": [],
+      "supply": {
+        "direction": "in",
+        "input": {
+          "voltageMin": 7,
+          "voltageMax": 24,
+          "page": 10
+        }
+      },
+      "text": {
+        "sl": "Vhod za napajanje od 7 do 24 V.",
+        "en": "Power input from 7 to 24 V."
+      },
+      "note": {
+        "sl": "Samo za napajanje.",
+        "en": "Power only."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "A0",
+      "label": "A0",
+      "header": "JANALOG",
+      "headerPin": 9,
+      "side": "top",
+      "x": 17.5,
+      "y": 358.1,
+      "category": "analog",
+      "domain": "mcu",
+      "mcuPin": "PA4",
+      "alias": "D14",
+      "functions": ["fn:adc", "DAC0", "TIM2_CH1"],
+      "tolerant5V": "no",
+      "groups": ["ADC", "DAC"],
+      "text": {
+        "sl": "Analogni vhod A0. Meri napetost od 0 do približno 3,3 V. Ima tudi DAC, ki lahko ustvari napetost. Ta pin ne prenese 5 V.",
+        "en": "Analog input A0. It measures voltages from 0 to about 3.3 V. It also has a DAC that can produce a voltage. This pin does not tolerate 5 V."
+      },
+      "note": {
+        "sl": "A0 in A1 sta neposredna vhoda ADC mikrokrmilnika. Merita od 0 do VREF+ (približno 3,3 V). Ne priklapljaj 5 V.",
+        "en": "A0 and A1 are direct ADC inputs of the microcontroller. They measure from 0 to VREF+ (about 3.3 V). Do not apply 5 V."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "A1",
+      "label": "A1",
+      "header": "JANALOG",
+      "headerPin": 10,
+      "side": "top",
+      "x": 17.5,
+      "y": 376.1,
+      "category": "analog",
+      "domain": "mcu",
+      "mcuPin": "PA5",
+      "alias": "D15",
+      "functions": ["fn:adc", "DAC1", "TIM3_CH1"],
+      "tolerant5V": "no",
+      "groups": ["ADC", "DAC"],
+      "text": {
+        "sl": "Analogni vhod A1. Meri napetost od 0 do približno 3,3 V. Ima tudi DAC, ki lahko ustvari napetost. Ta pin ne prenese 5 V.",
+        "en": "Analog input A1. It measures voltages from 0 to about 3.3 V. It also has a DAC that can produce a voltage. This pin does not tolerate 5 V."
+      },
+      "note": {
+        "sl": "A0 in A1 sta neposredna vhoda ADC mikrokrmilnika. Merita od 0 do VREF+ (približno 3,3 V). Ne priklapljaj 5 V.",
+        "en": "A0 and A1 are direct ADC inputs of the microcontroller. They measure from 0 to VREF+ (about 3.3 V). Do not apply 5 V."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "A2",
+      "label": "A2",
+      "header": "JANALOG",
+      "headerPin": 11,
+      "side": "top",
+      "x": 17.5,
+      "y": 394.1,
+      "category": "analog",
+      "domain": "mcu",
+      "mcuPin": "PA6",
+      "alias": "D16",
+      "functions": ["fn:adc", "OPAMP2_INPUT+", "TIM3_CH2"],
+      "tolerant5V": "digital",
+      "groups": ["ADC", "OPAMP2"],
+      "text": {
+        "sl": "Analogni vhod A2. Meri napetost od 0 do približno 3,3 V. Lahko je tudi vhod ojačevalnika (+).",
+        "en": "Analog input A2. It measures voltages from 0 to about 3.3 V. It can also be an amplifier input (+)."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "A3",
+      "label": "A3",
+      "header": "JANALOG",
+      "headerPin": 12,
+      "side": "top",
+      "x": 17.5,
+      "y": 412.1,
+      "category": "analog",
+      "domain": "mcu",
+      "mcuPin": "PA7",
+      "alias": "D17",
+      "functions": ["fn:adc", "OPAMP2_INPUT-"],
+      "tolerant5V": "digital",
+      "groups": ["ADC", "OPAMP2"],
+      "text": {
+        "sl": "Analogni vhod A3. Meri napetost od 0 do približno 3,3 V. Lahko je tudi vhod ojačevalnika (−).",
+        "en": "Analog input A3. It measures voltages from 0 to about 3.3 V. It can also be an amplifier input (−)."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "A4",
+      "label": "A4",
+      "header": "JANALOG",
+      "headerPin": 13,
+      "side": "top",
+      "x": 17.5,
+      "y": 430.1,
+      "category": "analog",
+      "domain": "mcu",
+      "mcuPin": "PC1",
+      "alias": "D18",
+      "functions": ["fn:adc", "I2C3_SDA", "LPTIM1_CH1"],
+      "tolerant5V": "digital",
+      "groups": ["ADC", "I2C3"],
+      "text": {
+        "sl": "Analogni vhod A4. Lahko je tudi podatkovni pin I²C (SDA).",
+        "en": "Analog input A4. It can also be the I²C data pin (SDA)."
+      },
+      "note": {
+        "sl": "Pri uporabi kot I²C3 priklopi upore pull-up samo na 3,3 V.",
+        "en": "When used as I²C3, connect pull-up resistors to 3.3 V only."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "A5",
+      "label": "A5",
+      "header": "JANALOG",
+      "headerPin": 14,
+      "side": "top",
+      "x": 17.5,
+      "y": 448.1,
+      "category": "analog",
+      "domain": "mcu",
+      "mcuPin": "PC0",
+      "alias": "D19",
+      "functions": ["fn:adc", "I2C3_SCL", "LPTIM1_IN1"],
+      "tolerant5V": "digital",
+      "groups": ["ADC", "I2C3"],
+      "text": {
+        "sl": "Analogni vhod A5. Lahko je tudi pin za takt I²C (SCL).",
+        "en": "Analog input A5. It can also be the I²C clock pin (SCL)."
+      },
+      "note": {
+        "sl": "Pri uporabi kot I²C3 priklopi upore pull-up samo na 3,3 V.",
+        "en": "When used as I²C3, connect pull-up resistors to 3.3 V only."
+      },
+      "datasheetPage": 29
+    },
+    {
+      "id": "JCTL-10",
+      "label": "VBUS_DISABLE",
+      "header": "JCTL",
+      "headerPin": 10,
+      "side": "top",
+      "x": 301.5,
+      "y": 92.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["fn:vbusDisable"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "VBUS_DISABLE izklopi napajalno pot VBUS (USB-C).",
+        "en": "VBUS_DISABLE switches off the VBUS power path (USB-C)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-9",
+      "label": "+1V8",
+      "header": "JCTL",
+      "headerPin": 9,
+      "side": "top",
+      "x": 319.5,
+      "y": 92.5,
+      "category": "power",
+      "domain": "power",
+      "functions": ["VREG_L15A_1P8V"],
+      "tolerant5V": null,
+      "groups": [],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 1.8,
+          "page": 27
+        }
+      },
+      "text": {
+        "sl": "Izhod 1,8 V. Je referenca za signale 1,8 V.",
+        "en": "1.8 V output. It is the reference for 1.8 V signals."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-8",
+      "label": "PMIC_RESET",
+      "header": "JCTL",
+      "headerPin": 8,
+      "side": "top",
+      "x": 301.5,
+      "y": 110.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["fn:pmicReset"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "PMIC_RESET ponastavi čip za napajanje PM4125.",
+        "en": "PMIC_RESET resets the PM4125 power chip."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-7",
+      "label": "GND",
+      "header": "JCTL",
+      "headerPin": 7,
+      "side": "top",
+      "x": 319.5,
+      "y": 110.5,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-6",
+      "label": "SOC_SE4_RX",
+      "header": "JCTL",
+      "headerPin": 6,
+      "side": "top",
+      "x": 301.5,
+      "y": 128.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["fn:consoleRx"],
+      "tolerant5V": null,
+      "groups": ["SE4"],
+      "text": {
+        "sl": "Sistemska konzola: procesor tu sprejema besedilo (RX).",
+        "en": "System console: the processor receives text here (RX)."
+      },
+      "note": {
+        "sl": "Sistemska konzola (SE4 UART) procesorja. Ne uporabljaj je za lastne vhode in izhode.",
+        "en": "System console (SE4 UART) of the processor. Do not use it for your own inputs and outputs."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-5",
+      "label": "VOL_UP",
+      "header": "JCTL",
+      "headerPin": 5,
+      "side": "top",
+      "x": 319.5,
+      "y": 128.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_96"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Pin VOL_UP je GPIO procesorja (GPIO_96).",
+        "en": "The VOL_UP pin is a processor GPIO (GPIO_96)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-4",
+      "label": "SOC_SE4_TX",
+      "header": "JCTL",
+      "headerPin": 4,
+      "side": "top",
+      "x": 301.5,
+      "y": 146.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["fn:consoleTx"],
+      "tolerant5V": null,
+      "groups": ["SE4"],
+      "text": {
+        "sl": "Sistemska konzola: procesor tu pošilja besedilo (TX).",
+        "en": "System console: the processor sends text here (TX)."
+      },
+      "note": {
+        "sl": "Sistemska konzola (SE4 UART) procesorja. Ne uporabljaj je za lastne vhode in izhode.",
+        "en": "System console (SE4 UART) of the processor. Do not use it for your own inputs and outputs."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-3",
+      "label": "VOL_DOWN",
+      "header": "JCTL",
+      "headerPin": 3,
+      "side": "top",
+      "x": 319.5,
+      "y": 146.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_36"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Pin VOL_DOWN je GPIO procesorja (GPIO_36).",
+        "en": "The VOL_DOWN pin is a processor GPIO (GPIO_36)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-2",
+      "label": "USB_BOOT",
+      "header": "JCTL",
+      "headerPin": 2,
+      "side": "top",
+      "x": 301.5,
+      "y": 164.5,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["fn:bootStrap"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "USB_BOOT prisili procesor, da se zažene prek USB.",
+        "en": "USB_BOOT forces the processor to boot over USB."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JCTL-1",
+      "label": "GND",
+      "header": "JCTL",
+      "headerPin": 1,
+      "side": "top",
+      "x": 319.5,
+      "y": 164.5,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JSPI-1",
+      "label": "MISO",
+      "header": "JSPI",
+      "headerPin": 1,
+      "side": "top",
+      "x": 214,
+      "y": 445,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PC2",
+      "functions": ["SPI2_MISO"],
+      "tolerant5V": "input",
+      "groups": ["SPI2"],
+      "text": {
+        "sl": "SPI: sprejema podatke od naprave (MISO).",
+        "en": "SPI: receives data from the device (MISO)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JSPI-2",
+      "label": "+5V",
+      "header": "JSPI",
+      "headerPin": 2,
+      "side": "top",
+      "x": 214,
+      "y": 463,
+      "category": "power",
+      "domain": "power",
+      "net": "5V_SYS",
+      "functions": ["5V_SYS"],
+      "tolerant5V": null,
+      "groups": ["5V_SYS"],
+      "supply": {
+        "direction": "in-out",
+        "input": {
+          "voltage": 5,
+          "maxCurrentA": 3,
+          "page": 10
+        },
+        "output": {
+          "voltage": 5,
+          "page": 27
+        }
+      },
+      "text": {
+        "sl": "Pin 5 V je povezan s sistemskim vodilom 5V_SYS. Lahko je izhod ali vhod napajanja.",
+        "en": "The 5 V pin is connected to the 5V_SYS system bus. It can be a power output or a power input."
+      },
+      "note": {
+        "sl": "Kot izhod: ko plošča dobi napajanje prek USB-C ali VIN, je na tem pinu 5 V sistemskega vodila. Kot vhod: ploščo lahko napajaš z urejenim virom 5 V. Vir in napajanje plošče sta združena prek Schottky diod.",
+        "en": "As an output: when the board is powered over USB-C or VIN, this pin carries the 5 V of the system bus. As an input: you can power the board from a regulated 5 V source. The source and the board supply are combined through Schottky diodes."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JSPI-3",
+      "label": "SCK",
+      "header": "JSPI",
+      "headerPin": 3,
+      "side": "top",
+      "x": 196.5,
+      "y": 445,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PD1",
+      "functions": ["SPI2_SCK"],
+      "tolerant5V": "input",
+      "groups": ["SPI2"],
+      "text": {
+        "sl": "SPI: daje takt (SCK).",
+        "en": "SPI: provides the clock (SCK)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JSPI-4",
+      "label": "MOSI",
+      "header": "JSPI",
+      "headerPin": 4,
+      "side": "top",
+      "x": 196.5,
+      "y": 463,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PC3",
+      "functions": ["SPI2_MOSI"],
+      "tolerant5V": "input",
+      "groups": ["SPI2"],
+      "text": {
+        "sl": "SPI: pošilja podatke napravi (MOSI).",
+        "en": "SPI: sends data to the device (MOSI)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JSPI-5",
+      "label": "RESET",
+      "header": "JSPI",
+      "headerPin": 5,
+      "side": "top",
+      "x": 179,
+      "y": 445,
+      "category": "other",
+      "domain": "mcu",
+      "net": "MCU_NRST",
+      "functions": ["MCU_NRST"],
+      "tolerant5V": null,
+      "groups": ["MCU_NRST"],
+      "text": {
+        "sl": "RESET ponovno zažene mikrokrmilnik.",
+        "en": "RESET restarts the microcontroller."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "JSPI-6",
+      "label": "GND",
+      "header": "JSPI",
+      "headerPin": 6,
+      "side": "top",
+      "x": 179,
+      "y": 463,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "QWIIC-1",
+      "label": "GND",
+      "header": "QWIIC",
+      "headerPin": 1,
+      "side": "top",
+      "x": null,
+      "y": null,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "QWIIC-2",
+      "label": "+3V3",
+      "header": "QWIIC",
+      "headerPin": 2,
+      "side": "top",
+      "x": null,
+      "y": null,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["PWR_3P3V"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 27
+        }
+      },
+      "text": {
+        "sl": "Izhod 3,3 V za naprave QWIIC.",
+        "en": "3.3 V output for QWIIC devices."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "QWIIC-3",
+      "label": "SDA",
+      "header": "QWIIC",
+      "headerPin": 3,
+      "side": "top",
+      "x": null,
+      "y": null,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PD13",
+      "functions": ["I2C4_SDA"],
+      "tolerant5V": null,
+      "groups": ["I2C4"],
+      "text": {
+        "sl": "I²C: prenaša podatke (SDA).",
+        "en": "I²C: carries the data (SDA)."
+      },
+      "datasheetPage": 27
+    },
+    {
+      "id": "QWIIC-4",
+      "label": "SCL",
+      "header": "QWIIC",
+      "headerPin": 4,
+      "side": "top",
+      "x": null,
+      "y": null,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PD12",
+      "functions": ["I2C4_SCL"],
+      "tolerant5V": null,
+      "groups": ["I2C4"],
+      "text": {
+        "sl": "I²C: daje takt (SCL).",
+        "en": "I²C: provides the clock (SCL)."
+      },
+      "datasheetPage": 27
+    }
+  ],
+  "parts": [
+    {
+      "id": "usb-c",
+      "label": {
+        "sl": "USB-C",
+        "en": "USB-C"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 243,
+          "y": -12,
+          "w": 54,
+          "h": 60
+        }
+      ],
+      "text": {
+        "sl": "Priključek USB-C. Prek njega plošča dobi napajanje 5 V, prenaša podatke (USB 3.1) in lahko pošlje sliko na zaslon.",
+        "en": "USB-C connector. Through it the board gets 5 V power, transfers data (USB 3.1) and can send a picture to a display."
+      },
+      "features": [
+        {
+          "sl": "USB 3.1 z menjavo vlog (gostitelj ali naprava)",
+          "en": "USB 3.1 with role switching (host or device)"
+        },
+        {
+          "sl": "Slika prek DisplayPort Alt-Mode, ki jo pripravi čip ANX7625",
+          "en": "Video over DisplayPort Alt-Mode, prepared by the ANX7625 chip"
+        },
+        {
+          "sl": "Zaslon Full HD (1920 × 1080); najboljša ločljivost je 1280 × 720",
+          "en": "Full HD displays (1920 × 1080); the best resolution is 1280 × 720"
+        },
+        {
+          "sl": "Ko je prikaz slike vklopljen, je prenos podatkov USB počasnejši.",
+          "en": "When video output is active, USB data is slower."
+        }
+      ],
+      "electrical": {
+        "sl": "Vhod napajanja 5 V (od 4,5 do 5,5 V), do 3 A. Prek USB Power Delivery plošča zahteva samo 5 V / 3 A.",
+        "en": "5 V power input (4.5 to 5.5 V), up to 3 A. Over USB Power Delivery the board requests only 5 V / 3 A."
+      },
+      "related": ["anx7625", "qrb2210"],
+      "datasheetPage": 7
+    },
+    {
+      "id": "led-on",
+      "label": {
+        "sl": "LED ON",
+        "en": "LED ON"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 215,
+          "y": 14,
+          "w": 13,
+          "h": 9
+        }
+      ],
+      "text": {
+        "sl": "Zelena lučka ON. Sveti, kadar je plošča pod napetostjo.",
+        "en": "Green ON light. It is lit whenever the board is powered."
+      },
+      "features": [],
+      "electrical": {
+        "sl": "Povezana z napajanjem 3,3 V.",
+        "en": "Connected to the 3.3 V rail."
+      },
+      "related": [],
+      "datasheetPage": 15
+    },
+    {
+      "id": "btn-power",
+      "label": {
+        "sl": "Gumb POWER",
+        "en": "POWER button"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 331,
+          "y": 20,
+          "w": 32,
+          "h": 36
+        }
+      ],
+      "text": {
+        "sl": "Gumb POWER. Če ga držiš vsaj 5 sekund, se Linux ponovno zažene. Napajanja ne izklopi.",
+        "en": "POWER button. If you hold it for at least 5 seconds, Linux restarts. It does not switch the power off."
+      },
+      "features": [
+        {
+          "sl": "Za običajen zagon gumba ni treba pritisniti: plošča se zažene sama, ko dobi napajanje.",
+          "en": "You do not need to press it for a normal start: the board starts by itself when it gets power."
+        },
+        {
+          "sl": "Ponovni zagon lahko prekine aplikacije, ki tečejo.",
+          "en": "A restart can interrupt running apps."
+        }
+      ],
+      "related": ["qrb2210"],
+      "datasheetPage": 34
+    },
+    {
+      "id": "wcbn3536a",
+      "label": {
+        "sl": "WCBN3536A",
+        "en": "WCBN3536A"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 39,
+          "y": 37,
+          "w": 115,
+          "h": 86
+        }
+      ],
+      "text": {
+        "sl": "Brezžični modul. Skrbi za Wi‑Fi in Bluetooth.",
+        "en": "Wireless module. It handles Wi‑Fi and Bluetooth."
+      },
+      "features": [
+        {
+          "sl": "Wi‑Fi 5 (802.11a/b/g/n/ac), dvopasovni",
+          "en": "Wi‑Fi 5 (802.11a/b/g/n/ac), dual-band"
+        },
+        {
+          "sl": "Bluetooth 5.1",
+          "en": "Bluetooth 5.1"
+        },
+        {
+          "sl": "V modulu je čip Qualcomm WCN3980",
+          "en": "Contains the Qualcomm WCN3980 chip"
+        },
+        {
+          "sl": "Wi‑Fi uporablja povezavo SDIO, Bluetooth pa UART; antena na tiskanem vezju je skupna",
+          "en": "Wi‑Fi uses SDIO and Bluetooth uses UART; they share an antenna on the circuit board"
+        }
+      ],
+      "related": ["qrb2210"],
+      "datasheetPage": 7
+    },
+    {
+      "id": "anx7625",
+      "label": {
+        "sl": "ANX7625",
+        "en": "ANX7625"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 197,
+          "y": 94,
+          "w": 26,
+          "h": 20
+        }
+      ],
+      "text": {
+        "sl": "Čip ANX7625 pretvori sliko iz procesorja (MIPI-DSI) v signal DisplayPort za priključek USB-C.",
+        "en": "The ANX7625 chip converts the picture from the processor (MIPI-DSI) into a DisplayPort signal for the USB-C connector."
+      },
+      "features": [
+        {
+          "sl": "Isti signal MIPI-DSI gre tudi na konektor JMEDIA. Naenkrat deluje samo en izhod slike: USB-C ali JMEDIA.",
+          "en": "The same MIPI-DSI signal also goes to the JMEDIA connector. Only one video output works at a time: USB-C or JMEDIA."
+        }
+      ],
+      "electrical": {
+        "sl": "Napaja se z 1,8 V (DVDD18) in 3,3 V.",
+        "en": "Powered from 1.8 V (DVDD18) and 3.3 V."
+      },
+      "related": ["usb-c", "qrb2210"],
+      "datasheetPage": 7
+    },
+    {
+      "id": "jctl",
+      "label": {
+        "sl": "JCTL (A1)",
+        "en": "JCTL (A1)"
+      },
+      "side": "top",
+      "category": "mpu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 291,
+          "y": 82,
+          "w": 39,
+          "h": 93
+        }
+      ],
+      "text": {
+        "sl": "Konektor JCTL z 10 pini. Ima pine za zagon, ponastavitev in sistemsko konzolo procesorja.",
+        "en": "The JCTL connector with 10 pins. It has pins for start-up, reset and the processor's system console."
+      },
+      "features": [
+        {
+          "sl": "Vsi signali delajo z 1,8 V.",
+          "en": "All signals use 1.8 V."
+        }
+      ],
+      "header": "JCTL",
+      "related": [],
+      "datasheetPage": 27
+    },
+    {
+      "id": "inductor-3r3",
+      "label": {
+        "sl": "Tuljava 3R3",
+        "en": "Inductor 3R3"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 78,
+          "y": 166,
+          "w": 40,
+          "h": 34
+        }
+      ],
+      "text": {
+        "sl": "Tuljava z oznako 3R3. Vidi se na fotografiji plošče; datasheet je posebej ne opisuje.",
+        "en": "An inductor marked 3R3. It is visible in the photo of the board; the datasheet does not describe it separately."
+      },
+      "features": [],
+      "related": [],
+      "datasheetPage": null
+    },
+    {
+      "id": "lpddr4x",
+      "label": {
+        "sl": "LPDDR4X",
+        "en": "LPDDR4X"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 259,
+          "y": 190,
+          "w": 69,
+          "h": 101
+        }
+      ],
+      "text": {
+        "sl": "Delovni pomnilnik (RAM). V njem tečeta Linux in tvoji projekti.",
+        "en": "Working memory (RAM). Linux and your projects run in it."
+      },
+      "features": [
+        {
+          "sl": "2 GB (ABX00162) ali 4 GB (ABX00173)",
+          "en": "2 GB (ABX00162) or 4 GB (ABX00173)"
+        },
+        {
+          "sl": "LPDDR4X, 32-bitni, en rang",
+          "en": "LPDDR4X, 32-bit, single rank"
+        }
+      ],
+      "related": ["qrb2210"],
+      "datasheetPage": 7
+    },
+    {
+      "id": "qrb2210",
+      "label": {
+        "sl": "QRB2210",
+        "en": "QRB2210"
+      },
+      "side": "top",
+      "category": "mpu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 166,
+          "y": 197,
+          "w": 84,
+          "h": 87
+        }
+      ],
+      "text": {
+        "sl": "Glavni procesor (MPU) Qualcomm Dragonwing QRB2210. Na njem teče Linux (Debian).",
+        "en": "The main processor (MPU), Qualcomm Dragonwing QRB2210. It runs Linux (Debian)."
+      },
+      "features": [
+        {
+          "sl": "4 jedra Arm Cortex-A53, do 2,0 GHz, 64-bitni",
+          "en": "4 Arm Cortex-A53 cores, up to 2.0 GHz, 64-bit"
+        },
+        {
+          "sl": "Grafični procesor Adreno 702 (845 MHz)",
+          "en": "Adreno 702 graphics processor (845 MHz)"
+        },
+        {
+          "sl": "Dva procesorja slike (ISP): 13 MP + 13 MP ali 25 MP pri 30 sličicah na sekundo",
+          "en": "Two image processors (ISP): 13 MP + 13 MP or 25 MP at 30 frames per second"
+        },
+        {
+          "sl": "Skrbi za kamero (MIPI-CSI-2) in zaslon (MIPI-DSI)",
+          "en": "Handles the camera (MIPI-CSI-2) and the display (MIPI-DSI)"
+        },
+        {
+          "sl": "Z mikrokrmilnikom STM32U585 se pogovarja prek knjižnice Bridge",
+          "en": "Talks to the STM32U585 microcontroller through the Bridge library"
+        }
+      ],
+      "electrical": {
+        "sl": "Vhodi in izhodi procesorja delajo z 1,8 V.",
+        "en": "The processor's inputs and outputs use 1.8 V."
+      },
+      "related": ["lpddr4x", "pm4125", "anx7625", "wcbn3536a"],
+      "datasheetPage": 6
+    },
+    {
+      "id": "led-matrix",
+      "label": {
+        "sl": "LED matrika 8 × 13",
+        "en": "LED matrix 8 × 13"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 28,
+          "y": 218,
+          "w": 119,
+          "h": 197
+        }
+      ],
+      "text": {
+        "sl": "Matrika 8 × 13 modrih lučk LED (104 lučke). Krmili jo mikrokrmilnik STM32U585.",
+        "en": "A matrix of 8 × 13 blue LEDs (104 lights). It is driven by the STM32U585 microcontroller."
+      },
+      "features": [
+        {
+          "sl": "Med zagonom Linuxa (20–30 sekund) kaže zagonski logotip.",
+          "en": "While Linux starts (20–30 seconds) it shows the boot logo."
+        },
+        {
+          "sl": "Če matriko uporabiš, preden se zagon konča, lahko to moti mikrokrmilnik.",
+          "en": "Using the matrix before start-up has finished can disturb the microcontroller."
+        }
+      ],
+      "related": [],
+      "datasheetPage": 15
+    },
+    {
+      "id": "pm4125",
+      "label": {
+        "sl": "PM4125",
+        "en": "PM4125"
+      },
+      "side": "top",
+      "category": "power",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 236,
+          "y": 344,
+          "w": 58,
+          "h": 49
+        }
+      ],
+      "text": {
+        "sl": "Čip za upravljanje napajanja (PMIC). Iz 5 V naredi napetost 1,8 V za procesor in druge dele.",
+        "en": "Power management chip (PMIC). It makes 1.8 V out of 5 V for the processor and other parts."
+      },
+      "features": [
+        {
+          "sl": "Napaja se iz 5V_SYS",
+          "en": "Powered from 5V_SYS"
+        },
+        {
+          "sl": "Regulator L15A daje 1,8 V (VREG_L15A_1P8V) za vhode in izhode procesorja, ANX7625, digitalni del Wi‑Fi in pretvornike nivojev",
+          "en": "Regulator L15A provides 1.8 V (VREG_L15A_1P8V) for the processor I/O, the ANX7625, the Wi‑Fi digital logic and the level shifters"
+        },
+        {
+          "sl": "VCOIN napaja samo uro realnega časa (RTC) v tem čipu",
+          "en": "VCOIN powers only the real-time clock (RTC) in this chip"
+        }
+      ],
+      "electrical": {
+        "sl": "Vhod 5V_SYS, izhod 1,8 V.",
+        "en": "Input 5V_SYS, output 1.8 V."
+      },
+      "related": ["qrb2210", "anx7625"],
+      "datasheetPage": 13
+    },
+    {
+      "id": "rgb-led-1",
+      "label": {
+        "sl": "RGB LED 1",
+        "en": "RGB LED 1"
+      },
+      "side": "top",
+      "category": "mpu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 293,
+          "y": 416,
+          "w": 9,
+          "h": 8
+        }
+      ],
+      "text": {
+        "sl": "Barvna lučka 1. Krmili jo procesor QRB2210 (Linux).",
+        "en": "Colour light 1. It is driven by the QRB2210 processor (Linux)."
+      },
+      "features": [
+        {
+          "sl": "Rdeča → GPIO_41, zelena → GPIO_42, modra → GPIO_60",
+          "en": "Red → GPIO_41, green → GPIO_42, blue → GPIO_60"
+        },
+        {
+          "sl": "Lučke RGB so aktivne nizko: zasvetijo, ko je signal 0.",
+          "en": "The RGB LEDs are active-low: they light up when the signal is 0."
+        },
+        {
+          "sl": "PWM s frekvenco približno 2 kHz za mehke prehode barv",
+          "en": "PWM at about 2 kHz for smooth colour changes"
+        }
+      ],
+      "related": ["qrb2210"],
+      "datasheetPage": 15
+    },
+    {
+      "id": "rgb-led-2",
+      "label": {
+        "sl": "RGB LED 2",
+        "en": "RGB LED 2"
+      },
+      "side": "top",
+      "category": "mpu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 305,
+          "y": 416,
+          "w": 9,
+          "h": 8
+        }
+      ],
+      "text": {
+        "sl": "Barvna lučka 2. Krmili jo procesor QRB2210. Privzeto kaže stanje sistema.",
+        "en": "Colour light 2. It is driven by the QRB2210 processor. By default it shows the system status."
+      },
+      "features": [
+        {
+          "sl": "Rdeča (panic) → GPIO_39, zelena (wlan) → GPIO_40, modra (bt) → GPIO_47",
+          "en": "Red (panic) → GPIO_39, green (wlan) → GPIO_40, blue (bt) → GPIO_47"
+        },
+        {
+          "sl": "Lahko jo upravljaš tudi sam.",
+          "en": "You can also control it yourself."
+        },
+        {
+          "sl": "Lučke RGB so aktivne nizko: zasvetijo, ko je signal 0.",
+          "en": "The RGB LEDs are active-low: they light up when the signal is 0."
+        }
+      ],
+      "related": ["qrb2210"],
+      "datasheetPage": 15
+    },
+    {
+      "id": "rgb-led-3",
+      "label": {
+        "sl": "RGB LED 3",
+        "en": "RGB LED 3"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 317,
+          "y": 416,
+          "w": 9,
+          "h": 8
+        }
+      ],
+      "text": {
+        "sl": "Barvna lučka 3. Krmili jo mikrokrmilnik STM32U585.",
+        "en": "Colour light 3. It is driven by the STM32U585 microcontroller."
+      },
+      "features": [
+        {
+          "sl": "Rdeča → PH10, zelena → PH11, modra → PH12",
+          "en": "Red → PH10, green → PH11, blue → PH12"
+        },
+        {
+          "sl": "Lučke RGB so aktivne nizko: zasvetijo, ko je signal 0.",
+          "en": "The RGB LEDs are active-low: they light up when the signal is 0."
+        }
+      ],
+      "related": [],
+      "datasheetPage": 15
+    },
+    {
+      "id": "rgb-led-4",
+      "label": {
+        "sl": "RGB LED 4",
+        "en": "RGB LED 4"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 329,
+          "y": 416,
+          "w": 9,
+          "h": 8
+        }
+      ],
+      "text": {
+        "sl": "Barvna lučka 4. Krmili jo mikrokrmilnik STM32U585.",
+        "en": "Colour light 4. It is driven by the STM32U585 microcontroller."
+      },
+      "features": [
+        {
+          "sl": "Rdeča → PH13, zelena → PH14, modra → PH15",
+          "en": "Red → PH13, green → PH14, blue → PH15"
+        },
+        {
+          "sl": "Lučke RGB so aktivne nizko: zasvetijo, ko je signal 0.",
+          "en": "The RGB LEDs are active-low: they light up when the signal is 0."
+        }
+      ],
+      "related": [],
+      "datasheetPage": 15
+    },
+    {
+      "id": "jspi",
+      "label": {
+        "sl": "JSPI (A5)",
+        "en": "JSPI (A5)"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 170,
+          "y": 436,
+          "w": 53,
+          "h": 36
+        }
+      ],
+      "text": {
+        "sl": "Konektor JSPI za naprave SPI. Ima pine MISO, MOSI in SCK, napajanje 5 V, RESET in GND.",
+        "en": "The JSPI connector for SPI devices. It has MISO, MOSI and SCK pins, 5 V power, RESET and GND."
+      },
+      "features": [
+        {
+          "sl": "Napravo izbereš (CS) z drugim pinom, na primer na JDIGITAL.",
+          "en": "You select the device (CS) with another pin, for example on JDIGITAL."
+        },
+        {
+          "sl": "Signali so 3,3 V. Kot vhodi prenesejo 5 V, izhodi dajo 3,3 V.",
+          "en": "Signals are 3.3 V. As inputs they tolerate 5 V; outputs give 3.3 V."
+        }
+      ],
+      "header": "JSPI",
+      "related": [],
+      "datasheetPage": 27
+    },
+    {
+      "id": "qwiic",
+      "label": {
+        "sl": "QWIIC (A4)",
+        "en": "QWIIC (A4)"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 78,
+          "y": 439,
+          "w": 43,
+          "h": 38
+        }
+      ],
+      "text": {
+        "sl": "Priključek QWIIC za senzorje in module, na primer Modulino. Uporablja vodilo I²C s 3,3 V.",
+        "en": "The QWIIC connector for sensors and modules, for example Modulino. It uses the I²C bus at 3.3 V."
+      },
+      "features": [
+        {
+          "sl": "I²C4: SDA = PD13, SCL = PD12",
+          "en": "I²C4: SDA = PD13, SCL = PD12"
+        },
+        {
+          "sl": "Pin 2 daje 3,3 V za priključene naprave.",
+          "en": "Pin 2 provides 3.3 V for connected devices."
+        }
+      ],
+      "header": "QWIIC",
+      "related": [],
+      "datasheetPage": 27
+    },
+    {
+      "id": "jdigital",
+      "label": {
+        "sl": "JDIGITAL (A2)",
+        "en": "JDIGITAL (A2)"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 348,
+          "y": 122.8,
+          "w": 17,
+          "h": 179.1
+        },
+        {
+          "type": "rect",
+          "x": 348,
+          "y": 311.4,
+          "w": 17,
+          "h": 143.3
+        }
+      ],
+      "text": {
+        "sl": "Konektor JDIGITAL z 18 pini. Digitalni pini za SPI, I²C, UART, PWM in CAN.",
+        "en": "The JDIGITAL connector with 18 pins. Digital pins for SPI, I²C, UART, PWM and CAN."
+      },
+      "features": [
+        {
+          "sl": "Vsi signali delajo s 3,3 V. Večina pinov kot vhod prenese 5 V; D3 ne.",
+          "en": "All signals use 3.3 V. Most pins tolerate 5 V as inputs; D3 does not."
+        }
+      ],
+      "header": "JDIGITAL",
+      "related": [],
+      "datasheetPage": 28
+    },
+    {
+      "id": "janalog",
+      "label": {
+        "sl": "JANALOG (A3)",
+        "en": "JANALOG (A3)"
+      },
+      "side": "top",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 9,
+          "y": 187.2,
+          "w": 17,
+          "h": 144
+        },
+        {
+          "type": "rect",
+          "x": 9,
+          "y": 349.1,
+          "w": 17,
+          "h": 108
+        }
+      ],
+      "text": {
+        "sl": "Konektor JANALOG s 14 pini. Ima analogne vhode A0–A5 in napajalne pine.",
+        "en": "The JANALOG connector with 14 pins. It has the analog inputs A0–A5 and power pins."
+      },
+      "features": [
+        {
+          "sl": "Analogni vhodi merijo od 0 do približno 3,3 V.",
+          "en": "Analog inputs measure from 0 to about 3.3 V."
+        },
+        {
+          "sl": "A0 in A1 ne preneseta 5 V.",
+          "en": "A0 and A1 do not tolerate 5 V."
+        }
+      ],
+      "header": "JANALOG",
+      "related": [],
+      "datasheetPage": 29
+    },
+    {
+      "id": "mounting-holes",
+      "label": {
+        "sl": "Luknje za vijake",
+        "en": "Mounting holes"
+      },
+      "side": "top",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "circle",
+          "cx": 17,
+          "cy": 99,
+          "r": 12.5
+        },
+        {
+          "type": "circle",
+          "cx": 356,
+          "cy": 103,
+          "r": 12.5
+        },
+        {
+          "type": "circle",
+          "cx": 53,
+          "cy": 463,
+          "r": 12.5
+        },
+        {
+          "type": "circle",
+          "cx": 249,
+          "cy": 463,
+          "r": 12.5
+        }
+      ],
+      "text": {
+        "sl": "Luknje za vijake. Oblika plošče in razpored lukenj sta združljiva s ploščami UNO.",
+        "en": "Mounting holes. The board outline and hole pattern are compatible with UNO boards."
+      },
+      "features": [
+        {
+          "sl": "Velikost plošče: 68,58 mm × 53,34 mm",
+          "en": "Board size: 68.58 mm × 53.34 mm"
+        }
+      ],
+      "related": [],
+      "datasheetPage": 35
+    }
+  ]
+}

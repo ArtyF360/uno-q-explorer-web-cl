@@ -89,3 +89,41 @@ uporablja isto različico.
 ## Testi po popravkih
 
 Lokalno na veji PR #3: `npm run verify` zelen (lint, svelte-check, 8 unit, build + check-dist, 13 functional e2e). Rezultat CI na veji po pushu je zapisan v PR-ju.
+
+## Ponovni pregled (Independent Review #2, 5. 12. 2026)
+
+- **Ocena pregledovalca:** APPROVE WITH NOTES; vse ugotovitve prvega pregleda potrjeno odpravljene.
+- Pregledovalec je neposredno na GitHubu potrdil: PR #3 `733c2cf` CI #12 SUCCESS; PR #4 `e669cc1` CI #14
+  (`workflow_dispatch`) SUCCESS z obveznimi vizualnimi testi; nov mehanizem zagona CI po commitu posnetkov deluje.
+- **Združitev:** PR #3 je bil po dovoljenju uporabnika združen v `main` 5. 12. 2026 (merge commit `35a1954`), ko je bil
+  zadnji commit `762f0ad` zelen.
+
+| ID           | Prioriteta | Status                                   | Kratko                                                                         |
+| ------------ | ---------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| P2-INFRA-006 | P2         | **ACCEPTED – DEFERRED** (nasl. infra PR) | Klasifikator naj dobi izhodno kodo Playwrighta in preveri celovitost poročila. |
+| P3-INFRA-007 | P3         | **ACCEPTED – DEFERRED** (nasl. infra PR) | `workflow_dispatch` samo na `refs/heads/*` (razen `main`).                     |
+
+### P2-INFRA-006 – izhodna koda Playwrighta in nepopolna poročila · ACCEPTED, DEFERRED
+
+**Preverjeno.** Ugotovitev drži. Korak primerjave izhodno kodo izpiše, klasifikatorju pa je ne preda. Manjkajoče poročilo
+je že obravnavano (izhod 1), ne pa primer, ko Playwright konča z napako, poročilo pa ne vsebuje padlega testa. To se lahko
+zgodi ob napaki v globalni pripravi ali pospravljanju, ob prekinitvi ali ob poročilu, ki ni bilo zapisano do konca.
+Takrat bi klasifikator napačno sporočil »ni razlik«. Nove posnetke bi workflow vseeno ustvaril šele v naslednjem koraku z
+novim zagonom Playwrighta, zato ni tveganja za tiho posodobitev ob napaki. Tveganje je napačen povzetek.
+
+**Načrt (naslednja infrastrukturna iteracija, KI-015):**
+
+- predaj `PIPESTATUS[0]` klasifikatorju (`--exit-code`);
+- neničelna koda ob nič padlih testih ali ob `report.errors` pomeni napako izvajanja;
+- preveri celovitost poročila: `stats` obstaja, `expected + unexpected + flaky + skipped` je enako številu najdenih
+  testov, število testov je enako pričakovanemu (vsi testi projekta `visual`), `stats.interrupted` ni nastavljen;
+- testni primeri za klasifikator (Vitest) z vnaprej pripravljenimi poročili.
+
+### P3-INFRA-007 – omejitev `workflow_dispatch` na razvojne veje · ACCEPTED, DEFERRED
+
+**Preverjeno.** Pogoj `github.ref != 'refs/heads/main'` dovoli tudi zagon na oznaki (`refs/tags/…`). Workflow bi tedaj
+poskusil `git push origin HEAD:<ime oznake>`. Oznak v repozitoriju zdaj ni, zato tveganje ni neposredno.
+
+**Načrt (KI-016):** pogoj
+`startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/main'`, po želji še `startsWith(github.ref_name, 'claude/')`
+ali podoben vzorec razvojnih vej.

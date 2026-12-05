@@ -1,5 +1,39 @@
 # Napredek
 
+## Ponovni neodvisni pregled in združitev PR #3 (5. 12. 2026)
+
+- Pregled #2: PR #3 APPROVE WITH NOTES (2 nova neblokirajoča predloga → KI-015, KI-016); PR #4 pogojna odobritev.
+- **PR #3 združen v `main`** po dovoljenju uporabnika (merge `35a1954`, zadnji commit `762f0ad` zelen).
+- Veja faze 1 usklajena z `main`, osnova PR #4 preusmerjena na `main`, diff vsebuje samo fazo 1.
+- P2-DATA-004 dopolnjen: povezava na referenčni PDF rev. 16 na nespremenljivem commitu.
+
+## Neodvisni pregled PR #3 in PR #4 (5. 12. 2026)
+
+- PR #3: 5 ugotovitev, vse **FIXED** (`docs/reviews/infra-pr03-review.md`, D-031, D-032).
+- PR #4: 6 ugotovitev – 5 **FIXED**, 1 **DEFERRED** v fazo 4 (`docs/reviews/phase-01-pr04-review.md`, D-033–D-035).
+- Popravki PR #3 so združeni v vejo faze 1. Lokalno `npm run verify` zelen (43 unit, 34 functional e2e).
+- CI: PR #3 (`733c2cf`) uspešen; PR #4 (`321b7ee`) uspešen; nov posnetek (`e669cc1`, samo besedilo povezave) in
+  samodejni CI na tem commitu uspešen (P1-INFRA-001 preverjen). Opažanje o toleranci vizualnega testa: KI-014.
+
+## Faza 1 · Zgornja stran – na veji `claude/phase-1-top-side` (5. 12. 2026)
+
+- **`src/data/board.json`** za zgornjo stran: 52 pinov (JDIGITAL 18, JANALOG 14, JCTL 10, JSPI 6, QWIIC 4) in 20 delov,
+  vsak podatek s stranjo v datasheetu rev 16 (D-021–D-023, D-029). Pini QWIIC brez koordinat (KI-009).
+- **Plast Hotspots** (`Hotspots.svelte`): 48 vročih točk pinov in 20 delov, `id` `pin-…` / `part-…`, `role="button"`,
+  `aria-label`, lebdenje, izbira, obroba skupine (D-026), oznake pinov, način `?hotspots=outline`.
+- **Oblaček** ob miški in fokusu (ime, kategorija, napetost, opozorilo 5 V, kratek opis).
+- **Seznam komponent:** klik izbere in približa del (D-024).
+- **Podrobnosti:** zavihki Funkcije · Električno · Povezano (Koda v fazi 3), oznaka MCU 3,3 V / MPU 1,8 V,
+  opozorilo 5 V za A0, A1, D3 in 1,8 V za JCTL (D-027), povezava na stran datasheeta.
+- **Povečava** ± in kolešček, premik z vlečenjem, en transform za ilustracijo in plast (D-024).
+- **Tipkovnica:** dve tabulatorski postaji (deli, pini), puščice, Enter / preslednica, Esc (D-025).
+- **Legenda** se ob prvi izbiri zloži (D-028).
+- **Testi:** 39 unit (podatki, pravila točnosti, geometrija, navigacija), 31 functional e2e (+ 18 novih: interakcije,
+  tipkovnica, axe v izbranem stanju, sinhronizacija pri povečavi, kolesčku, premiku in velikosti okna 1280 × 720 …
+  3840 × 2160 z vzorčenjem pikslov), 2 nova vizualna posnetka (obrobe vročih točk, izbran D13).
+- `npm run verify` zelen. Prvi CI na PR #4: vse zeleno razen pričakovanega vizualnega odstopanja; novi referenčni
+  posnetki iz workflowa »Visual baselines«, razlike pregledane – ilustracija nespremenjena (D-030).
+
 ## Infrastruktura pred fazo 1 – PR #3 (4. 12. 2026)
 
 - PR #2 združen v `main` po potrditvi (obvezno preverjanje zeleno).

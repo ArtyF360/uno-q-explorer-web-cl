@@ -3,7 +3,10 @@
   import CategoryChips from './components/layout/CategoryChips.svelte';
   import HudFrame from './components/hud/HudFrame.svelte';
   import BoardStage from './components/board/BoardStage.svelte';
+  import PartList from './components/panels/PartList.svelte';
+  import DetailPanel from './components/panels/DetailPanel.svelte';
   import { i18n, t } from './i18n/index.svelte';
+  import { ui } from './lib/ui.svelte';
 
   // <html lang> sledi izbranemu jeziku (preklop brez ponovnega nalaganja).
   $effect(() => {
@@ -12,6 +15,12 @@
   });
 
   let legendOpen = $state(true);
+  // Ob prvi izbiri se legenda zloži, da imajo podrobnosti prostor (pri vseh ciljnih ločljivostih 16 : 9
+  // je razmerje enako). Ko jo uporabnik sam odpre ali zapre, se to ne zgodi več.
+  let legendTouched = false;
+  $effect(() => {
+    if (ui.selected && !legendTouched) legendOpen = false;
+  });
 </script>
 
 <div class="app">
@@ -24,8 +33,7 @@
 
   <main class="main">
     <HudFrame id="parts" title={t('parts.title')} icon="list" cat="var(--cat-digital)" class="col">
-      <p class="placeholder">{t('parts.empty')}</p>
-      <p class="soon">{t('common.comingSoon', { phase: 1 })}</p>
+      <PartList />
     </HudFrame>
 
     <HudFrame id="board" title={t('board.title')} icon="board" cat="var(--cat-mipi-dsi)" class="col">
@@ -34,8 +42,7 @@
 
     <div class="right col">
       <HudFrame id="details" title={t('details.title')} icon="info" cat="var(--cat-soc-gpio)" class="grow">
-        <p class="placeholder">{t('details.empty')}</p>
-        <p class="soon">{t('common.comingSoon', { phase: 1 })}</p>
+        <DetailPanel />
       </HudFrame>
 
       <HudFrame id="legend" title={t('legend.title')} icon="legend" cat="var(--cat-other)">
@@ -44,7 +51,10 @@
           class="legend-toggle"
           aria-expanded={legendOpen}
           aria-controls="legend-list"
-          onclick={() => (legendOpen = !legendOpen)}
+          onclick={() => {
+            legendTouched = true;
+            legendOpen = !legendOpen;
+          }}
         >
           {legendOpen ? t('legend.hide') : t('legend.show')}
         </button>
@@ -127,7 +137,6 @@
     font-size: 0.875rem;
     line-height: 1.5;
   }
-  .soon,
   .soon-inline {
     margin: 0;
     font-size: 0.75rem;

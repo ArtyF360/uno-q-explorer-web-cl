@@ -6,10 +6,13 @@ Interaktivna spletna stran, na kateri otrok raziskuje ploščo Arduino UNO Q. Gl
 ## Vir resnice in pravila točnosti
 
 - **Edini vir tehničnih podatkov** (pini, funkcije, napetosti, specifikacije, pin mape) je
-  `reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf` (User Manual, SKU ABX00162 / ABX00173, revizija 16).
+  `reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf` (User Manual, SKU ABX00162 / ABX00173, revizija 16;
+  sha256 v `board.json` → `meta.datasheet`, `npm run check:datasheet` preveri uradni URL).
 - Fotografiji v `reference/photos/` odločata samo o legi čipov. Fotografiji sta ležeči (USB-C levo);
   plošča na strani je pokonci (USB-C zgoraj).
-- **Nobenih izmišljenih vrednosti.** Manjkajoč podatek ostane prazen in se v vmesniku ne prikaže.
+- **Nobenih izmišljenih vrednosti.** Manjkajoč podatek ostane prazen in se v vmesniku ne prikaže. Izjema je varnost:
+  pri signalnem pinu brez podatka o toleranci 5 V vmesnik pove, da toleranca ni potrjena (D-033); pri napajalnih
+  pinih ločeno vhod / izhod, izhodni tok ni naveden (D-034).
   Ne dopolnjuj po spominu ali iz drugih virov. Neskladje razreši iz datasheeta/fotografij in ga zapiši v
   `docs/DECISIONS.md`; če ga ni mogoče razrešiti, v `docs/KNOWN-ISSUES.md` in vprašaj uporabnika.
 - Vrednosti v primerih iz predajnega opisa in žičnih prikazov (npr. D13 · PB13) so samo ponazoritev.
@@ -31,6 +34,11 @@ Interaktivna spletna stran, na kateri otrok raziskuje ploščo Arduino UNO Q. Gl
 - Izvirna SVG-ja ostaneta nespremenjena (`reference/svg/` = `src/assets/board/`, preverja unit test).
   Interaktivnost je v ločeni plasti Hotspots čez sliko (isti viewBox, `preserveAspectRatio="xMidYMid meet"`).
   Vsak pin/del ima stabilen `id` (`pin-D13`, `part-qrb2210`), je fokusirljiv in ima `aria-label`.
+  Slika in plast sta v istem vsebniku z enim CSS transformom (zoom/premik); matematika v `src/lib/geometry.ts`,
+  test sinhronizacije v `tests/e2e/sync.spec.ts`. `?hotspots=outline` obrobi vse vroče točke.
+- `board.json`: `domain` (`mcu` 3,3 V / `mpu` 1,8 V / `power`), `tolerant5V` (`input`/`digital`/`no`/`null`),
+  opisne funkcije kot ključi `fn:<ključ>` (prevod v i18n `fn.*`), skupine v i18n `groups.*`. Pin brez znane lege
+  ima `x/y = null` in nima vroče točke.
 - Velikosti v `rem`; korenska velikost pisave se skalira z oknom (`src/styles/global.css`).
   Paleta je v `src/styles/tokens.css`, HUD okvirji v `src/styles/hud.css` (izpeljano iz `reference/css/hud-frames.css`).
 - Pisave lokalno (`@fontsource`), brez zunanjih CDN.

@@ -1,0 +1,107 @@
+/** Tipi za src/data/board.json (vir: datasheet rev 16). */
+export type Lang = 'sl' | 'en';
+export type Localized = Record<Lang, string>;
+export type Side = 'top' | 'bottom';
+
+export type PinCategory =
+  'digital' | 'analog' | 'power' | 'gnd' | 'other' | 'mipi-dsi' | 'mipi-csi' | 'cci' | 'soc-gpio' | 'audio';
+export type PartCategory = 'mpu' | 'mcu' | 'power' | 'other';
+
+/** Napetostna domena pina: MCU (3,3 V), MPU (1,8 V) ali napajanje. */
+export type Domain = 'mcu' | 'mpu' | 'power';
+/**
+ * Toleranca na 5 V po datasheetu: `input` = kot vhod prenese 5 V (FT), `digital` = samo v digitalnem
+ * načinu (ne kot analogni vhod), `no` = ne prenese 5 V, `null` = datasheet ne navaja.
+ */
+export type Tolerance5V = 'input' | 'digital' | 'no' | null;
+
+/**
+ * Napajalni pin po datasheetu: smer in podatki, ki jih datasheet navaja. Manjkajoče vrednosti so izpuščene
+ * (npr. največji izhodni tok ni naveden nikjer, zato ga ni). `page` = stran v datasheetu.
+ */
+export interface Supply {
+  direction: 'in' | 'out' | 'in-out';
+  input?: { voltage?: number; voltageMin?: number; voltageMax?: number; maxCurrentA?: number; page: number };
+  output?: { voltage: number; page: number };
+}
+
+export interface Pin {
+  id: string;
+  label: string;
+  header: string;
+  headerPin: number;
+  side: Side;
+  /** Središče pina v enotah plošče; `null`, če lege datasheet ne določa. */
+  x: number | null;
+  y: number | null;
+  category: PinCategory;
+  domain: Domain | null;
+  mcuPin?: string;
+  net?: string;
+  alias?: string;
+  /** Imena signalov (npr. SPI2_SCK) ali ključi prevodov `fn:<ključ>`. */
+  functions: string[];
+  tolerant5V: Tolerance5V;
+  groups: string[];
+  supply?: Supply;
+  text: Localized;
+  note?: Localized;
+  datasheetPage: number | null;
+}
+
+export type Shape =
+  | { type: 'rect'; x: number; y: number; w: number; h: number }
+  | { type: 'circle'; cx: number; cy: number; r: number };
+
+export interface Part {
+  id: string;
+  label: Localized;
+  side: Side;
+  category: PartCategory;
+  shapes: Shape[];
+  text: Localized;
+  features: Localized[];
+  electrical?: Localized;
+  header?: string;
+  related: string[];
+  datasheetPage: number | null;
+}
+
+export interface Header {
+  id: string;
+  designator: string;
+  pins: number;
+  part: string;
+}
+
+export interface Board {
+  meta: {
+    datasheet: {
+      title: string;
+      revision: number;
+      modified: string;
+      url: string;
+      /** Nespremenljiva kopija rev. 16 v repozitoriju (Git commit URL); ne gre v build, samo povezava. */
+      referenceUrl: string;
+      sku: string;
+      file: string;
+      pages: number;
+      sha256: string;
+      verified: string;
+    };
+    board: { width: number; height: number };
+    viewBox: [number, number, number, number];
+  };
+  headers: Header[];
+  pins: Pin[];
+  parts: Part[];
+}
+
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export type Selection = { kind: 'pin' | 'part'; id: string };

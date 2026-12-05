@@ -54,7 +54,7 @@
 
   // Izbrana signalna pot: deli na tej strani dobijo obrobo in številko koraka, med sosednjima
   // stopnjama na isti strani je puščica (samo poti, ki jih opiše datasheet).
-  const path = $derived(ui.paths && ui.path ? pathById.get(ui.path) : undefined);
+  const path = $derived(ui.path ? pathById.get(ui.path) : undefined);
   const pathParts = $derived.by(() => {
     const out: Record<string, number> = {};
     path?.stages.forEach((stage, i) => stage.forEach((id) => (out[id] = i + 1)));
@@ -107,7 +107,7 @@
       if (next) document.getElementById(`${sel.kind}-${next}`)?.focus();
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      select(sel);
+      select(sel, 'board');
     }
   }
 
@@ -205,7 +205,7 @@
         aria-pressed={same(ui.selected, sel)}
         aria-describedby={same(ui.hovered, sel) && ui.tooltip ? 'board-tooltip' : undefined}
         data-part={part.id}
-        onclick={() => select(sel)}
+        onclick={() => select(sel, 'board')}
         onkeydown={(e) => onKey(e, sel)}
         onfocus={(e) => onFocus(e, sel)}
         onblur={() => onLeave(sel)}
@@ -248,7 +248,7 @@
         data-pin={pin.id}
         data-x={pin.x}
         data-y={pin.y}
-        onclick={() => select(sel)}
+        onclick={() => select(sel, 'board')}
         onkeydown={(e) => onKey(e, sel)}
         onfocus={(e) => onFocus(e, sel)}
         onblur={() => onLeave(sel)}

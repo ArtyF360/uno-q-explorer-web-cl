@@ -1,22 +1,24 @@
-import type { Mode, Selection, Side } from './types';
+import type { Focus, Mode, Side } from './types';
 
 /**
- * Stanje v URL (`#pin=D13`, `#part=stm32u585`, `#side=bottom`, `#view=compare`), da se pogled lahko deli.
+ * Stanje v URL (`#pin=D13`, `#part=stm32u585`, `#path=camera`, `#group=SPI2`, `#side=bottom`,
+ * `#view=compare&compare=no5v`), da se pogled lahko deli.
  */
 export interface HashState {
-  selected: Selection | null;
+  selected: Focus | null;
   side: Side | null;
   mode: Mode;
 }
 
+const KINDS = ['pin', 'part', 'path', 'group', 'compare'] as const;
+
 export function parseHash(hash: string): HashState {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
-  const pin = params.get('pin');
-  const part = params.get('part');
   const side = params.get('side');
   const view = params.get('view');
+  const kind = KINDS.find((k) => params.get(k));
   return {
-    selected: pin ? { kind: 'pin', id: pin } : part ? { kind: 'part', id: part } : null,
+    selected: kind ? ({ kind, id: params.get(kind)! } as Focus) : null,
     side: side === 'top' || side === 'bottom' ? side : null,
     mode: view === 'compare' || view === 'learn' ? view : 'explore',
   };
@@ -27,7 +29,7 @@ export function parseHash(hash: string): HashState {
  * Brez izbire se zapiše samo `side=bottom` (zgornja stran je privzeta). Način razen raziskovanja kot `view`.
  */
 export function formatHash(
-  selected: Selection | null,
+  selected: Focus | null,
   side: Side,
   homeSide: Side | null,
   mode: Mode = 'explore',

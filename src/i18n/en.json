@@ -71,7 +71,9 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "flipToBottom": "Flip the board to show the bottom side",
-    "flipToTop": "Flip the board to show the top side"
+    "flipToTop": "Flip the board to show the top side",
+    "fit": "Fit board",
+    "fitTitle": "Reset zoom and pan (1 ×)"
   },
   "details": {
     "title": "Details",
@@ -96,7 +98,7 @@
     "note": "Important",
     "groups": "Groups",
     "groupPins": "Pins in group {group}",
-    "showGroup": "Outline group {group}",
+    "showGroup": "Show the group {group} and all its pins",
     "headerPins": "Connector pins",
     "relatedParts": "Related parts",
     "noPosition": "The datasheet does not mark where this pin sits on the board.",
@@ -249,7 +251,7 @@
   "paths": {
     "title": "Signal paths",
     "choose": "Choose a signal path",
-    "hint": "Choose a path. Only paths described in the datasheet are shown.",
+    "hint": "Choose a path. The board shows all of it; the explanation is in Details.",
     "onTop": "on top",
     "onBottom": "on the bottom",
     "page": "Datasheet, page {page}"
@@ -326,5 +328,21 @@
       "gnd": "Ground (GND)",
       "notes": "Important"
     }
+  },
+  "focus": {
+    "path": "Signal path",
+    "group": "Pin group",
+    "pinCount": {
+      "one": "{n} pin",
+      "two": "{n} pins",
+      "few": "{n} pins",
+      "other": "{n} pins"
+    },
+    "steps": "How it flows",
+    "members": "On the board",
+    "electrical": "Electrical",
+    "no5v": "Do not tolerate 5 V: {pins}.",
+    "unknown5v": "5 V tolerance is not confirmed in the datasheet: {pins}. Use 3.3 V only.",
+    "source": "Source"
   }
 }

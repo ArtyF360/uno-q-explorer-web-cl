@@ -4,7 +4,8 @@
   const headerPart = (h: string) => board.headers.find((x) => x.id === h)?.part ?? h.toLowerCase();
   import { advise, type SensorVoltage } from '../../../lib/learn';
   import type { MarkTone, Pin } from '../../../lib/types';
-  import { markAll, select, showSide, ui } from '../../../lib/ui.svelte';
+  import { frameItems, markAll, select, showSide, ui } from '../../../lib/ui.svelte';
+  import { untrack } from 'svelte';
 
   /**
    * Pomočnik projekta: otrok izbere, kako senzor pošilja podatke in s kakšno napetostjo dela; stran
@@ -36,6 +37,19 @@
     // Pri 5 V analogno ali I²C pini potrebujejo delilnik / pretvornik nivojev: oranžna oznaka.
     const care = volt === '5v' && (ifaceId === 'analog' || ifaceId === 'i2c');
     ui.marks = { ...pins([advice.power, advice.gnd], 'hint'), ...pins(advice.signal, care ? 'warn' : 'ok') };
+    // Nov predlog je nov kontekst: stara izbira se počisti, plošča pokaže vse predlagane pine (D-052).
+    const all = [...advice.signal, advice.power, advice.gnd];
+    untrack(() => {
+      select(null);
+      if (ui.side !== 'top') showSide('top');
+      frameItems(
+        all.map((p) =>
+          p.x === null
+            ? { kind: 'part' as const, id: headerPart(p.header) }
+            : { kind: 'pin' as const, id: p.id },
+        ),
+      );
+    });
   });
 
   function choosePin(p: Pin) {

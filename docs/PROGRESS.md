@@ -11,6 +11,11 @@
 - **Testi:** `npm run verify` zelen – 84 unit, 50 functional e2e (vključno z axe in postavitvijo pri 4 ločljivostih);
   nova načina ročno preverjena pri 1280 × 720 … 3840 × 2160 v SL in EN (brez drsnikov strani).
 - Odprto za uporabnika: KI-022 (vir za UNO R3). Odloženo (P3): KI-023 … KI-025. Nove odločitve D-047 … D-051.
+- **Zaključne UX izboljšave (sinhronizacija vmesnika, D-052):** en vstop za vse izbire; Podrobnosti za pot, skupino
+  pinov in postavko primerjave; okvir celotne poti / skupine; gumb »Prikaži celotno ploščo«; čiščenje ob menjavi
+  načina in zavihka. Pregledani prehodi: Komponente, plošča, Podrobnosti, poti, pini in skupine, iskanje, filtri,
+  zgornja / spodnja stran, primerjava, kviz, ogled, pomočnik, povezave URL. `npm run verify` zelen – 90 unit,
+  60 functional e2e (+ 10 prehodov); postavitev preverjena pri 1280 × 720 in 3840 × 2160.
 
 ## Sklop faz 2 + 3 · Raziskovanje in deljenje – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 

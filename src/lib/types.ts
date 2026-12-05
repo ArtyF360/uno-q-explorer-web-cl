@@ -181,6 +181,11 @@ export interface Box {
 }
 
 export type Selection = { kind: 'pin' | 'part'; id: string };
+/**
+ * Vsebinska izbira, ki določa panel Podrobnosti: pin ali del na plošči ali skupina elementov
+ * (signalna / napajalna pot, skupina pinov, postavka primerjave).
+ */
+export type Focus = Selection | { kind: 'path' | 'group' | 'compare'; id: string };
 /** Način glave: raziskovanje (zgornja / spodnja stran), primerjava z UNO R3, učni način. */
 export type Mode = 'explore' | 'compare' | 'learn';
 

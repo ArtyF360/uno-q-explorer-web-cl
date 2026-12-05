@@ -55,8 +55,9 @@ test('comparison with UNO R3 marks compatible and extra parts and explains the 5
   await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
   await expect(page.locator('#pin-D3')).toHaveAttribute('data-mark', 'warn');
   await expect(page.locator('#part-jdigital')).not.toHaveAttribute('data-mark', /.*/);
-  await expect(page.getByTestId('details-name')).toHaveText('A0');
-  await expect(page.getByTestId('warn-5v')).toBeVisible();
+  await expect(page.getByTestId('details')).toHaveAttribute('data-kind', 'compare');
+  await expect(page.getByTestId('focus-members')).toContainText('A0');
+  await expect(page.getByTestId('focus-no5v')).toContainText('D3');
   expect(await axe(page)).toEqual([]);
   await page.getByTestId('view-top').click();
   await expect(page.locator('[data-frame=parts]')).toBeVisible();

@@ -9,7 +9,7 @@
   import ComparePanel from './components/panels/ComparePanel.svelte';
   import LearnPanel from './components/panels/LearnPanel.svelte';
   import { i18n, t } from './i18n/index.svelte';
-  import { homeSide, partById, pinById } from './lib/board';
+  import { focusExists, homeSide } from './lib/board';
   import { formatHash, parseHash } from './lib/hash';
   import { select, setMode, showSide, ui } from './lib/ui.svelte';
 
@@ -24,7 +24,7 @@
     const h = parseHash(location.hash);
     if (h.mode !== ui.mode) setMode(h.mode);
     const sel = h.selected;
-    const exists = sel && (sel.kind === 'pin' ? pinById.has(sel.id) : partById.has(sel.id));
+    const exists = sel && focusExists(sel);
     if (h.side) showSide(h.side);
     if (exists) select(sel);
     else if (sel) select(null);

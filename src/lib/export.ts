@@ -85,7 +85,7 @@ export async function exportPng(): Promise<void> {
 
   const pins = placedPins(side);
   const parts = partsOn(side);
-  if (ui.paths && ui.path) {
+  if (ui.path) {
     const path = pathById.get(ui.path);
     for (const p of parts) if (path?.stages.some((s) => s.includes(p.id))) box(partBox(p), '#1E5F95', 4);
   }

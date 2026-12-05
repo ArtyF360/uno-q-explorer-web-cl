@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '../../i18n/index.svelte';
-  import { setPickListener, ui } from '../../lib/ui.svelte';
+  import { resetContext } from '../../lib/ui.svelte';
   import Quiz from './learn/Quiz.svelte';
   import Tour from './learn/Tour.svelte';
   import ProjectHelper from './learn/ProjectHelper.svelte';
@@ -13,8 +13,7 @@
   function choose(tab: Tab) {
     if (tab === active) return;
     active = tab;
-    ui.marks = {};
-    setPickListener(null);
+    resetContext();
   }
 
   function onKey(e: KeyboardEvent) {

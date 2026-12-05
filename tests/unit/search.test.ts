@@ -70,6 +70,17 @@ describe('URL hash', () => {
     expect(parseHash('#view=other').mode).toBe('explore');
   });
 
+  it('parses and writes paths, groups and comparison items (D-052)', () => {
+    expect(parseHash('#path=camera').selected).toEqual({ kind: 'path', id: 'camera' });
+    expect(parseHash('#group=SPI2').selected).toEqual({ kind: 'group', id: 'SPI2' });
+    expect(parseHash('#view=compare&compare=no5v')).toMatchObject({
+      mode: 'compare',
+      selected: { kind: 'compare', id: 'no5v' },
+    });
+    expect(formatHash({ kind: 'path', id: 'camera' }, 'bottom', 'bottom')).toBe('#path=camera');
+    expect(formatHash({ kind: 'group', id: 'SPI2' }, 'top', 'top')).toBe('#group=SPI2');
+  });
+
   it('writes the side only when it differs from the default', () => {
     expect(formatHash({ kind: 'pin', id: 'D13' }, 'top', 'top')).toBe('#pin=D13');
     expect(formatHash({ kind: 'pin', id: 'D13' }, 'bottom', 'top')).toBe('#pin=D13&side=bottom');

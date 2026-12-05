@@ -41,7 +41,10 @@ test('clicking a pin shows its details and outlines the pins of its group', asyn
   await details.getByRole('tab', { name: 'Električno' }).click();
   await expect(details.getByRole('tabpanel')).toContainText('PB13');
   await details.getByRole('tab', { name: 'Povezano' }).click();
-  await expect(page.getByTestId('group-pins')).toContainText('JSPI SCK');
+  await expect(page.getByTestId('pin-groups').getByRole('button', { name: 'SPI2' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 
   const link = page.getByTestId('datasheet-link');
   await expect(link).toHaveText('Datasheet rev. 16, stran 28 ↗');

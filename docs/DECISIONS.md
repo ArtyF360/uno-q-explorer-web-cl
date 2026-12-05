@@ -467,3 +467,26 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Različica paketa 1.0.0. Oznaka `v1.0.0` (Git tag) in objava šele po končnem neodvisnem pregledu in potrditvi
   uporabnika (združitev v `main`).
 - Neblokirajoče izboljšave ostanejo v `KNOWN-ISSUES.md` za morebitne nadaljnje različice.
+
+## D-052 · Enotna pravila za izbiro, pogled in Podrobnosti (5. 12. 2026)
+
+- Ugotovitev pregleda: pri prehodih med funkcijami (npr. del RGB LED 3 → pot Kamera ali Napajanje 1,8 V) sta ostala
+  stara povečava in stare Podrobnosti. Rešeno sistemsko, z enim vstopom `select(izbira, izvor)` v `src/lib/ui.svelte.ts`.
+- **Vsebinska izbira** je pin, del, signalna / napajalna pot, skupina pinov ali postavka primerjave (`Focus`).
+  **Zadnja vsebinska izbira določa Podrobnosti:** pot pokaže razlago, korake z deli (del na drugi strani je
+  označen), električne posebnosti (opomba poti, napetost procesorja / mikrokrmilnika) in stran datasheeta; skupina
+  svoje pine, napetosti, opozorila 5 V in strani; postavka primerjave svoje elemente in opozorila 5 V. Vse iz
+  `board.json`, nič novega.
+- **Pogled:** izbira iz vmesnika (seznam, iskanje, Podrobnosti, pas poti, ogled, kviz, pomočnik) prikaže izbrano –
+  posamezen del ali pin se približa (največ 3×), pot / skupina / primerjava pokaže vse svoje elemente na vidni strani
+  (največ 2,5×, pogosto 1×). Klik na ploščo pogleda ne premika (otrok ostane tam, kjer gleda). Če izbrano ni vidno na
+  trenutni strani, se plošča obrne. Gumb **»Prikaži celotno ploščo«** vrne 1× brez premika, izbira ostane.
+- **Ohranjanje konteksta:** pot ostane narisana, ko otrok izbere njen del (iz korakov ali na plošči); drug del jo
+  pobriše. Skupina ostane obrobljena, ko otrok izbere njen pin. Izbira poti, skupine ali primerjave počisti iskanje.
+  Zaprt pas poti ali ponoven klik na izbrano pot počisti pot in njene Podrobnosti ter vrne celotno ploščo.
+- **Prehodi med načini in zavihki** (Zgornja / Spodnja stran, Primerjava, Učni način, zavihki kviza, ogleda in
+  pomočnika) počistijo izbiro, oznake, iskanje in poti ter vrnejo celotno ploščo. **Filtri ostanejo** (otrokova
+  nastavitev prikaza). Novo vprašanje kviza vrne celotno ploščo; »Pokaži odgovor« prikaže vse pravilne. Korak ogleda
+  izbere in prikaže svoj element (nadomešča »brez približevanja« iz D-048 – omejitev 3× ohrani pregled). Rezultat
+  pomočnika počisti prejšnje Podrobnosti in prikaže vse predlagane pine.
+- URL: `#path=…`, `#group=…`, `#compare=…` poleg `#pin=…` / `#part=…`.

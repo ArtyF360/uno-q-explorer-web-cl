@@ -3,7 +3,15 @@
   import { board, datasheetUrl, homeSide, partById, pinById } from '../../../lib/board';
   import { QUIZ_LENGTH, accepts, answersOf, shuffled } from '../../../lib/learn';
   import type { QuizQuestion, Selection } from '../../../lib/types';
-  import { markAll, select, setPickListener, showSide, ui } from '../../../lib/ui.svelte';
+  import {
+    fitBoard,
+    frameItems,
+    markAll,
+    select,
+    setPickListener,
+    showSide,
+    ui,
+  } from '../../../lib/ui.svelte';
 
   /**
    * Kviz: vprašanja »Kje je …?« (klik na ploščo) in vprašanja z izbiro. Po dveh napačnih poskusih
@@ -40,6 +48,7 @@
     feedback = null;
     ui.marks = {};
     select(null);
+    fitBoard();
     setPickListener(questions[index]?.type === 'find' ? onPick : null);
   }
 
@@ -81,6 +90,7 @@
     // Če ni nobenega odgovora na prikazani strani, obrni ploščo (npr. STM32U585 je spodaj).
     if (!answers.some((a) => homeSide(a) === ui.side) && answers[0]) showSide(homeSide(answers[0]));
     ui.marks = markAll(answers, 'hint');
+    frameItems(answers);
     feedback = { ok: true, text: t('learn.quiz.revealed') };
   }
 

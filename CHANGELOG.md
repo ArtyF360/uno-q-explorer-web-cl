@@ -6,6 +6,16 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [1.0.0] – kandidat za izdajo (čaka končni pregled in potrditev)
 
+### Zaključne UX izboljšave · Sinhronizacija vmesnika
+
+- Enotna pravila za izbiro, povečavo, oznake in Podrobnosti pri vseh prehodih (D-052): zadnja vsebinska izbira
+  določa Podrobnosti; pot, skupina pinov in postavka primerjave imajo svoje Podrobnosti (razlaga, sodelujoči
+  elementi, električne posebnosti, vir); pot / skupina pokaže celotno območje, posamezen element se približa.
+- Gumb »Prikaži celotno ploščo« v orodni vrstici plošče.
+- Menjava načina ali zavihka počisti izbiro, oznake in iskanje ter vrne celotno ploščo; filtri ostanejo.
+- URL tudi za pot, skupino in postavko primerjave (`#path=camera`, `#group=SPI2`, `#compare=no5v`).
+- Testi: 90 unit (+ sestava izbir, okvir, URL), 60 functional e2e (+ 10 prehodov med funkcijami).
+
 ### Faza 4 · Učenje in zaključni pregled
 
 - Primerjava z UNO R3: kaj je po datasheetu UNO Q združljivo z UNO, na kaj paziti in kaj UNO Q doda (D-047).

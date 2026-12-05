@@ -71,11 +71,13 @@
     "zoomIn": "Povečaj",
     "zoomOut": "Pomanjšaj",
     "flipToBottom": "Obrni ploščo in pokaži spodnjo stran",
-    "flipToTop": "Obrni ploščo in pokaži zgornjo stran"
+    "flipToTop": "Obrni ploščo in pokaži zgornjo stran",
+    "fit": "Prikaži celotno ploščo",
+    "fitTitle": "Ponastavi povečavo in premik (1 ×)"
   },
   "details": {
     "title": "Podrobnosti",
-    "empty": "Klikni del ali pin na plošči. Tukaj boš prebral, kaj dela.",
+    "empty": "Klikni del ali pin na plošči. Tukaj izveš, kaj dela.",
     "tabs": "Zavihki podrobnosti",
     "tab": {
       "functions": "Funkcije",
@@ -96,7 +98,7 @@
     "note": "Pomembno",
     "groups": "Skupine",
     "groupPins": "Pini v skupini {group}",
-    "showGroup": "Obrobi skupino {group}",
+    "showGroup": "Pokaži skupino {group} in vse njene pine",
     "headerPins": "Pini konektorja",
     "relatedParts": "Povezani deli",
     "noPosition": "Lega tega pina na plošči v datasheetu ni označena.",
@@ -249,7 +251,7 @@
   "paths": {
     "title": "Signalne poti",
     "choose": "Izberi signalno pot",
-    "hint": "Izberi pot. Prikazane so samo poti, ki jih opiše datasheet.",
+    "hint": "Izberi pot. Plošča jo pokaže v celoti, razlaga je v Podrobnostih.",
     "onTop": "zgoraj",
     "onBottom": "spodaj",
     "page": "Datasheet, stran {page}"
@@ -326,5 +328,21 @@
       "gnd": "Masa (GND)",
       "notes": "Pomembno"
     }
+  },
+  "focus": {
+    "path": "Signalna pot",
+    "group": "Skupina pinov",
+    "pinCount": {
+      "one": "{n} pin",
+      "two": "{n} pina",
+      "few": "{n} pini",
+      "other": "{n} pinov"
+    },
+    "steps": "Kako poteka",
+    "members": "Elementi na plošči",
+    "electrical": "Električno",
+    "no5v": "Ne prenesejo 5 V: {pins}.",
+    "unknown5v": "Toleranca na 5 V v datasheetu ni potrjena: {pins}. Uporabljaj samo 3,3 V.",
+    "source": "Vir"
   }
 }

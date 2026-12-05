@@ -1,12 +1,11 @@
 <script lang="ts">
   import { i18n, t } from '../../../i18n/index.svelte';
   import { board, homeSide, partById, pinById } from '../../../lib/board';
-  import { markAll, select, ui } from '../../../lib/ui.svelte';
+  import { markAll, resetContext, select, ui } from '../../../lib/ui.svelte';
 
   /**
    * Vodeni ogled: koraki iz `board.json` (`tour`), besedilo je opis dela ali pina iz datasheeta.
-   * Korak izbere in označi del (po potrebi obrne ploščo) brez približevanja, da otrok vidi, kje na plošči
-   * je; podrobnosti so v desnem panelu.
+   * Korak izbere in označi del (po potrebi obrne ploščo in ga zmerno približa); podrobnosti so v desnem panelu.
    */
   let step = $state(-1);
   const steps = board.tour;
@@ -18,11 +17,8 @@
   function go(n: number) {
     step = n;
     const s = board.tour[n];
-    if (!s) {
-      ui.marks = {};
-      select(null);
-      return;
-    }
+    if (!s) return resetContext();
+    // Korak je izbira od drugod: plošča se po potrebi obrne in del zmerno približa (D-052).
     select(s);
     ui.marks = markAll([s], 'hint');
   }

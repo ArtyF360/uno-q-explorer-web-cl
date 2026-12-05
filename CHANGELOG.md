@@ -13,6 +13,9 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 - Workflow »Visual baselines«: ročno ustvarjanje referenčnih posnetkov v CI s pregledom razlik v PR-ju.
 - Referenčni posnetki iz CI; vizualni korak v CI je obvezen.
 - `npm run verify` poganja funkcionalne e2e teste; `npm run test:visual` je lokalno informativen.
+- Po neodvisnem pregledu: akcije pripete na polne commit SHA, Dependabot, `.nvmrc` = 22.23.5, `shell: bash`
+  (`pipefail`), razvrstitev vizualnih razlik in napak izvajanja, samodejni CI po commitu posnetkov,
+  `curl --fail-with-body` (`docs/reviews/infra-pr03-review.md`).
 
 ### Dodano
 

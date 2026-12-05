@@ -15,6 +15,14 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Ročni zagon CI & Deploy po commitu novih posnetkov (glej korak »Run CI on the new commit«).
+  actions: write
+
+# bash namesto privzetega sh v kontejnerju: GitHub ga zažene z »-eo pipefail«, zato napaka v cevovodu
+# (npr. »playwright … | tee«) ne ostane skrita.
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: visual-baselines-${{ github.head_ref || github.ref_name }}
@@ -41,11 +49,11 @@ jobs:
       - name: Install git
         run: command -v git || (apt-get update && apt-get install -y --no-install-recommends git)
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ env.BRANCH }}
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -54,30 +62,29 @@ jobs:
       - run: npm run build
 
       # 1) Primerjava z obstoječimi posnetki – za pregled razlik pred potrditvijo.
+      #    Playwright konča z napako tudi ob pričakovani vizualni razliki, zato izhodno kodo ujamemo in rezultat
+      #    razvrstimo: samo razlike posnetkov → naprej; napaka izvajanja → workflow se ustavi, posnetki ostanejo.
       - name: Compare with current baselines
         id: compare
-        continue-on-error: true
-        run: npx playwright test --project=visual --trace off --reporter=list 2>&1 | tee visual-compare.log
-
-      - name: Summarise differences
-        if: always()
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: visual-results.json
         run: |
-          {
-            echo "## Visual baselines – primerjava pred posodobitvijo"
-            echo
-            echo '```'
-            grep -E "overview|pixels \(ratio|passed|failed" visual-compare.log | sed 's/\x1b\[[0-9;]*m//g' | sort -u || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          npx playwright test --project=visual --trace off --reporter=list,json 2>&1 | tee visual-compare.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "Playwright exit code: $status"
+          node scripts/classify-visual-results.mjs visual-results.json
 
       - name: Upload comparison (expected / actual / diff)
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: visual-diff
           path: |
             test-results/
             visual-compare.log
+            visual-results.json
           retention-days: 30
           if-no-files-found: ignore
 
@@ -86,6 +93,7 @@ jobs:
         run: npx playwright test --project=visual --update-snapshots=all --trace off
 
       - name: Commit baselines to the branch
+        id: commit
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
@@ -96,14 +104,27 @@ jobs:
           else
             git commit -m "Update visual baselines (CI: Playwright v1.63.0-noble)"
             git push origin "HEAD:$BRANCH"
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
             echo "Novi posnetki so commitani na $BRANCH – preglej jih v PR-ju." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      # Push z GITHUB_TOKEN ne sproži workflowov (izjema je workflow_dispatch), zato zadnji commit veje sicer ne bi
+      # imel rezultata CI. CI & Deploy zato zaženemo ročno na isti veji; ker veja ni main, se izvedejo samo testi.
+      - name: Run CI on the new commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS --fail-with-body -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" \
+            -d "{\"ref\":\"$BRANCH\"}"
+          echo "CI & Deploy zagnan za $BRANCH (workflow_dispatch)." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove trigger label
         if: always() && github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
-          curl -sS -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"
+          curl -sS --fail-with-body -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"
           "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update-visual-baselines"
           -o /dev/null -w "label removal: %{http_code}\n"

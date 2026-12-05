@@ -120,6 +120,8 @@ Preverjeno v uradnih `action.yml` na teh oznakah (vse `runs.using: node24`):
 Najnovejše major različice (checkout v7, setup-node v7, upload-artifact v7) so bile izpuščene namenoma:
 v6 je preverjena, stabilna in že na Node.js 24. Nadgradnjo na v7 obravnavamo ločeno, ko bo potrebna.
 
+Od 5. 12. 2026 so akcije pripete na polne commit SHA (D-031); komentar ob SHA pove različico.
+
 ## D-017 · Referenčni posnetki zaslona nastajajo samo ročno v CI (potrjeno, 4. 12. 2026)
 
 - Workflow `Visual baselines` se sproži **samo ročno**: z oznako `update-visual-baselines` na pull requestu
@@ -127,7 +129,8 @@ v6 je preverjena, stabilna in že na Node.js 24. Nadgradnjo na v7 obravnavamo lo
 - Najprej primerja z obstoječimi posnetki in naloži artefakt `visual-diff` (pričakovano / dejansko / razlika) ter
   povzetek razlik; šele nato ustvari nove posnetke in jih commita na vejo PR-ja. Pregled poteka v PR-ju.
 - Nikoli samodejno ob neuspelem testu: CI & Deploy posnetkov ne posodablja.
-- Commit z žetonom `GITHUB_TOKEN` ne sproži novega CI; CI se zažene ob naslednjem pushu na vejo.
+- Commit z žetonom `GITHUB_TOKEN` ne sproži novega CI. Od 5. 12. 2026 workflow po commitu sam zažene CI & Deploy
+  z `workflow_dispatch` na isti veji (D-032), zato ima zadnji commit veje vedno rezultat CI.
 - Ko so posnetki potrjeni, je vizualni korak v CI obvezen. Lokalno (`npm run test:visual`) je informativen,
   ker razvojno okolje ni enako CI sliki; `npm run verify` zato poganja samo funkcionalne e2e teste.
 
@@ -149,3 +152,31 @@ Posnetki iz razvojnega okolja so bili v PR #3 zamenjani s posnetki iz CI (workfl
 enaki; razlike so samo v izrisu besedila (glajenje robov, CI izriše črke za malenkost širše) in v neopaznih
 odtenkih prelivov (delta ≤ 8 od 255). Večjih razlik (delta > 64) je 1,7–2,1 % pikslov, vse na črkah.
 Od tega commita je vizualni korak v CI obvezen.
+
+> D-021–D-030 so odločitve faze 1 (PR #4). Odločitvi D-031 in D-032 izhajata iz neodvisnega pregleda PR #3
+> (`docs/reviews/infra-pr03-review.md`).
+
+## D-031 · Akcije pripete na commit SHA, Node.js na točno različico, Dependabot (5. 12. 2026)
+
+- Vse akcije so pripete na polni commit SHA, na katerega je ob pregledu kazala izbrana oznaka (odčitano z
+  `git ls-remote`): checkout `d23441a…` (v6.1.0), setup-node `2499707…` (v6.5.0), upload-artifact `b7c566a…`
+  (v6.0.0), upload-pages-artifact `fc324d3…` (v5.0.0), deploy-pages `368f825…` (v5.0.1). To so iste različice, ki
+  so v CI že tekle prek oznak `@v6` / `@v5`, zato se vedenje ne spremeni. Docker slika je že pripeta na digest (D-015).
+- `.nvmrc` = `22.23.5` (prej `22`; CI je razrešil prav to različico). Posodobitev Node.js je zavestna sprememba
+  `.nvmrc` v PR-ju.
+- `.github/dependabot.yml`: mesečni PR-ji za akcije (posodobi SHA in komentar; brez novih major različic) in npm
+  (brez `@playwright/test`, ki se posodablja skupaj z Docker sliko in posnetki). Nič se ne združi samodejno.
+
+## D-032 · Workflow »Visual baselines«: pipefail, razvrstitev napak, CI na novem commitu (5. 12. 2026)
+
+- Oba workflowa imata `defaults.run.shell: bash` – GitHub ga zažene z `-eo pipefail`. Privzeta lupina v kontejnerju
+  je bila `sh -e` brez `pipefail`, zato je `playwright … | tee` vedno vrnil izhodno kodo `tee` (0).
+- Korak primerjave ujame izhodno kodo Playwrighta in rezultat razvrsti s `scripts/classify-visual-results.mjs`
+  (JSON poročilo): če so padli samo `toHaveScreenshot` (razlika ali manjkajoč posnetek), gre naprej; ob vsaki drugi
+  napaki (strežnik, napaka v testu, časovna omejitev, manjkajoče poročilo) se workflow ustavi in posnetkov ne posodobi.
+  Lokalno preverjeno v obe smeri (5 vizualnih razlik → naprej; `ERR_CONNECTION_REFUSED` → ustavi).
+- Po commitu novih posnetkov workflow z `workflow_dispatch` zažene CI & Deploy na isti veji (dovoljenje
+  `actions: write`; `workflow_dispatch` je izjema pri pravilu, da `GITHUB_TOKEN` ne sproži workflowov). Ker veja ni
+  `main`, se izvedejo samo testi. Ta zagon testira vrh veje (ne združitve z osnovo); združitev preveri `pull_request`
+  ob naslednjem pushu.
+- Odstranjevanje oznake uporablja `curl --fail-with-body`: napaka API-ja je vidna, namesto da bi bila samo izpisana.

@@ -1,0 +1,28 @@
+# Nadzorovane posodobitve odvisnosti (PR-ji, ki jih pregledamo; nič se ne združi samodejno).
+version: 2
+updates:
+  # Akcije so pripete na polne commit SHA (s komentarjem različice); Dependabot posodobi SHA in komentar.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']
+    ignore:
+      # Nove major različice (npr. checkout v7) uvajamo namerno in ločeno (D-016), ne v rednih posodobitvah.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        exclude-patterns: ['@playwright/test']
+    ignore:
+      # @playwright/test mora biti enak Docker sliki v workflowih (+ digest + novi referenčni posnetki v istem PR-ju).
+      - dependency-name: '@playwright/test'

@@ -7,12 +7,12 @@ Vsi tehnični podatki prihajajo iz _Arduino UNO Q User Manual_ (SKU ABX00162 / A
 
 ## Razvoj
 
-Potrebuješ Node.js 20 ali novejši.
+Potrebuješ Node.js 22 (glej `.nvmrc`).
 
 ```bash
 npm install
 npm run dev        # razvojni strežnik na http://localhost:5173/uno-q-explorer-web-cl/
-npm run verify     # lint, svelte-check, unit testi, build, e2e testi
+npm run verify     # lint, svelte-check, unit testi, build, funkcionalni e2e testi
 ```
 
 Za e2e teste na svojem računalniku najprej namesti brskalnik: `npx playwright install chromium`.

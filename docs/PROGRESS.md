@@ -1,5 +1,22 @@
 # Napredek
 
+## Infrastruktura pred fazo 1 – PR #3 (4. 12. 2026)
+
+- PR #2 združen v `main` po potrditvi (obvezno preverjanje zeleno).
+- **CI okolje standardizirano** (D-015): `ubuntu-24.04` + uradna slika `mcr.microsoft.com/playwright:v1.63.0-noble`,
+  pripeta na digest; Node.js za build iz `.nvmrc` (22), ločeno od runtime-a akcij.
+- **Akcije na Node.js 24** (D-016): checkout@v6, setup-node@v6, upload-artifact@v6, upload-pages-artifact@v5,
+  deploy-pages@v5 – preverjeno v uradnih `action.yml`; opozorilo o Node.js 20 v CI izginilo.
+- **Ročna objava** (`workflow_dispatch`) samo iz `main` (D-018).
+- **Referenčni posnetki** (D-017): nov workflow »Visual baselines« – samo ročno (oznaka `update-visual-baselines`
+  na PR-ju ali `workflow_dispatch`, nikoli na `main`), najprej primerja in naloži razlike, nato commita nove
+  posnetke na vejo PR-ja.
+- **Odpravljena napaka** (D-019): brez `--init` je v kontejnerju ostal zombi `vite preview`, zato se vizualni korak
+  sploh ni izvedel; popravljeno.
+- **Posnetki iz CI potrjeni** po pregledu razlik (D-020): razlike samo v izrisu besedila, brez sprememb postavitve ali
+  sloga. Vizualni korak v CI je zdaj **obvezen**.
+- Lokalno: `npm run verify` zelen (lint, svelte-check, 8 unit, build + check-dist, 13 functional e2e).
+
 ## Faza 0 · Objava (4. 12. 2026)
 
 - PR [#1](https://github.com/ArtyF360/uno-q-explorer-web-cl/pull/1) združen v `main` (merge commit `ee251d8`) po

@@ -64,8 +64,11 @@ docs/        ROADMAP, PROGRESS, DECISIONS, KNOWN-ISSUES
 
 - CI teče v uradni Playwright Docker sliki `v1.63.0-noble`, pripeti na digest (`.github/workflows/*.yml`), z `--init`.
   `@playwright/test` (1.63.0) in slika se morata ujemati; nadgradnja = nova slika + digest + novi posnetki v istem PR-ju.
-- Node.js za build je v `.nvmrc`; akcije (checkout@v6, setup-node@v6, upload-artifact@v6, upload-pages-artifact@v5,
-  deploy-pages@v5) tečejo na Node.js 24.
+- Node.js za build je v `.nvmrc` (točna različica, 22.23.5); akcije (checkout v6, setup-node v6, upload-artifact v6,
+  upload-pages-artifact v5, deploy-pages v5) tečejo na Node.js 24 in so **pripete na polni commit SHA** s komentarjem
+  različice. Posodobitve predlaga Dependabot (`.github/dependabot.yml`), vedno prek PR-ja.
+- Workflowa uporabljata `shell: bash` (`-eo pipefail`). »Visual baselines« ob napaki izvajanja (ne vizualni razliki)
+  posnetkov ne posodobi (`scripts/classify-visual-results.mjs`) in po commitu sam zažene CI na veji.
 - **Referenčne posnetke ustvarja samo workflow »Visual baselines«**, sprožen ročno (oznaka `update-visual-baselines`
   na PR-ju ali `workflow_dispatch` na veji, ki ni `main`). Nikoli jih ne posodabljaj samodejno samo zato, ker test ni
   uspel. Pred potrditvijo preveri dejanske razlike (staro proti novemu) in jih opiši v PR-ju.

@@ -10,7 +10,7 @@
     pinsInGroup,
     pinsOfHeader,
   } from '../../lib/board';
-  import type { Part } from '../../lib/types';
+  import type { Part, Pin, Supply } from '../../lib/types';
   import { focusPartOnBoard, select, ui } from '../../lib/ui.svelte';
 
   /**
@@ -48,6 +48,17 @@
     e.preventDefault();
     chosen = tabs[next];
     document.getElementById(`tab-${chosen}`)?.focus();
+  }
+
+  const num = (n: number) => n.toLocaleString(i18n.lang === 'sl' ? 'sl-SI' : 'en-GB');
+  /** Signalni pin = logični pin MCU ali MPU (ne napajanje, masa ali referenca). */
+  const isSignal = (p: Pin) => p.domain === 'mcu' || p.domain === 'mpu';
+  function inputText(i: NonNullable<Supply['input']>): string {
+    if (i.voltageMin !== undefined && i.voltageMax !== undefined)
+      return t('supply.inputRange', { min: num(i.voltageMin), max: num(i.voltageMax), page: i.page });
+    if (i.maxCurrentA !== undefined)
+      return t('supply.inputCurrent', { v: num(i.voltage ?? 0), a: num(i.maxCurrentA), page: i.page });
+    return t('supply.inputVoltage', { v: num(i.voltage ?? 0), page: i.page });
   }
 
   const fnText = (f: string) => (f.startsWith('fn:') ? t(`fn.${f.slice(3)}`) : f);
@@ -101,6 +112,12 @@
           {t('voltage.no5v')}
         </p>
       {/if}
+      {#if pin.tolerant5V === null && pin.domain === 'mcu'}
+        <p class="warn unknown" role="note" data-testid="warn-5v-unknown">
+          <strong>⚠ {t('voltage.warning')}:</strong>
+          {t('voltage.unknown')}
+        </p>
+      {/if}
       {#if pin.domain === 'mpu'}
         <p class="warn mpu" role="note" data-testid="warn-1v8">
           <strong>⚠ {t('voltage.warning')}:</strong>
@@ -130,132 +147,161 @@
         {/each}
       </div>
 
-      <div class="panel" role="tabpanel" id="panel-{active}" aria-labelledby="tab-{active}" tabindex="0">
-        {#if active === 'functions'}
-          <ul class="bullets">
-            {#if pin}
-              {#each pin.functions as f (f)}
-                <li><code>{fnText(f)}</code></li>
-              {/each}
-            {:else if part}
-              {#each part.features as f, i (i)}
-                <li>{f[i18n.lang]}</li>
-              {/each}
-            {/if}
-          </ul>
-        {:else if active === 'electrical'}
-          {#if pin}
-            <dl class="facts">
-              {#if pin.domain && pin.domain !== 'power'}
-                <dt>{t('details.logic')}</dt>
-                <dd>{t(`voltage.${pin.domain}`)}</dd>
-              {/if}
-              {#if pin.tolerant5V}
-                <dt>{t('details.tolerance')}</dt>
-                <dd class:bad={pin.tolerant5V === 'no'}>
-                  {pin.tolerant5V === 'no' ? t('voltage.no5v') : t(`voltage.${pin.tolerant5V}`)}
-                </dd>
-              {/if}
-              {#if pin.mcuPin}
-                <dt>{t('details.mcuPin')}</dt>
-                <dd><code>{pin.mcuPin}</code></dd>
-              {/if}
-              {#if pin.net}
-                <dt>{t('details.net')}</dt>
-                <dd><code>{pin.net}</code></dd>
-              {/if}
-              {#if pin.alias}
-                <dt>{t('details.alias')}</dt>
-                <dd><code>{pin.alias}</code></dd>
-              {/if}
-              <dt>{t('details.header')}</dt>
-              <dd>{t('details.pinOf', { header: pin.header, n: pin.headerPin })}</dd>
-            </dl>
-            {#if pin.note}
-              <p class="note"><strong>{t('details.note')}:</strong> {pin.note[i18n.lang]}</p>
-            {/if}
-            {#if pin.x === null}
-              <p class="note">{t('details.noPosition')}</p>
-            {/if}
-          {:else if part?.electrical}
-            <p class="note">{part.electrical[i18n.lang]}</p>
-          {/if}
-        {:else if active === 'related'}
-          {#if pin}
-            {#if pin.groups.length}
-              <h4 class="sect">{t('details.groups')}</h4>
-              <div class="chips">
-                {#each pin.groups as g (g)}
-                  <button
-                    type="button"
-                    class="chip"
-                    aria-pressed={ui.group === g}
-                    title={t('details.showGroup', { group: g })}
-                    onclick={() => (ui.group = g)}
-                  >
-                    {g}
-                  </button>
+      {#each tabs as tab (tab)}
+        <div
+          class="panel"
+          role="tabpanel"
+          id="panel-{tab}"
+          aria-labelledby="tab-{tab}"
+          tabindex="0"
+          hidden={tab !== active}
+          data-testid="panel-{tab}"
+        >
+          {#if tab === 'functions'}
+            <ul class="bullets">
+              {#if pin}
+                {#each pin.functions as f (f)}
+                  <li><code>{fnText(f)}</code></li>
                 {/each}
-              </div>
-              {#if ui.group && pin.groups.includes(ui.group)}
-                <p class="note">{t(`groups.${ui.group}`)}</p>
-                <h4 class="sect">{t('details.groupPins', { group: ui.group })}</h4>
-                <div class="chips" data-testid="group-pins">
-                  {#each pinsInGroup(ui.group) as gp (gp.id)}
+              {:else if part}
+                {#each part.features as f, i (i)}
+                  <li>{f[i18n.lang]}</li>
+                {/each}
+              {/if}
+            </ul>
+          {:else if tab === 'electrical'}
+            {#if pin}
+              <dl class="facts">
+                {#if pin.domain && pin.domain !== 'power'}
+                  <dt>{t('details.logic')}</dt>
+                  <dd>{t(`voltage.${pin.domain}`)}</dd>
+                {/if}
+                {#if pin.tolerant5V}
+                  <dt>{t('details.tolerance')}</dt>
+                  <dd class:bad={pin.tolerant5V === 'no'}>
+                    {pin.tolerant5V === 'no' ? t('voltage.no5v') : t(`voltage.${pin.tolerant5V}`)}
+                  </dd>
+                {:else if isSignal(pin)}
+                  <dt>{t('details.tolerance')}</dt>
+                  <dd class="bad" data-testid="tolerance-unknown">{t('voltage.notConfirmed')}</dd>
+                {/if}
+                {#if pin.supply}
+                  {@const sup = pin.supply}
+                  <dt>{t('supply.direction')}</dt>
+                  <dd data-testid="supply-direction">{t(`supply.dir.${sup.direction}`)}</dd>
+                  {#if sup.input}
+                    <dt>{t('supply.asInput')}</dt>
+                    <dd data-testid="supply-input">{inputText(sup.input)}</dd>
+                  {/if}
+                  {#if sup.output}
+                    <dt>{t('supply.asOutput')}</dt>
+                    <dd data-testid="supply-output">
+                      {t('supply.output', { v: num(sup.output.voltage), page: sup.output.page })}
+                      <span class="sub-note">{t('supply.noOutputCurrent')}</span>
+                    </dd>
+                  {/if}
+                {/if}
+                {#if pin.mcuPin}
+                  <dt>{t('details.mcuPin')}</dt>
+                  <dd><code>{pin.mcuPin}</code></dd>
+                {/if}
+                {#if pin.net}
+                  <dt>{t('details.net')}</dt>
+                  <dd><code>{pin.net}</code></dd>
+                {/if}
+                {#if pin.alias}
+                  <dt>{t('details.alias')}</dt>
+                  <dd><code>{pin.alias}</code></dd>
+                {/if}
+                <dt>{t('details.header')}</dt>
+                <dd>{t('details.pinOf', { header: pin.header, n: pin.headerPin })}</dd>
+              </dl>
+              {#if pin.note}
+                <p class="note"><strong>{t('details.note')}:</strong> {pin.note[i18n.lang]}</p>
+              {/if}
+              {#if pin.x === null}
+                <p class="note">{t('details.noPosition')}</p>
+              {/if}
+            {:else if part?.electrical}
+              <p class="note">{part.electrical[i18n.lang]}</p>
+            {/if}
+          {:else if tab === 'related'}
+            {#if pin}
+              {#if pin.groups.length}
+                <h4 class="sect">{t('details.groups')}</h4>
+                <div class="chips">
+                  {#each pin.groups as g (g)}
+                    <button
+                      type="button"
+                      class="chip"
+                      aria-pressed={ui.group === g}
+                      title={t('details.showGroup', { group: g })}
+                      onclick={() => (ui.group = g)}
+                    >
+                      {g}
+                    </button>
+                  {/each}
+                </div>
+                {#if ui.group && pin.groups.includes(ui.group)}
+                  <p class="note">{t(`groups.${ui.group}`)}</p>
+                  <h4 class="sect">{t('details.groupPins', { group: ui.group })}</h4>
+                  <div class="chips" data-testid="group-pins">
+                    {#each pinsInGroup(ui.group) as gp (gp.id)}
+                      <button
+                        type="button"
+                        class="chip pin-chip"
+                        style:--cat={pinCategoryColor(gp.category)}
+                        aria-current={gp.id === pin.id ? 'true' : undefined}
+                        onclick={() => choosePin(gp.id)}
+                      >
+                        {gp.header === 'JDIGITAL' || gp.header === 'JANALOG'
+                          ? gp.label
+                          : `${gp.header} ${gp.label}`}
+                      </button>
+                    {/each}
+                  </div>
+                {/if}
+              {/if}
+              {@const hp = headerPart(pin.header)}
+              {#if hp}
+                <h4 class="sect">{t('details.header')}</h4>
+                <button type="button" class="link" onclick={() => choosePart(hp.id)}>
+                  {hp.label[i18n.lang]}
+                </button>
+              {/if}
+            {:else if part}
+              {#if part.header}
+                <h4 class="sect">{t('details.headerPins')}</h4>
+                <div class="chips" data-testid="header-pins">
+                  {#each pinsOfHeader(part.header) as hp (hp.id)}
                     <button
                       type="button"
                       class="chip pin-chip"
-                      style:--cat={pinCategoryColor(gp.category)}
-                      aria-current={gp.id === pin.id ? 'true' : undefined}
-                      onclick={() => choosePin(gp.id)}
+                      style:--cat={pinCategoryColor(hp.category)}
+                      onclick={() => choosePin(hp.id)}
                     >
-                      {gp.header === 'JDIGITAL' || gp.header === 'JANALOG'
-                        ? gp.label
-                        : `${gp.header} ${gp.label}`}
+                      {hp.headerPin} · {hp.label}
                     </button>
                   {/each}
                 </div>
               {/if}
-            {/if}
-            {@const hp = headerPart(pin.header)}
-            {#if hp}
-              <h4 class="sect">{t('details.header')}</h4>
-              <button type="button" class="link" onclick={() => choosePart(hp.id)}>
-                {hp.label[i18n.lang]}
-              </button>
-            {/if}
-          {:else if part}
-            {#if part.header}
-              <h4 class="sect">{t('details.headerPins')}</h4>
-              <div class="chips" data-testid="header-pins">
-                {#each pinsOfHeader(part.header) as hp (hp.id)}
-                  <button
-                    type="button"
-                    class="chip pin-chip"
-                    style:--cat={pinCategoryColor(hp.category)}
-                    onclick={() => choosePin(hp.id)}
-                  >
-                    {hp.headerPin} · {hp.label}
-                  </button>
-                {/each}
-              </div>
-            {/if}
-            {#if part.related.length}
-              <h4 class="sect">{t('details.relatedParts')}</h4>
-              <div class="chips">
-                {#each part.related as rid (rid)}
-                  {@const rp = partById.get(rid)}
-                  {#if rp}
-                    <button type="button" class="chip" onclick={() => choosePart(rid)}>
-                      {rp.label[i18n.lang]}
-                    </button>
-                  {/if}
-                {/each}
-              </div>
+              {#if part.related.length}
+                <h4 class="sect">{t('details.relatedParts')}</h4>
+                <div class="chips">
+                  {#each part.related as rid (rid)}
+                    {@const rp = partById.get(rid)}
+                    {#if rp}
+                      <button type="button" class="chip" onclick={() => choosePart(rid)}>
+                        {rp.label[i18n.lang]}
+                      </button>
+                    {/if}
+                  {/each}
+                </div>
+              {/if}
             {/if}
           {/if}
-        {/if}
-      </div>
+        </div>
+      {/each}
     {/if}
 
     {#if (pin ?? part)?.datasheetPage}
@@ -265,10 +311,10 @@
         href={datasheetUrl(page)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={t('details.datasheetAria', { page })}
+        aria-label={t('details.datasheetAria', { page, rev: board.meta.datasheet.revision })}
         data-testid="datasheet-link"
       >
-        {t('details.datasheet', { page })} ↗
+        {t('details.datasheet', { page, rev: board.meta.datasheet.revision })} ↗
       </a>
     {/if}
   </div>
@@ -356,6 +402,11 @@
     background: #fdecea;
     box-shadow: inset 3px 0 0 #c62828;
   }
+  .warn.unknown {
+    color: #6b3d00;
+    background: #fff4e0;
+    box-shadow: inset 3px 0 0 #b26a00;
+  }
   .warn.mpu {
     color: #3f2370;
     background: #f1ebfb;
@@ -415,6 +466,11 @@
   }
   dd {
     margin: 0;
+  }
+  .sub-note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
   }
   dd.bad {
     color: #a3200f;

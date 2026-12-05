@@ -10,6 +10,8 @@ export const ui = $state<{
   group: string | null;
   labels: boolean;
   view: View;
+  /** Oblaček je prikazan (za aria-describedby na vroči točki). */
+  tooltip: boolean;
   /** Pogled se animirano premika (gumb ali klik na del); oblaček je takrat skrit. */
   animating: boolean;
 }>({
@@ -19,6 +21,7 @@ export const ui = $state<{
   labels: false,
   view: HOME,
   animating: false,
+  tooltip: false,
 });
 
 export function same(a: Selection | null, b: Selection | null): boolean {

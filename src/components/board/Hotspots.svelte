@@ -129,6 +129,7 @@
           category: t(`partCategories.${part.category}`),
         })}
         aria-pressed={same(ui.selected, sel)}
+        aria-describedby={same(ui.hovered, sel) && ui.tooltip ? 'board-tooltip' : undefined}
         data-part={part.id}
         onclick={() => select(sel)}
         onkeydown={(e) => onKey(e, sel)}
@@ -162,6 +163,7 @@
         tabindex={pin.id === pinStop ? 0 : -1}
         aria-label={pinAria(pin)}
         aria-pressed={same(ui.selected, sel)}
+        aria-describedby={same(ui.hovered, sel) && ui.tooltip ? 'board-tooltip' : undefined}
         data-pin={pin.id}
         data-x={pin.x}
         data-y={pin.y}

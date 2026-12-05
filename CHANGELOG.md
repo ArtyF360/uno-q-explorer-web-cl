@@ -13,6 +13,10 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 - Povečava (± in kolešček), premik z vlečenjem, tipkovnica (Tab, puščice, Enter, Esc).
 - Legenda se ob prvi izbiri zloži.
 - Testi: podatki in pravila točnosti, geometrija, sinhronizacija ilustracije in plasti, interakcije, axe.
+- Po neodvisnem pregledu (`docs/reviews/phase-01-pr04-review.md`): »toleranca na 5 V ni potrjena« pri signalnih
+  pinih brez podatka, opozorilo 1,8 V tudi v oblačku, ločena vhod / izhod pri 5V_SYS (izhodni tok ni naveden),
+  `supply` v `board.json`, sha256 revizije 16 in `npm run check:datasheet`, ARIA (vsi zavihki imajo panel, oblaček
+  opisuje vročo točko), test tolerance omejen na JDIGITAL / JANALOG.
 
 ### Infrastruktura (PR #3)
 

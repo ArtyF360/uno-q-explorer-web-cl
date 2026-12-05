@@ -23,6 +23,17 @@ Plast Hotspots se mora z ilustracijo pokrivati natančno v vseh stanjih, kar pre
   (x' = 373 − x) se ujemajo s spodnjo ilustracijo; med animacijo plast ni klikljiva;
 - vizualni posnetki z vklopljenimi obrobami vročih točk za hitro opazno neskladje.
 
+## Priprava za pomočnika projekta (faza 4, iz pregleda PR #4)
+
+Pomočnik bo predlagal pine in napetost za izbran senzor, zato potrebuje strojno berljive podatke, ne besedil:
+
+- že v fazi 1: `domain` (3,3 V / 1,8 V), `tolerant5V`, `groups` (vodila), `supply` (smer, vhodne meje, izhodna
+  napetost; D-034);
+- v fazi 2 enako za B1 JMISC in B2 JMEDIA;
+- v fazi 4: zmožnosti pinov kot naštevni tipi (`adc`, `dac`, `pwm`, `i2c`, `spi`, `uart`, `can`) iz obstoječih funkcij
+  in pravila izbire (npr. senzor 5 V → samo pini z `tolerant5V = input`, sicer pretvornik nivojev). Brez vrednosti, ki
+  jih datasheet ne navaja (npr. izhodni tok pinov).
+
 ## Vedno (vsaka faza)
 
 - `npm run verify` zelen; postavitev preverjena pri 1280 × 720, 1920 × 1080, 2560 × 1440, 3840 × 2160.

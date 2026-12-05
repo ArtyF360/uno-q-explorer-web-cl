@@ -33,7 +33,11 @@
       {#if pin.domain && pin.domain !== 'power'}<span>· {t(`voltage.${pin.domain}`)}</span>{/if}
     </p>
     {#if pin.tolerant5V === 'no'}
-      <p class="warn">⚠ {t('voltage.no5v')}</p>
+      <p class="warn" data-testid="tooltip-warn">⚠ {t('voltage.no5v')}</p>
+    {:else if pin.domain === 'mpu'}
+      <p class="warn mpu" data-testid="tooltip-warn">⚠ {t('voltage.mpuShort')}</p>
+    {:else if pin.domain === 'mcu' && pin.tolerant5V === null}
+      <p class="warn unknown" data-testid="tooltip-warn">⚠ {t('voltage.unknownShort')}</p>
     {/if}
     <p class="text">{pin.text[i18n.lang]}</p>
   {:else if part}
@@ -90,6 +94,12 @@
     font-size: 0.75rem;
     font-weight: 800;
     color: #a3200f;
+  }
+  .warn.mpu {
+    color: #3f2370;
+  }
+  .warn.unknown {
+    color: #6b3d00;
   }
   .text {
     margin-top: 0.25rem;

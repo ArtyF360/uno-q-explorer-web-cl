@@ -175,6 +175,10 @@
     tip = { x, y: below ? Math.min(bottom, a.height) : Math.max(top, 0), below };
   });
 
+  $effect(() => {
+    ui.tooltip = !!tip && !!ui.hovered;
+  });
+
   const transform = $derived(`translate(${ui.view.nx * W}px, ${ui.view.ny * H}px) scale(${ui.view.s})`);
   const zoomLabel = $derived(
     ui.view.s.toLocaleString(i18n.lang === 'sl' ? 'sl-SI' : 'en-GB', { maximumFractionDigits: 1 }),

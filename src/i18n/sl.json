@@ -64,8 +64,8 @@
       "code": "Koda",
       "related": "Povezano"
     },
-    "datasheet": "Datasheet, stran {page}",
-    "datasheetAria": "Odpri datasheet na strani {page} (novo okno)",
+    "datasheet": "Datasheet rev. {rev}, stran {page}",
+    "datasheetAria": "Odpri datasheet (revizija {rev}) na strani {page} (novo okno)",
     "clear": "Počisti izbiro",
     "pinOf": "{header} · pin {n}",
     "alias": "Drugo ime",
@@ -145,7 +145,11 @@
     "input": "Kot vhod prenese 5 V. Kot izhod da 3,3 V.",
     "digital": "5 V prenese samo v digitalnem načinu. Kot analogni vhod ne prenese 5 V.",
     "mpuWarn": "Signali tega pina so 1,8 V. Ne priklapljaj 3,3 V ali 5 V.",
-    "warning": "Opozorilo"
+    "warning": "Opozorilo",
+    "unknown": "Toleranca na 5 V v datasheetu ni potrjena. Uporabljaj samo 3,3 V.",
+    "unknownShort": "Toleranca na 5 V ni potrjena.",
+    "notConfirmed": "Ni potrjena v datasheetu.",
+    "mpuShort": "Signali 1,8 V – ne priklapljaj 3,3 V ali 5 V."
   },
   "partCategories": {
     "mpu": "Procesor (MPU) · 1,8 V",
@@ -184,5 +188,20 @@
     "PWR_3P3V": "PWR_3P3V – omrežje 3,3 V na plošči.",
     "MCU_NRST": "MCU_NRST – ponastavitev mikrokrmilnika.",
     "GND": "GND – masa, skupna točka 0 V."
+  },
+  "supply": {
+    "direction": "Smer",
+    "dir": {
+      "in": "Vhod napajanja",
+      "out": "Izhod napajanja",
+      "in-out": "Vhod ali izhod napajanja"
+    },
+    "asInput": "Kot vhod",
+    "asOutput": "Kot izhod",
+    "inputCurrent": "{v} V, največ {a} A (str. {page})",
+    "inputRange": "{min}–{max} V (str. {page})",
+    "inputVoltage": "{v} V (str. {page})",
+    "output": "{v} V (str. {page})",
+    "noOutputCurrent": "Največjega izhodnega toka datasheet ne navaja."
   }
 }

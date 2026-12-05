@@ -5,7 +5,12 @@
       "title": "Arduino UNO Q User Manual",
       "revision": 16,
       "modified": "2026-11-19",
-      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf"
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf",
+      "sku": "ABX00162 / ABX00173",
+      "file": "reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf",
+      "pages": 44,
+      "sha256": "93908da8ce79e44e408401998efd1ec8ba986cb17761d7025f614bad3114667f",
+      "verified": "2026-12-05"
     },
     "board": {
       "width": 373,
@@ -442,6 +447,13 @@
       "functions": ["fn:ioref"],
       "tolerant5V": null,
       "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 29
+        }
+      },
       "text": {
         "sl": "IOREF pove ščitom (shield), da plošča dela s 3,3 V.",
         "en": "IOREF tells shields that the board works at 3.3 V."
@@ -486,6 +498,13 @@
       "functions": ["fn:supply3v3"],
       "tolerant5V": null,
       "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 29
+        }
+      },
       "text": {
         "sl": "Izhod napajanja 3,3 V.",
         "en": "3.3 V power output."
@@ -506,13 +525,25 @@
       "functions": ["fn:supply5v"],
       "tolerant5V": null,
       "groups": ["5V_SYS"],
+      "supply": {
+        "direction": "in-out",
+        "input": {
+          "voltage": 5,
+          "maxCurrentA": 3,
+          "page": 10
+        },
+        "output": {
+          "voltage": 5,
+          "page": 29
+        }
+      },
       "text": {
-        "sl": "Pin 5 V (5V_SYS). Je izhod ali vhod napajanja 5 V.",
-        "en": "5 V pin (5V_SYS). It is a 5 V power output or input."
+        "sl": "Pin 5 V je povezan s sistemskim vodilom 5V_SYS. Lahko je izhod ali vhod napajanja.",
+        "en": "The 5 V pin is connected to the 5V_SYS system bus. It can be a power output or a power input."
       },
       "note": {
-        "sl": "Pin je lahko izhod ali vhod. Če plošča dobi napajanje drugje, tu daje 5 V. Ploščo lahko napajaš tudi prek tega pina z urejenim virom 5 V (do 3 A). Viri so združeni prek Schottky diod.",
-        "en": "The pin can be an output or an input. When the board is powered another way, it provides 5 V here. You can also power the board through this pin from a regulated 5 V source (up to 3 A). The sources are combined through Schottky diodes."
+        "sl": "Kot izhod: ko plošča dobi napajanje prek USB-C ali VIN, je na tem pinu 5 V sistemskega vodila. Kot vhod: ploščo lahko napajaš z urejenim virom 5 V. Vir in napajanje plošče sta združena prek Schottky diod.",
+        "en": "As an output: when the board is powered over USB-C or VIN, this pin carries the 5 V of the system bus. As an input: you can power the board from a regulated 5 V source. The source and the board supply are combined through Schottky diodes."
       },
       "datasheetPage": 29
     },
@@ -570,6 +601,14 @@
       "functions": ["fn:vin"],
       "tolerant5V": null,
       "groups": [],
+      "supply": {
+        "direction": "in",
+        "input": {
+          "voltageMin": 7,
+          "voltageMax": 24,
+          "page": 10
+        }
+      },
       "text": {
         "sl": "Vhod za napajanje od 7 do 24 V.",
         "en": "Power input from 7 to 24 V."
@@ -754,6 +793,13 @@
       "functions": ["VREG_L15A_1P8V"],
       "tolerant5V": null,
       "groups": [],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 1.8,
+          "page": 27
+        }
+      },
       "text": {
         "sl": "Izhod 1,8 V. Je referenca za signale 1,8 V.",
         "en": "1.8 V output. It is the reference for 1.8 V signals."
@@ -954,13 +1000,25 @@
       "functions": ["5V_SYS"],
       "tolerant5V": null,
       "groups": ["5V_SYS"],
+      "supply": {
+        "direction": "in-out",
+        "input": {
+          "voltage": 5,
+          "maxCurrentA": 3,
+          "page": 10
+        },
+        "output": {
+          "voltage": 5,
+          "page": 27
+        }
+      },
       "text": {
-        "sl": "Pin 5 V (5V_SYS). Je izhod ali vhod napajanja 5 V.",
-        "en": "5 V pin (5V_SYS). It is a 5 V power output or input."
+        "sl": "Pin 5 V je povezan s sistemskim vodilom 5V_SYS. Lahko je izhod ali vhod napajanja.",
+        "en": "The 5 V pin is connected to the 5V_SYS system bus. It can be a power output or a power input."
       },
       "note": {
-        "sl": "Pin je lahko izhod ali vhod. Če plošča dobi napajanje drugje, tu daje 5 V. Ploščo lahko napajaš tudi prek tega pina z urejenim virom 5 V (do 3 A). Viri so združeni prek Schottky diod.",
-        "en": "The pin can be an output or an input. When the board is powered another way, it provides 5 V here. You can also power the board through this pin from a regulated 5 V source (up to 3 A). The sources are combined through Schottky diodes."
+        "sl": "Kot izhod: ko plošča dobi napajanje prek USB-C ali VIN, je na tem pinu 5 V sistemskega vodila. Kot vhod: ploščo lahko napajaš z urejenim virom 5 V. Vir in napajanje plošče sta združena prek Schottky diod.",
+        "en": "As an output: when the board is powered over USB-C or VIN, this pin carries the 5 V of the system bus. As an input: you can power the board from a regulated 5 V source. The source and the board supply are combined through Schottky diodes."
       },
       "datasheetPage": 27
     },
@@ -1076,6 +1134,13 @@
       "functions": ["PWR_3P3V"],
       "tolerant5V": null,
       "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 27
+        }
+      },
       "text": {
         "sl": "Izhod 3,3 V za naprave QWIIC.",
         "en": "3.3 V output for QWIIC devices."
@@ -1164,8 +1229,8 @@
         }
       ],
       "electrical": {
-        "sl": "Napajanje 5 V (od 4,5 do 5,5 V), do 3 A. USB Power Delivery zahteva samo 5 V / 3 A.",
-        "en": "5 V power (4.5 to 5.5 V), up to 3 A. USB Power Delivery requests only 5 V / 3 A."
+        "sl": "Vhod napajanja 5 V (od 4,5 do 5,5 V), do 3 A. Prek USB Power Delivery plošča zahteva samo 5 V / 3 A.",
+        "en": "5 V power input (4.5 to 5.5 V), up to 3 A. Over USB Power Delivery the board requests only 5 V / 3 A."
       },
       "related": ["anx7625", "qrb2210"],
       "datasheetPage": 7

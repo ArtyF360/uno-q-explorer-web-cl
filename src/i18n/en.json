@@ -64,8 +64,8 @@
       "code": "Code",
       "related": "Related"
     },
-    "datasheet": "Datasheet, page {page}",
-    "datasheetAria": "Open the datasheet at page {page} (new window)",
+    "datasheet": "Datasheet rev. {rev}, page {page}",
+    "datasheetAria": "Open the datasheet (revision {rev}) at page {page} (new window)",
     "clear": "Clear selection",
     "pinOf": "{header} · pin {n}",
     "alias": "Other name",
@@ -145,7 +145,11 @@
     "input": "As an input it tolerates 5 V. As an output it gives 3.3 V.",
     "digital": "It tolerates 5 V only in digital mode. As an analog input it does not tolerate 5 V.",
     "mpuWarn": "This pin's signals are 1.8 V. Do not connect 3.3 V or 5 V.",
-    "warning": "Warning"
+    "warning": "Warning",
+    "unknown": "5 V tolerance is not confirmed in the datasheet. Use 3.3 V only.",
+    "unknownShort": "5 V tolerance is not confirmed.",
+    "notConfirmed": "Not confirmed in the datasheet.",
+    "mpuShort": "1.8 V signals – do not connect 3.3 V or 5 V."
   },
   "partCategories": {
     "mpu": "Processor (MPU) · 1.8 V",
@@ -184,5 +188,20 @@
     "PWR_3P3V": "PWR_3P3V – the board's 3.3 V net.",
     "MCU_NRST": "MCU_NRST – the microcontroller reset.",
     "GND": "GND – ground, the common 0 V point."
+  },
+  "supply": {
+    "direction": "Direction",
+    "dir": {
+      "in": "Power input",
+      "out": "Power output",
+      "in-out": "Power input or output"
+    },
+    "asInput": "As input",
+    "asOutput": "As output",
+    "inputCurrent": "{v} V, at most {a} A (p. {page})",
+    "inputRange": "{min}–{max} V (p. {page})",
+    "inputVoltage": "{v} V (p. {page})",
+    "output": "{v} V (p. {page})",
+    "noOutputCurrent": "The datasheet does not state a maximum output current."
   }
 }

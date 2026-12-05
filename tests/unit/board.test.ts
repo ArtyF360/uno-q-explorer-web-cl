@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import boardJson from '../../src/data/board.json';
 import categories from '../../src/data/categories.json';
@@ -18,6 +20,16 @@ const lookup = (dict: unknown, key: string): unknown =>
       (n, k) => (n && typeof n === 'object' ? (n as Record<string, unknown>)[k] : undefined),
       dict,
     );
+
+describe('board.json – datasheet reference', () => {
+  it('meta pins the exact revision 16 file (sha256 of the reference copy)', () => {
+    const ds = board.meta.datasheet;
+    expect(ds.revision).toBe(16);
+    expect(ds.pages).toBe(DATASHEET_PAGES);
+    const sha = createHash('sha256').update(readFileSync(ds.file)).digest('hex');
+    expect(sha).toBe(ds.sha256);
+  });
+});
 
 describe('board.json – structure', () => {
   it('ids are unique and follow the hotspot naming', () => {
@@ -144,10 +156,35 @@ describe('board.json – geometry', () => {
 });
 
 describe('board.json – accuracy rules (datasheet rev 16)', () => {
-  it('A0, A1 and D3 are marked as not 5 V tolerant', () => {
+  it('A0, A1 and D3 are marked as not 5 V tolerant (spec rule: always warn)', () => {
     for (const id of ['A0', 'A1', 'D3']) expect(pin(id).tolerant5V, id).toBe('no');
-    const others = board.pins.filter((p) => p.tolerant5V === 'no').map((p) => p.id);
-    expect(others.sort()).toEqual(['A0', 'A1', 'D3']);
+  });
+
+  it('on JDIGITAL / JANALOG only A0, A1 and D3 are not 5 V tolerant (datasheet 9.6, 9.7)', () => {
+    // Velja samo za ta dva konektorja: tam datasheet izrecno navede toleranco vseh pinov. Drugi konektorji
+    // (npr. 1,8 V pini na spodnji strani) lahko imajo `no` ali `null`.
+    const no = board.pins.filter((p) => ['JDIGITAL', 'JANALOG'].includes(p.header) && p.tolerant5V === 'no');
+    expect(no.map((p) => p.id).sort()).toEqual(['A0', 'A1', 'D3']);
+  });
+
+  it('1.8 V MPU pins are never marked as 5 V tolerant; power and ground pins carry no tolerance', () => {
+    for (const p of board.pins.filter((p) => p.domain === 'mpu'))
+      expect([null, 'no'], p.id).toContain(p.tolerant5V);
+    for (const p of board.pins.filter((p) => ['power', 'gnd'].includes(p.category))) {
+      expect(p.tolerant5V, p.id).toBeNull();
+    }
+  });
+
+  it('5V_SYS pins: input limit 3 A (p. 10), no output current claimed', () => {
+    for (const id of ['5V', 'JSPI-2']) {
+      const s = pin(id).supply!;
+      expect(s.direction, id).toBe('in-out');
+      expect(s.input, id).toMatchObject({ voltage: 5, maxCurrentA: 3, page: 10 });
+      expect(Object.keys(s.output!).sort(), id).toEqual(['page', 'voltage']);
+    }
+    // Datasheet ne navaja največjega izhodnega toka za noben pin – noben izhod ga ne sme imeti.
+    for (const p of board.pins)
+      if (p.supply?.output) expect(Object.keys(p.supply.output).sort(), p.id).toEqual(['page', 'voltage']);
   });
 
   it('MCU signal pins are 3.3 V, JCTL signal pins are 1.8 V', () => {

@@ -44,6 +44,7 @@ test('clicking a pin shows its details and outlines the pins of its group', asyn
   await expect(page.getByTestId('group-pins')).toContainText('JSPI SCK');
 
   const link = page.getByTestId('datasheet-link');
+  await expect(link).toHaveText('Datasheet rev. 16, stran 28 ↗');
   await expect(link).toHaveAttribute('href', /ABX00162-ABX00173-datasheet\.pdf#page=28$/);
   await expect(link).toHaveAttribute('target', '_blank');
 });
@@ -62,12 +63,72 @@ test('A0, A1 and D3 always show the 5 V warning; other pins do not', async ({ pa
   }
 });
 
-test('JCTL pins are labelled as 1.8 V MPU pins', async ({ page }) => {
+test('JCTL pins are labelled as 1.8 V MPU pins, in details and tooltip', async ({ page }) => {
   await openApp(page);
   await page.locator('#pin-JCTL-4').click();
   await expect(page.getByTestId('details-name')).toHaveText('SOC_SE4_TX');
   await expect(page.getByTestId('voltage-badge')).toHaveText('MPU pin · logika 1,8 V');
   await expect(page.getByTestId('warn-1v8')).toBeVisible();
+  await page.getByRole('tab', { name: 'Električno' }).click();
+  await expect(page.getByTestId('tolerance-unknown')).toHaveText('Ni potrjena v datasheetu.');
+  await page.locator('#pin-JCTL-6').hover();
+  await expect(page.getByTestId('tooltip-warn')).toHaveText(
+    '⚠ Signali 1,8 V – ne priklapljaj 3,3 V ali 5 V.',
+  );
+});
+
+test('signal pins with unknown 5 V tolerance say it is not confirmed', async ({ page }) => {
+  await openApp(page);
+  for (const id of ['BOOT', 'RESET', 'JSPI-5']) {
+    await page.locator(`#pin-${id}`).click();
+    await expect(page.getByTestId('warn-5v-unknown'), id).toContainText('ni potrjena');
+    await page.locator(`#pin-${id}`).hover();
+    await expect(page.getByTestId('tooltip-warn'), id).toHaveText('⚠ Toleranca na 5 V ni potrjena.');
+  }
+  // QWIIC SDA (brez vroče točke) prek dela QWIIC.
+  await page.getByTestId('part-list').getByRole('button', { name: 'QWIIC (A4)' }).click();
+  await page.getByRole('tab', { name: 'Povezano' }).click();
+  await page.getByTestId('header-pins').getByRole('button', { name: '3 · SDA' }).click();
+  await expect(page.getByTestId('warn-5v-unknown')).toBeVisible();
+  // Pini z znano toleranco tega opozorila nimajo (najprej nazaj na 1 ×, da so pini vidni).
+  while (await page.getByTestId('zoom-out').isEnabled()) await page.getByTestId('zoom-out').click();
+  for (const id of ['D13', 'A2']) {
+    await page.locator(`#pin-${id}`).click();
+    await expect(page.getByTestId('warn-5v-unknown'), id).toHaveCount(0);
+  }
+});
+
+test('5V_SYS pins separate input and output limits', async ({ page }) => {
+  await openApp(page);
+  for (const id of ['5V', 'JSPI-2']) {
+    await page.locator(`#pin-${id}`).click();
+    await page.getByRole('tab', { name: 'Električno' }).click();
+    await expect(page.getByTestId('supply-direction'), id).toHaveText('Vhod ali izhod napajanja');
+    await expect(page.getByTestId('supply-input'), id).toHaveText('5 V, največ 3 A (str. 10)');
+    await expect(page.getByTestId('supply-output'), id).toContainText(
+      'Največjega izhodnega toka datasheet ne navaja.',
+    );
+    await expect(page.getByTestId('supply-output'), id).not.toContainText('3 A');
+  }
+  await page.locator('#pin-VIN').click();
+  await expect(page.getByTestId('supply-input')).toHaveText('7–24 V (str. 10)');
+  await expect(page.getByTestId('supply-output')).toHaveCount(0);
+});
+
+test('ARIA: every tab controls an existing panel; the tooltip describes the hotspot', async ({ page }) => {
+  await openApp(page);
+  await page.locator('#pin-D13').click();
+  for (const tab of await page.getByRole('tab').all()) {
+    const id = await tab.getAttribute('aria-controls');
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await expect(page.locator(`#${id}`)).toHaveAttribute('role', 'tabpanel');
+  }
+  await expect(page.locator('[role=tabpanel]:not([hidden])')).toHaveCount(1);
+  await page.locator('#pin-A0').hover();
+  await expect(page.locator('#pin-A0')).toHaveAttribute('aria-describedby', 'board-tooltip');
+  await expect(page.locator('#board-tooltip')).toBeVisible();
+  await page.mouse.move(2, 2);
+  await expect(page.locator('#pin-A0')).not.toHaveAttribute('aria-describedby', /.+/);
 });
 
 test('hovering shows a tooltip with name and short description', async ({ page }) => {

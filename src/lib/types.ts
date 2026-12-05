@@ -15,6 +15,16 @@ export type Domain = 'mcu' | 'mpu' | 'power';
  */
 export type Tolerance5V = 'input' | 'digital' | 'no' | null;
 
+/**
+ * Napajalni pin po datasheetu: smer in podatki, ki jih datasheet navaja. Manjkajoče vrednosti so izpuščene
+ * (npr. največji izhodni tok ni naveden nikjer, zato ga ni). `page` = stran v datasheetu.
+ */
+export interface Supply {
+  direction: 'in' | 'out' | 'in-out';
+  input?: { voltage?: number; voltageMin?: number; voltageMax?: number; maxCurrentA?: number; page: number };
+  output?: { voltage: number; page: number };
+}
+
 export interface Pin {
   id: string;
   label: string;
@@ -33,6 +43,7 @@ export interface Pin {
   functions: string[];
   tolerant5V: Tolerance5V;
   groups: string[];
+  supply?: Supply;
   text: Localized;
   note?: Localized;
   datasheetPage: number | null;
@@ -65,7 +76,17 @@ export interface Header {
 
 export interface Board {
   meta: {
-    datasheet: { title: string; revision: number; modified: string; url: string };
+    datasheet: {
+      title: string;
+      revision: number;
+      modified: string;
+      url: string;
+      sku: string;
+      file: string;
+      pages: number;
+      sha256: string;
+      verified: string;
+    };
     board: { width: number; height: number };
     viewBox: [number, number, number, number];
   };

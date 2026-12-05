@@ -6,10 +6,13 @@ Interaktivna spletna stran, na kateri otrok raziskuje ploščo Arduino UNO Q. Gl
 ## Vir resnice in pravila točnosti
 
 - **Edini vir tehničnih podatkov** (pini, funkcije, napetosti, specifikacije, pin mape) je
-  `reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf` (User Manual, SKU ABX00162 / ABX00173, revizija 16).
+  `reference/datasheet/ArduinoUNO-Q_datasheet_rev16.pdf` (User Manual, SKU ABX00162 / ABX00173, revizija 16;
+  sha256 v `board.json` → `meta.datasheet`, `npm run check:datasheet` preveri uradni URL).
 - Fotografiji v `reference/photos/` odločata samo o legi čipov. Fotografiji sta ležeči (USB-C levo);
   plošča na strani je pokonci (USB-C zgoraj).
-- **Nobenih izmišljenih vrednosti.** Manjkajoč podatek ostane prazen in se v vmesniku ne prikaže.
+- **Nobenih izmišljenih vrednosti.** Manjkajoč podatek ostane prazen in se v vmesniku ne prikaže. Izjema je varnost:
+  pri signalnem pinu brez podatka o toleranci 5 V vmesnik pove, da toleranca ni potrjena (D-033); pri napajalnih
+  pinih ločeno vhod / izhod, izhodni tok ni naveden (D-034).
   Ne dopolnjuj po spominu ali iz drugih virov. Neskladje razreši iz datasheeta/fotografij in ga zapiši v
   `docs/DECISIONS.md`; če ga ni mogoče razrešiti, v `docs/KNOWN-ISSUES.md` in vprašaj uporabnika.
 - Vrednosti v primerih iz predajnega opisa in žičnih prikazov (npr. D13 · PB13) so samo ponazoritev.

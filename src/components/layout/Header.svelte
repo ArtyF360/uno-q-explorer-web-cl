@@ -1,15 +1,18 @@
 <script lang="ts">
   import { i18n, setLang, t, LANGS } from '../../i18n/index.svelte';
+  import type { Side } from '../../lib/types';
+  import { showSide, ui } from '../../lib/ui.svelte';
+  import ExportMenu from './ExportMenu.svelte';
+  import Search from './Search.svelte';
 
-  type View = { key: string; phase: number | null };
+  type View = { key: string; side: Side | null; phase: number | null };
   // Zavihki iz predajnega opisa; phase = faza, v kateri zavihek začne delovati (null = deluje).
   const views: View[] = [
-    { key: 'nav.top', phase: null },
-    { key: 'nav.bottom', phase: 2 },
-    { key: 'nav.compare', phase: 4 },
-    { key: 'nav.learn', phase: 4 },
+    { key: 'nav.top', side: 'top', phase: null },
+    { key: 'nav.bottom', side: 'bottom', phase: null },
+    { key: 'nav.compare', side: null, phase: 4 },
+    { key: 'nav.learn', side: null, phase: 4 },
   ];
-  const active = 'nav.top';
 </script>
 
 <header class="header">
@@ -20,13 +23,16 @@
 
   <nav class="views" aria-label={t('nav.label')}>
     {#each views as view (view.key)}
+      {@const active = view.side === ui.side}
       <button
         type="button"
         class="view chip-cut-s"
-        class:active={view.key === active}
-        aria-current={view.key === active ? 'page' : undefined}
+        class:active
+        aria-current={active ? 'page' : undefined}
         disabled={view.phase !== null}
         title={view.phase !== null ? t('common.comingSoon', { phase: view.phase }) : undefined}
+        data-testid="view-{view.key.slice(4)}"
+        onclick={() => view.side && showSide(view.side)}
       >
         {t(view.key)}
       </button>
@@ -34,15 +40,7 @@
   </nav>
 
   <div class="tools">
-    <label class="search">
-      <span class="visually-hidden">{t('search.label')}</span>
-      <input
-        type="search"
-        placeholder={t('search.placeholder')}
-        disabled
-        title={t('common.comingSoon', { phase: 2 })}
-      />
-    </label>
+    <Search />
 
     <div class="lang" role="group" aria-label={t('lang.label')}>
       {#each LANGS as lang (lang)}
@@ -59,9 +57,7 @@
       {/each}
     </div>
 
-    <button type="button" class="export chip-cut-s" disabled title={t('common.comingSoon', { phase: 3 })}>
-      {t('export.label')}
-    </button>
+    <ExportMenu />
   </div>
 </header>
 
@@ -100,8 +96,7 @@
     flex: 1;
     min-width: 0;
   }
-  .view,
-  .export {
+  .view {
     border: 0;
     padding: 0.5rem 0.875rem;
     font-weight: 700;
@@ -117,8 +112,7 @@
     background: linear-gradient(115deg, var(--tbar-from), var(--tbar-to));
     box-shadow: inset 0 -3px 0 var(--cat-digital);
   }
-  .view:disabled,
-  .export:disabled {
+  .view:disabled {
     cursor: not-allowed;
     color: var(--text-muted);
     background: #eef3f7;
@@ -128,21 +122,6 @@
     align-items: center;
     gap: 0.75rem;
     flex: none;
-  }
-  .search input {
-    width: 14rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #9cb0c0;
-    border-radius: 0;
-    background: #ffffff;
-    font-size: 0.8125rem;
-  }
-  .search input::placeholder {
-    color: var(--text-muted);
-  }
-  .search input:disabled {
-    background: #eef3f7;
-    cursor: not-allowed;
   }
   .lang {
     display: flex;

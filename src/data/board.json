@@ -24,13 +24,15 @@
       "id": "JDIGITAL",
       "designator": "A2",
       "pins": 18,
-      "part": "jdigital"
+      "part": "jdigital",
+      "mirror": true
     },
     {
       "id": "JANALOG",
       "designator": "A3",
       "pins": 14,
-      "part": "janalog"
+      "part": "janalog",
+      "mirror": true
     },
     {
       "id": "JCTL",
@@ -42,13 +44,26 @@
       "id": "JSPI",
       "designator": "A5",
       "pins": 6,
-      "part": "jspi"
+      "part": "jspi",
+      "mirror": true
     },
     {
       "id": "QWIIC",
       "designator": "A4",
       "pins": 4,
       "part": "qwiic"
+    },
+    {
+      "id": "JMISC",
+      "designator": "B1",
+      "pins": 60,
+      "part": "jmisc"
+    },
+    {
+      "id": "JMEDIA",
+      "designator": "B2",
+      "pins": 60,
+      "part": "jmedia"
     }
   ],
   "pins": [
@@ -601,7 +616,7 @@
       "net": "DC_IN",
       "functions": ["fn:vin"],
       "tolerant5V": null,
-      "groups": [],
+      "groups": ["VIN"],
       "supply": {
         "direction": "in",
         "input": {
@@ -1187,6 +1202,2658 @@
         "en": "I²C: provides the clock (SCL)."
       },
       "datasheetPage": 27
+    },
+    {
+      "id": "JMEDIA-1",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 1,
+      "side": "bottom",
+      "x": 50.29,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-2",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 2,
+      "side": "bottom",
+      "x": 50.29,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-3",
+      "label": "MIPI_DSI0_CLK_M",
+      "header": "JMEDIA",
+      "headerPin": 3,
+      "side": "bottom",
+      "x": 59.87,
+      "y": 90,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_CLK_M"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Takt zaslonske povezave MIPI-DSI, negativni pol para.",
+        "en": "Clock of the MIPI-DSI display link, negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-4",
+      "label": "MIPI_DSI0_L1_P",
+      "header": "JMEDIA",
+      "headerPin": 4,
+      "side": "bottom",
+      "x": 59.87,
+      "y": 64,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L1_P"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 1 zaslonske povezave MIPI-DSI, pozitivni pol para.",
+        "en": "Data lane 1 of the MIPI-DSI display link, positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-5",
+      "label": "MIPI_DSI0_CLK_P",
+      "header": "JMEDIA",
+      "headerPin": 5,
+      "side": "bottom",
+      "x": 69.45,
+      "y": 90,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_CLK_P"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Takt zaslonske povezave MIPI-DSI, pozitivni pol para.",
+        "en": "Clock of the MIPI-DSI display link, positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-6",
+      "label": "MIPI_DSI0_L1_M",
+      "header": "JMEDIA",
+      "headerPin": 6,
+      "side": "bottom",
+      "x": 69.45,
+      "y": 64,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L1_M"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 1 zaslonske povezave MIPI-DSI, negativni pol para.",
+        "en": "Data lane 1 of the MIPI-DSI display link, negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-7",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 7,
+      "side": "bottom",
+      "x": 79.03,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-8",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 8,
+      "side": "bottom",
+      "x": 79.03,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-9",
+      "label": "MIPI_DSI0_L2_M",
+      "header": "JMEDIA",
+      "headerPin": 9,
+      "side": "bottom",
+      "x": 88.61,
+      "y": 90,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L2_M"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 2 zaslonske povezave MIPI-DSI, negativni pol para.",
+        "en": "Data lane 2 of the MIPI-DSI display link, negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-10",
+      "label": "MIPI_DSI0_L0_P",
+      "header": "JMEDIA",
+      "headerPin": 10,
+      "side": "bottom",
+      "x": 88.61,
+      "y": 64,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L0_P"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 0 zaslonske povezave MIPI-DSI, pozitivni pol para.",
+        "en": "Data lane 0 of the MIPI-DSI display link, positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-11",
+      "label": "MIPI_DSI0_L2_P",
+      "header": "JMEDIA",
+      "headerPin": 11,
+      "side": "bottom",
+      "x": 98.19,
+      "y": 90,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L2_P"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 2 zaslonske povezave MIPI-DSI, pozitivni pol para.",
+        "en": "Data lane 2 of the MIPI-DSI display link, positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-12",
+      "label": "MIPI_DSI0_L0_M",
+      "header": "JMEDIA",
+      "headerPin": 12,
+      "side": "bottom",
+      "x": 98.19,
+      "y": 64,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L0_M"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 0 zaslonske povezave MIPI-DSI, negativni pol para.",
+        "en": "Data lane 0 of the MIPI-DSI display link, negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-13",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 13,
+      "side": "bottom",
+      "x": 107.77,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-14",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 14,
+      "side": "bottom",
+      "x": 107.77,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-15",
+      "label": "MIPI_DSI0_L3_M",
+      "header": "JMEDIA",
+      "headerPin": 15,
+      "side": "bottom",
+      "x": 117.35,
+      "y": 90,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L3_M"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 3 zaslonske povezave MIPI-DSI, negativni pol para.",
+        "en": "Data lane 3 of the MIPI-DSI display link, negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-16",
+      "label": "SOC_CAM_MCLK0",
+      "header": "JMEDIA",
+      "headerPin": 16,
+      "side": "bottom",
+      "x": 117.35,
+      "y": 64,
+      "category": "cci",
+      "domain": "mpu",
+      "functions": ["CAM_MCLK0", "GPIO_20"],
+      "tolerant5V": null,
+      "groups": ["CAM_MCLK"],
+      "text": {
+        "sl": "Glavni takt za kamero 0 (MCLK0).",
+        "en": "Master clock for camera 0 (MCLK0)."
+      },
+      "note": {
+        "sl": "Namenjen samo kameri. Ni splošni GPIO in ga Linux rezervira (str. 22).",
+        "en": "For the camera only. It is not general-purpose I/O and Linux reserves it (p. 22)."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-17",
+      "label": "MIPI_DSI0_L3_P",
+      "header": "JMEDIA",
+      "headerPin": 17,
+      "side": "bottom",
+      "x": 126.93,
+      "y": 90,
+      "category": "mipi-dsi",
+      "domain": "mpu",
+      "functions": ["MIPI_DSI0_L3_P"],
+      "tolerant5V": null,
+      "groups": ["DSI0"],
+      "text": {
+        "sl": "Podatkovna linija 3 zaslonske povezave MIPI-DSI, pozitivni pol para.",
+        "en": "Data lane 3 of the MIPI-DSI display link, positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-18",
+      "label": "SOC_CAM_MCLK1",
+      "header": "JMEDIA",
+      "headerPin": 18,
+      "side": "bottom",
+      "x": 126.93,
+      "y": 64,
+      "category": "cci",
+      "domain": "mpu",
+      "functions": ["CAM_MCLK1", "GPIO_21"],
+      "tolerant5V": null,
+      "groups": ["CAM_MCLK"],
+      "text": {
+        "sl": "Glavni takt za kamero 1 (MCLK1).",
+        "en": "Master clock for camera 1 (MCLK1)."
+      },
+      "note": {
+        "sl": "Namenjen samo kameri. Ni splošni GPIO in ga Linux rezervira (str. 22).",
+        "en": "For the camera only. It is not general-purpose I/O and Linux reserves it (p. 22)."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-19",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 19,
+      "side": "bottom",
+      "x": 136.51,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-20",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 20,
+      "side": "bottom",
+      "x": 136.51,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-21",
+      "label": "CSI0_C0_LN0_M",
+      "header": "JMEDIA",
+      "headerPin": 21,
+      "side": "bottom",
+      "x": 146.09,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_C0_LN0_M"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 0 kamernega vhoda CSI0 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 0 of camera input CSI0 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-22",
+      "label": "CCI_I2C_SDA1",
+      "header": "JMEDIA",
+      "headerPin": 22,
+      "side": "bottom",
+      "x": 146.09,
+      "y": 64,
+      "category": "cci",
+      "domain": "mpu",
+      "functions": ["CCI_I2C_SDA1", "GPIO_29"],
+      "tolerant5V": null,
+      "groups": ["CCI1"],
+      "text": {
+        "sl": "Krmilno vodilo kamere CCI 1 (vrsta I²C): prenaša podatke (SDA).",
+        "en": "Camera control bus CCI 1 (a type of I²C): carries the data (SDA)."
+      },
+      "note": {
+        "sl": "Namenjen samo kameri. Ni splošni GPIO in ga Linux rezervira (str. 22).",
+        "en": "For the camera only. It is not general-purpose I/O and Linux reserves it (p. 22)."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-23",
+      "label": "CSI0_B0_LN0_P",
+      "header": "JMEDIA",
+      "headerPin": 23,
+      "side": "bottom",
+      "x": 155.67,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_B0_LN0_P"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 0 kamernega vhoda CSI0 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 0 of camera input CSI0 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-24",
+      "label": "CCI_I2C_SCL1",
+      "header": "JMEDIA",
+      "headerPin": 24,
+      "side": "bottom",
+      "x": 155.67,
+      "y": 64,
+      "category": "cci",
+      "domain": "mpu",
+      "functions": ["CCI_I2C_SCL1", "GPIO_30"],
+      "tolerant5V": null,
+      "groups": ["CCI1"],
+      "text": {
+        "sl": "Krmilno vodilo kamere CCI 1 (vrsta I²C): daje takt (SCL).",
+        "en": "Camera control bus CCI 1 (a type of I²C): provides the clock (SCL)."
+      },
+      "note": {
+        "sl": "Namenjen samo kameri. Ni splošni GPIO in ga Linux rezervira (str. 22).",
+        "en": "For the camera only. It is not general-purpose I/O and Linux reserves it (p. 22)."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-25",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 25,
+      "side": "bottom",
+      "x": 165.25,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-26",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 26,
+      "side": "bottom",
+      "x": 165.25,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-27",
+      "label": "CSI0_B1_LN1_M",
+      "header": "JMEDIA",
+      "headerPin": 27,
+      "side": "bottom",
+      "x": 174.83,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_B1_LN1_M"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 1 kamernega vhoda CSI0 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 1 of camera input CSI0 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-28",
+      "label": "CSI1_B2_LN3_P",
+      "header": "JMEDIA",
+      "headerPin": 28,
+      "side": "bottom",
+      "x": 174.83,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_B2_LN3_P"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 3 kamernega vhoda CSI1 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 3 of camera input CSI1 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-29",
+      "label": "CSI0_A1_LN1_P",
+      "header": "JMEDIA",
+      "headerPin": 29,
+      "side": "bottom",
+      "x": 184.41,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_A1_LN1_P"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 1 kamernega vhoda CSI0 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 1 of camera input CSI0 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-30",
+      "label": "CSI1_C2_LN3_M",
+      "header": "JMEDIA",
+      "headerPin": 30,
+      "side": "bottom",
+      "x": 184.41,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_C2_LN3_M"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 3 kamernega vhoda CSI1 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 3 of camera input CSI1 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-31",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 31,
+      "side": "bottom",
+      "x": 193.99,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-32",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 32,
+      "side": "bottom",
+      "x": 193.99,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-33",
+      "label": "CSI0_A0_CLK_M",
+      "header": "JMEDIA",
+      "headerPin": 33,
+      "side": "bottom",
+      "x": 203.57,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_A0_CLK_M"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Takt kamernega vhoda CSI0 (MIPI-CSI), negativni pol para.",
+        "en": "Clock of camera input CSI0 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-34",
+      "label": "CSI1_C1_LN2_P",
+      "header": "JMEDIA",
+      "headerPin": 34,
+      "side": "bottom",
+      "x": 203.57,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_C1_LN2_P"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 2 kamernega vhoda CSI1 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 2 of camera input CSI1 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-35",
+      "label": "CSI0_NC_CLK_P",
+      "header": "JMEDIA",
+      "headerPin": 35,
+      "side": "bottom",
+      "x": 213.15,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_NC_CLK_P"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Takt kamernega vhoda CSI0 (MIPI-CSI), pozitivni pol para.",
+        "en": "Clock of camera input CSI0 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-36",
+      "label": "CSI1_A2_LN2_M",
+      "header": "JMEDIA",
+      "headerPin": 36,
+      "side": "bottom",
+      "x": 213.15,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_A2_LN2_M"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 2 kamernega vhoda CSI1 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 2 of camera input CSI1 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-37",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 37,
+      "side": "bottom",
+      "x": 222.73,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-38",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 38,
+      "side": "bottom",
+      "x": 222.73,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-39",
+      "label": "CSI0_A2_LN2_M",
+      "header": "JMEDIA",
+      "headerPin": 39,
+      "side": "bottom",
+      "x": 232.31,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_A2_LN2_M"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 2 kamernega vhoda CSI0 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 2 of camera input CSI0 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-40",
+      "label": "CSI1_NC_CLK_P",
+      "header": "JMEDIA",
+      "headerPin": 40,
+      "side": "bottom",
+      "x": 232.31,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_NC_CLK_P"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Takt kamernega vhoda CSI1 (MIPI-CSI), pozitivni pol para.",
+        "en": "Clock of camera input CSI1 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 25
+    },
+    {
+      "id": "JMEDIA-41",
+      "label": "CSI0_C1_LN2_P",
+      "header": "JMEDIA",
+      "headerPin": 41,
+      "side": "bottom",
+      "x": 241.89,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_C1_LN2_P"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 2 kamernega vhoda CSI0 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 2 of camera input CSI0 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-42",
+      "label": "CSI1_A0_CLK_M",
+      "header": "JMEDIA",
+      "headerPin": 42,
+      "side": "bottom",
+      "x": 241.89,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_A0_CLK_M"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Takt kamernega vhoda CSI1 (MIPI-CSI), negativni pol para.",
+        "en": "Clock of camera input CSI1 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-43",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 43,
+      "side": "bottom",
+      "x": 251.47,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-44",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 44,
+      "side": "bottom",
+      "x": 251.47,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-45",
+      "label": "CSI0_C2_LN3_M",
+      "header": "JMEDIA",
+      "headerPin": 45,
+      "side": "bottom",
+      "x": 261.05,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_C2_LN3_M"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 3 kamernega vhoda CSI0 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 3 of camera input CSI0 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-46",
+      "label": "CSI1_A1_LN1_P",
+      "header": "JMEDIA",
+      "headerPin": 46,
+      "side": "bottom",
+      "x": 261.05,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_A1_LN1_P"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 1 kamernega vhoda CSI1 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 1 of camera input CSI1 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-47",
+      "label": "CSI0_B2_LN3_P",
+      "header": "JMEDIA",
+      "headerPin": 47,
+      "side": "bottom",
+      "x": 270.63,
+      "y": 90,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI0_B2_LN3_P"],
+      "tolerant5V": null,
+      "groups": ["CSI0"],
+      "text": {
+        "sl": "Podatkovna linija 3 kamernega vhoda CSI0 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 3 of camera input CSI0 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-48",
+      "label": "CSI1_B1_LN1_M",
+      "header": "JMEDIA",
+      "headerPin": 48,
+      "side": "bottom",
+      "x": 270.63,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_B1_LN1_M"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 1 kamernega vhoda CSI1 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 1 of camera input CSI1 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-49",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 49,
+      "side": "bottom",
+      "x": 280.21,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-50",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 50,
+      "side": "bottom",
+      "x": 280.21,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-51",
+      "label": "CCI_I2C_SCL0",
+      "header": "JMEDIA",
+      "headerPin": 51,
+      "side": "bottom",
+      "x": 289.79,
+      "y": 90,
+      "category": "cci",
+      "domain": "mpu",
+      "functions": ["CCI_I2C_SCL0", "GPIO_23"],
+      "tolerant5V": null,
+      "groups": ["CCI0"],
+      "text": {
+        "sl": "Krmilno vodilo kamere CCI 0 (vrsta I²C): daje takt (SCL).",
+        "en": "Camera control bus CCI 0 (a type of I²C): provides the clock (SCL)."
+      },
+      "note": {
+        "sl": "Namenjen samo kameri. Ni splošni GPIO in ga Linux rezervira (str. 22).",
+        "en": "For the camera only. It is not general-purpose I/O and Linux reserves it (p. 22)."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-52",
+      "label": "CSI1_B0_LN0_P",
+      "header": "JMEDIA",
+      "headerPin": 52,
+      "side": "bottom",
+      "x": 289.79,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_B0_LN0_P"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 0 kamernega vhoda CSI1 (MIPI-CSI), pozitivni pol para.",
+        "en": "Data lane 0 of camera input CSI1 (MIPI-CSI), positive side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-53",
+      "label": "CCI_I2C_SDA0",
+      "header": "JMEDIA",
+      "headerPin": 53,
+      "side": "bottom",
+      "x": 299.37,
+      "y": 90,
+      "category": "cci",
+      "domain": "mpu",
+      "functions": ["CCI_I2C_SDA0", "GPIO_22"],
+      "tolerant5V": null,
+      "groups": ["CCI0"],
+      "text": {
+        "sl": "Krmilno vodilo kamere CCI 0 (vrsta I²C): prenaša podatke (SDA).",
+        "en": "Camera control bus CCI 0 (a type of I²C): carries the data (SDA)."
+      },
+      "note": {
+        "sl": "Namenjen samo kameri. Ni splošni GPIO in ga Linux rezervira (str. 22).",
+        "en": "For the camera only. It is not general-purpose I/O and Linux reserves it (p. 22)."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-54",
+      "label": "CSI1_C0_LN0_M",
+      "header": "JMEDIA",
+      "headerPin": 54,
+      "side": "bottom",
+      "x": 299.37,
+      "y": 64,
+      "category": "mipi-csi",
+      "domain": "mpu",
+      "functions": ["CSI1_C0_LN0_M"],
+      "tolerant5V": null,
+      "groups": ["CSI1"],
+      "text": {
+        "sl": "Podatkovna linija 0 kamernega vhoda CSI1 (MIPI-CSI), negativni pol para.",
+        "en": "Data lane 0 of camera input CSI1 (MIPI-CSI), negative side of the pair."
+      },
+      "note": {
+        "sl": "Pini MIPI so hitri diferencialni pari (MIPI D-PHY), ne splošni GPIO.",
+        "en": "MIPI pins are high-speed differential pairs (MIPI D-PHY), not general-purpose I/O."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-55",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 55,
+      "side": "bottom",
+      "x": 308.95,
+      "y": 90,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-56",
+      "label": "GND",
+      "header": "JMEDIA",
+      "headerPin": 56,
+      "side": "bottom",
+      "x": 308.95,
+      "y": 64,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-57",
+      "label": "VIN",
+      "header": "JMEDIA",
+      "headerPin": 57,
+      "side": "bottom",
+      "x": 318.53,
+      "y": 90,
+      "category": "power",
+      "domain": "power",
+      "net": "DC_IN",
+      "functions": ["fn:vin"],
+      "tolerant5V": null,
+      "groups": ["VIN"],
+      "supply": {
+        "direction": "in",
+        "input": {
+          "voltageMin": 7,
+          "voltageMax": 24,
+          "page": 10
+        }
+      },
+      "text": {
+        "sl": "Vhod za napajanje od 7 do 24 V.",
+        "en": "Power input from 7 to 24 V."
+      },
+      "note": {
+        "sl": "Samo za napajanje (str. 26).",
+        "en": "Power only (p. 26)."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-58",
+      "label": "+3V3",
+      "header": "JMEDIA",
+      "headerPin": 58,
+      "side": "bottom",
+      "x": 318.53,
+      "y": 64,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["fn:supply3v3"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 26
+        }
+      },
+      "text": {
+        "sl": "Izhod napajanja 3,3 V.",
+        "en": "3.3 V power output."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-59",
+      "label": "VIN",
+      "header": "JMEDIA",
+      "headerPin": 59,
+      "side": "bottom",
+      "x": 328.11,
+      "y": 90,
+      "category": "power",
+      "domain": "power",
+      "net": "DC_IN",
+      "functions": ["fn:vin"],
+      "tolerant5V": null,
+      "groups": ["VIN"],
+      "supply": {
+        "direction": "in",
+        "input": {
+          "voltageMin": 7,
+          "voltageMax": 24,
+          "page": 10
+        }
+      },
+      "text": {
+        "sl": "Vhod za napajanje od 7 do 24 V.",
+        "en": "Power input from 7 to 24 V."
+      },
+      "note": {
+        "sl": "Samo za napajanje (str. 26).",
+        "en": "Power only (p. 26)."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMEDIA-60",
+      "label": "+3V3",
+      "header": "JMEDIA",
+      "headerPin": 60,
+      "side": "bottom",
+      "x": 328.11,
+      "y": 64,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["fn:supply3v3"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 26
+        }
+      },
+      "text": {
+        "sl": "Izhod napajanja 3,3 V.",
+        "en": "3.3 V power output."
+      },
+      "datasheetPage": 26
+    },
+    {
+      "id": "JMISC-1",
+      "label": "MCU_PSSI_D0",
+      "header": "JMISC",
+      "headerPin": 1,
+      "side": "bottom",
+      "x": 50.29,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PC6",
+      "functions": ["PSSI_D0"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 0 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 0 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-2",
+      "label": "MCU_SDMMC1_CMD",
+      "header": "JMISC",
+      "headerPin": 2,
+      "side": "bottom",
+      "x": 50.29,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PD2",
+      "functions": ["SDMMC1_CMD"],
+      "tolerant5V": null,
+      "groups": ["SDMMC1"],
+      "text": {
+        "sl": "Ukazna linija (CMD) vmesnika SDMMC1. Datasheet jo navaja tudi za testiranje.",
+        "en": "Command line (CMD) of the SDMMC1 interface. The datasheet also lists it for testing."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-3",
+      "label": "MCU_PSSI_D1",
+      "header": "JMISC",
+      "headerPin": 3,
+      "side": "bottom",
+      "x": 59.87,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PC7",
+      "functions": ["PSSI_D1"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 1 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 1 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-4",
+      "label": "MCU_TRACE_CLK",
+      "header": "JMISC",
+      "headerPin": 4,
+      "side": "bottom",
+      "x": 59.87,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE2",
+      "functions": ["TRACE_CLK"],
+      "tolerant5V": null,
+      "groups": ["TRACE"],
+      "text": {
+        "sl": "Takt za sledenje (TRACE). S sledenjem razvijalci opazujejo, kaj program v mikrokrmilniku počne.",
+        "en": "Clock for tracing (TRACE). With tracing, developers watch what the program in the microcontroller is doing."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-5",
+      "label": "MCU_PSSI_D2",
+      "header": "JMISC",
+      "headerPin": 5,
+      "side": "bottom",
+      "x": 69.45,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PC8",
+      "functions": ["PSSI_D2"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 2 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 2 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-6",
+      "label": "MCU_TRACE_D0",
+      "header": "JMISC",
+      "headerPin": 6,
+      "side": "bottom",
+      "x": 69.45,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE3",
+      "functions": ["TRACE_D0"],
+      "tolerant5V": null,
+      "groups": ["TRACE"],
+      "text": {
+        "sl": "Podatkovni bit 0 za sledenje (TRACE).",
+        "en": "Data bit 0 for tracing (TRACE)."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-7",
+      "label": "MCU_PSSI_D3",
+      "header": "JMISC",
+      "headerPin": 7,
+      "side": "bottom",
+      "x": 79.03,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PC9",
+      "functions": ["PSSI_D3"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 3 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 3 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-8",
+      "label": "MCU_TRACE_D2",
+      "header": "JMISC",
+      "headerPin": 8,
+      "side": "bottom",
+      "x": 79.03,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE5",
+      "functions": ["TRACE_D2"],
+      "tolerant5V": null,
+      "groups": ["TRACE"],
+      "text": {
+        "sl": "Podatkovni bit 2 za sledenje (TRACE).",
+        "en": "Data bit 2 for tracing (TRACE)."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-9",
+      "label": "MCU_PSSI_D4",
+      "header": "JMISC",
+      "headerPin": 9,
+      "side": "bottom",
+      "x": 88.61,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE4",
+      "functions": ["PSSI_D4"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 4 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 4 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-10",
+      "label": "MCU_TRACE_D3",
+      "header": "JMISC",
+      "headerPin": 10,
+      "side": "bottom",
+      "x": 88.61,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE6",
+      "functions": ["TRACE_D3"],
+      "tolerant5V": null,
+      "groups": ["TRACE"],
+      "text": {
+        "sl": "Podatkovni bit 3 za sledenje (TRACE).",
+        "en": "Data bit 3 for tracing (TRACE)."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-11",
+      "label": "MCU_PSSI_D5",
+      "header": "JMISC",
+      "headerPin": 11,
+      "side": "bottom",
+      "x": 98.19,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PI4",
+      "functions": ["PSSI_D5"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 5 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 5 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-12",
+      "label": "MCU_PE7",
+      "header": "JMISC",
+      "headerPin": 12,
+      "side": "bottom",
+      "x": 98.19,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE7",
+      "functions": ["PE7"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Splošni digitalni pin mikrokrmilnika (GPIO) PE7.",
+        "en": "General-purpose digital pin of the microcontroller (GPIO) PE7."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-13",
+      "label": "MCU_PSSI_D6",
+      "header": "JMISC",
+      "headerPin": 13,
+      "side": "bottom",
+      "x": 107.77,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PI6",
+      "functions": ["PSSI_D6"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 6 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 6 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-14",
+      "label": "MCU_PE8",
+      "header": "JMISC",
+      "headerPin": 14,
+      "side": "bottom",
+      "x": 107.77,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PE8",
+      "functions": ["PE8"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Splošni digitalni pin mikrokrmilnika (GPIO) PE8.",
+        "en": "General-purpose digital pin of the microcontroller (GPIO) PE8."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-15",
+      "label": "MCU_PSSI_D7",
+      "header": "JMISC",
+      "headerPin": 15,
+      "side": "bottom",
+      "x": 117.35,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PI7",
+      "functions": ["PSSI_D7"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Podatkovni bit 7 vmesnika PSSI. PSSI je vzporedni vmesnik: več bitov potuje hkrati, vsak po svoji žici. Uporablja se na primer za kamero.",
+        "en": "Data bit 7 of the PSSI interface. PSSI is a parallel interface: several bits travel at once, each on its own wire. It is used, for example, for a camera."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-16",
+      "label": "MCU_I2C4_SCL",
+      "header": "JMISC",
+      "headerPin": 16,
+      "side": "bottom",
+      "x": 117.35,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PF14",
+      "functions": ["I2C4_SCL"],
+      "tolerant5V": null,
+      "groups": ["I2C4"],
+      "text": {
+        "sl": "I²C4: daje takt (SCL).",
+        "en": "I²C4: provides the clock (SCL)."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-17",
+      "label": "MCU_PSSI_PDCK",
+      "header": "JMISC",
+      "headerPin": 17,
+      "side": "bottom",
+      "x": 126.93,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PD9",
+      "functions": ["PSSI_PDCK"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Takt vmesnika PSSI (PDCK). Takt usklajuje prenos podatkov.",
+        "en": "Clock of the PSSI interface (PDCK). The clock keeps the data transfer in step."
+      },
+      "datasheetPage": 22
+    },
+    {
+      "id": "JMISC-18",
+      "label": "MCU_I2C4_SDA",
+      "header": "JMISC",
+      "headerPin": 18,
+      "side": "bottom",
+      "x": 126.93,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PF15",
+      "functions": ["I2C4_SDA"],
+      "tolerant5V": null,
+      "groups": ["I2C4"],
+      "text": {
+        "sl": "I²C4: prenaša podatke (SDA).",
+        "en": "I²C4: carries the data (SDA)."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-19",
+      "label": "MCU_PSSI_RDY",
+      "header": "JMISC",
+      "headerPin": 19,
+      "side": "bottom",
+      "x": 136.51,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PI5",
+      "functions": ["PSSI_RDY"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Signal »pripravljen« (RDY) vmesnika PSSI.",
+        "en": "The “ready” signal (RDY) of the PSSI interface."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-20",
+      "label": "MCU_OPAMP1_VOUT",
+      "header": "JMISC",
+      "headerPin": 20,
+      "side": "bottom",
+      "x": 136.51,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA3",
+      "functions": ["OPAMP1_VOUT"],
+      "tolerant5V": null,
+      "groups": ["OPAMP1"],
+      "text": {
+        "sl": "Izhod ojačevalnika OPAMP1 v mikrokrmilniku (VOUT). To je analogni pin.",
+        "en": "Output of the OPAMP1 amplifier in the microcontroller (VOUT). This is an analog pin."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-21",
+      "label": "MCU_PSSI_DE",
+      "header": "JMISC",
+      "headerPin": 21,
+      "side": "bottom",
+      "x": 146.09,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PD8",
+      "functions": ["PSSI_DE"],
+      "tolerant5V": null,
+      "groups": ["PSSI"],
+      "text": {
+        "sl": "Signal »podatki omogočeni« (DE, data enable) vmesnika PSSI.",
+        "en": "The “data enable” signal (DE) of the PSSI interface."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-22",
+      "label": "MCU_OPAMP1_VINP",
+      "header": "JMISC",
+      "headerPin": 22,
+      "side": "bottom",
+      "x": 146.09,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA0",
+      "functions": ["OPAMP1_VINP"],
+      "tolerant5V": null,
+      "groups": ["OPAMP1"],
+      "text": {
+        "sl": "Pozitivni vhod ojačevalnika OPAMP1 (VINP). To je analogni pin.",
+        "en": "Positive input of the OPAMP1 amplifier (VINP). This is an analog pin."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-23",
+      "label": "MCU_MCO",
+      "header": "JMISC",
+      "headerPin": 23,
+      "side": "bottom",
+      "x": 155.67,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA8",
+      "functions": ["MCO"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Izhod takta mikrokrmilnika (MCO, MCU clock out).",
+        "en": "Clock output of the microcontroller (MCO, MCU clock out)."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-24",
+      "label": "MCU_OPAMP1_VINM",
+      "header": "JMISC",
+      "headerPin": 24,
+      "side": "bottom",
+      "x": 155.67,
+      "y": 400,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA1",
+      "functions": ["OPAMP1_VINM"],
+      "tolerant5V": null,
+      "groups": ["OPAMP1"],
+      "text": {
+        "sl": "Negativni vhod ojačevalnika OPAMP1 (VINM). To je analogni pin.",
+        "en": "Negative input of the OPAMP1 amplifier (VINM). This is an analog pin."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-25",
+      "label": "MCU_CRS_SYNC",
+      "header": "JMISC",
+      "headerPin": 25,
+      "side": "bottom",
+      "x": 165.25,
+      "y": 426,
+      "category": "digital",
+      "domain": "mcu",
+      "mcuPin": "PA10",
+      "functions": ["CRS_SYNC"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Signal CRS_SYNC za uskladitev ure mikrokrmilnika (CRS sync).",
+        "en": "The CRS_SYNC signal for keeping the microcontroller clock in step (CRS sync)."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-26",
+      "label": "GND",
+      "header": "JMISC",
+      "headerPin": 26,
+      "side": "bottom",
+      "x": 165.25,
+      "y": 400,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-27",
+      "label": "GND",
+      "header": "JMISC",
+      "headerPin": 27,
+      "side": "bottom",
+      "x": 174.83,
+      "y": 426,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-28",
+      "label": "EAR_P_R",
+      "header": "JMISC",
+      "headerPin": 28,
+      "side": "bottom",
+      "x": 174.83,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["EAR_P_R"],
+      "tolerant5V": null,
+      "groups": ["EAR"],
+      "text": {
+        "sl": "Avdio izhod za zvočnik slušalke (earpiece), pozitivni pol.",
+        "en": "Audio output for an earpiece speaker, positive side."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-29",
+      "label": "MIC2_INP",
+      "header": "JMISC",
+      "headerPin": 29,
+      "side": "bottom",
+      "x": 184.41,
+      "y": 426,
+      "category": "audio",
+      "domain": null,
+      "functions": ["MIC2_INP"],
+      "tolerant5V": null,
+      "groups": ["MIC2"],
+      "text": {
+        "sl": "Vhod za mikrofon 2, pozitivni pol (IN+).",
+        "en": "Input for microphone 2, positive side (IN+)."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-30",
+      "label": "EAR_M_R",
+      "header": "JMISC",
+      "headerPin": 30,
+      "side": "bottom",
+      "x": 184.41,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["EAR_M_R"],
+      "tolerant5V": null,
+      "groups": ["EAR"],
+      "text": {
+        "sl": "Avdio izhod za zvočnik slušalke (earpiece), negativni pol.",
+        "en": "Audio output for an earpiece speaker, negative side."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-31",
+      "label": "MIC2_INM",
+      "header": "JMISC",
+      "headerPin": 31,
+      "side": "bottom",
+      "x": 193.99,
+      "y": 426,
+      "category": "audio",
+      "domain": null,
+      "functions": ["MIC2_INM"],
+      "tolerant5V": null,
+      "groups": ["MIC2"],
+      "text": {
+        "sl": "Vhod za mikrofon 2, negativni pol (IN−).",
+        "en": "Input for microphone 2, negative side (IN−)."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-32",
+      "label": "LINEOUT_P",
+      "header": "JMISC",
+      "headerPin": 32,
+      "side": "bottom",
+      "x": 193.99,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["LINEOUT_P"],
+      "tolerant5V": null,
+      "groups": ["LINEOUT"],
+      "text": {
+        "sl": "Linijski avdio izhod, pozitivni pol.",
+        "en": "Line-level audio output, positive side."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-33",
+      "label": "MIC2_BIAS",
+      "header": "JMISC",
+      "headerPin": 33,
+      "side": "bottom",
+      "x": 203.57,
+      "y": 426,
+      "category": "audio",
+      "domain": null,
+      "functions": ["MIC2_BIAS"],
+      "tolerant5V": null,
+      "groups": ["MIC2"],
+      "text": {
+        "sl": "Napetost za mikrofon 2 (bias). Z njo mikrofon dobi napajanje.",
+        "en": "Bias voltage for microphone 2. It powers the microphone."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-34",
+      "label": "LINEOUT_M",
+      "header": "JMISC",
+      "headerPin": 34,
+      "side": "bottom",
+      "x": 203.57,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["LINEOUT_M"],
+      "tolerant5V": null,
+      "groups": ["LINEOUT"],
+      "text": {
+        "sl": "Linijski avdio izhod, negativni pol.",
+        "en": "Line-level audio output, negative side."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-35",
+      "label": "GND",
+      "header": "JMISC",
+      "headerPin": 35,
+      "side": "bottom",
+      "x": 213.15,
+      "y": 426,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-36",
+      "label": "HPH_L",
+      "header": "JMISC",
+      "headerPin": 36,
+      "side": "bottom",
+      "x": 213.15,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["HPH_L"],
+      "tolerant5V": null,
+      "groups": ["HPH"],
+      "text": {
+        "sl": "Izhod za slušalke, levi kanal.",
+        "en": "Headphone output, left channel."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-37",
+      "label": "SOC_GPIO_0_SE0",
+      "header": "JMISC",
+      "headerPin": 37,
+      "side": "bottom",
+      "x": 222.73,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_0"],
+      "tolerant5V": null,
+      "groups": ["SE0"],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_0). Signali so 1,8 V. Datasheet ga označi s SE0.",
+        "en": "Processor GPIO (GPIO_0). The signals are 1.8 V. The datasheet marks it with SE0."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-38",
+      "label": "HPH_R",
+      "header": "JMISC",
+      "headerPin": 38,
+      "side": "bottom",
+      "x": 222.73,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["HPH_R"],
+      "tolerant5V": null,
+      "groups": ["HPH"],
+      "text": {
+        "sl": "Izhod za slušalke, desni kanal.",
+        "en": "Headphone output, right channel."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-39",
+      "label": "SOC_GPIO_1_SE0",
+      "header": "JMISC",
+      "headerPin": 39,
+      "side": "bottom",
+      "x": 232.31,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_1"],
+      "tolerant5V": null,
+      "groups": ["SE0"],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_1). Signali so 1,8 V. Datasheet ga označi s SE0.",
+        "en": "Processor GPIO (GPIO_1). The signals are 1.8 V. The datasheet marks it with SE0."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-40",
+      "label": "HPH_REF",
+      "header": "JMISC",
+      "headerPin": 40,
+      "side": "bottom",
+      "x": 232.31,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["HPH_REF"],
+      "tolerant5V": null,
+      "groups": ["HPH"],
+      "text": {
+        "sl": "Referenca za izhod za slušalke.",
+        "en": "Reference for the headphone output."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-41",
+      "label": "SOC_GPIO_2_SE0",
+      "header": "JMISC",
+      "headerPin": 41,
+      "side": "bottom",
+      "x": 241.89,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_2"],
+      "tolerant5V": null,
+      "groups": ["SE0"],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_2). Signali so 1,8 V. Datasheet ga označi s SE0.",
+        "en": "Processor GPIO (GPIO_2). The signals are 1.8 V. The datasheet marks it with SE0."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-42",
+      "label": "HS_DET",
+      "header": "JMISC",
+      "headerPin": 42,
+      "side": "bottom",
+      "x": 241.89,
+      "y": 400,
+      "category": "audio",
+      "domain": null,
+      "functions": ["HS_DET"],
+      "tolerant5V": null,
+      "groups": ["HPH"],
+      "text": {
+        "sl": "Zaznava, ali so slušalke priključene (headset detect).",
+        "en": "Detects whether a headset is plugged in (headset detect)."
+      },
+      "note": {
+        "sl": "Avdio pini so analogni. Datasheet zanje ne navaja tolerance na 5 V.",
+        "en": "Audio pins are analog. The datasheet gives no 5 V tolerance for them."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-43",
+      "label": "SOC_GPIO_3_SE0",
+      "header": "JMISC",
+      "headerPin": 43,
+      "side": "bottom",
+      "x": 251.47,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_3"],
+      "tolerant5V": null,
+      "groups": ["SE0"],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_3). Signali so 1,8 V. Datasheet ga označi s SE0.",
+        "en": "Processor GPIO (GPIO_3). The signals are 1.8 V. The datasheet marks it with SE0."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-44",
+      "label": "GND",
+      "header": "JMISC",
+      "headerPin": 44,
+      "side": "bottom",
+      "x": 251.47,
+      "y": 400,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-45",
+      "label": "SOC_GPIO_86_SE0",
+      "header": "JMISC",
+      "headerPin": 45,
+      "side": "bottom",
+      "x": 261.05,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_86"],
+      "tolerant5V": null,
+      "groups": ["SE0"],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_86). Signali so 1,8 V. Datasheet ga označi s SE0.",
+        "en": "Processor GPIO (GPIO_86). The signals are 1.8 V. The datasheet marks it with SE0."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-46",
+      "label": "SOC_GPIO_98",
+      "header": "JMISC",
+      "headerPin": 46,
+      "side": "bottom",
+      "x": 261.05,
+      "y": 400,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_98"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_98). Signali so 1,8 V.",
+        "en": "Processor GPIO (GPIO_98). The signals are 1.8 V."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-47",
+      "label": "SOC_GPIO_82_SE0",
+      "header": "JMISC",
+      "headerPin": 47,
+      "side": "bottom",
+      "x": 270.63,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_82"],
+      "tolerant5V": null,
+      "groups": ["SE0"],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_82). Signali so 1,8 V. Datasheet ga označi s SE0.",
+        "en": "Processor GPIO (GPIO_82). The signals are 1.8 V. The datasheet marks it with SE0."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-48",
+      "label": "SOC_GPIO_99",
+      "header": "JMISC",
+      "headerPin": 48,
+      "side": "bottom",
+      "x": 270.63,
+      "y": 400,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_99"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_99). Signali so 1,8 V.",
+        "en": "Processor GPIO (GPIO_99). The signals are 1.8 V."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 23
+    },
+    {
+      "id": "JMISC-49",
+      "label": "SOC_GPIO_18",
+      "header": "JMISC",
+      "headerPin": 49,
+      "side": "bottom",
+      "x": 280.21,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_18"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_18). Signali so 1,8 V.",
+        "en": "Processor GPIO (GPIO_18). The signals are 1.8 V."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-50",
+      "label": "SOC_GPIO_100",
+      "header": "JMISC",
+      "headerPin": 50,
+      "side": "bottom",
+      "x": 280.21,
+      "y": 400,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_100"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_100). Signali so 1,8 V.",
+        "en": "Processor GPIO (GPIO_100). The signals are 1.8 V."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-51",
+      "label": "SOC_GPIO_28",
+      "header": "JMISC",
+      "headerPin": 51,
+      "side": "bottom",
+      "x": 289.79,
+      "y": 426,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_28"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_28). Signali so 1,8 V.",
+        "en": "Processor GPIO (GPIO_28). The signals are 1.8 V."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-52",
+      "label": "SOC_GPIO_101",
+      "header": "JMISC",
+      "headerPin": 52,
+      "side": "bottom",
+      "x": 289.79,
+      "y": 400,
+      "category": "soc-gpio",
+      "domain": "mpu",
+      "functions": ["GPIO_101"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "GPIO procesorja (GPIO_101). Signali so 1,8 V.",
+        "en": "Processor GPIO (GPIO_101). The signals are 1.8 V."
+      },
+      "note": {
+        "sl": "Datasheet pravi, da so GPIO procesorja na JMISC namenjeni vmesnikom in niso splošni GPIO za izdelovalce.",
+        "en": "The datasheet says that the processor GPIOs on JMISC are dedicated to interfaces and are not general-purpose maker GPIOs."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-53",
+      "label": "+3V3",
+      "header": "JMISC",
+      "headerPin": 53,
+      "side": "bottom",
+      "x": 299.37,
+      "y": 426,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["fn:supply3v3"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 24
+        }
+      },
+      "text": {
+        "sl": "Izhod napajanja 3,3 V.",
+        "en": "3.3 V power output."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-54",
+      "label": "+5V_SYS",
+      "header": "JMISC",
+      "headerPin": 54,
+      "side": "bottom",
+      "x": 299.37,
+      "y": 400,
+      "category": "power",
+      "domain": "power",
+      "net": "5V_SYS",
+      "functions": ["fn:supply5v"],
+      "tolerant5V": null,
+      "groups": ["5V_SYS"],
+      "supply": {
+        "direction": "in-out",
+        "input": {
+          "voltage": 5,
+          "maxCurrentA": 3,
+          "page": 10
+        },
+        "output": {
+          "voltage": 5,
+          "page": 24
+        }
+      },
+      "text": {
+        "sl": "Pin 5 V je povezan s sistemskim vodilom 5V_SYS. Lahko je izhod ali vhod napajanja.",
+        "en": "The 5 V pin is connected to the 5V_SYS system bus. It can be a power output or a power input."
+      },
+      "note": {
+        "sl": "Kot izhod: ko plošča dobi napajanje prek USB-C ali VIN, je na tem pinu 5 V sistemskega vodila. Kot vhod: ploščo lahko napajaš z urejenim virom 5 V. Vir in napajanje plošče sta združena prek Schottky diod.",
+        "en": "As an output: when the board is powered over USB-C or VIN, this pin carries the 5 V of the system bus. As an input: you can power the board from a regulated 5 V source. The source and the board supply are combined through Schottky diodes."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-55",
+      "label": "+3V3",
+      "header": "JMISC",
+      "headerPin": 55,
+      "side": "bottom",
+      "x": 308.95,
+      "y": 426,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P3V",
+      "functions": ["fn:supply3v3"],
+      "tolerant5V": null,
+      "groups": ["PWR_3P3V"],
+      "supply": {
+        "direction": "out",
+        "output": {
+          "voltage": 3.3,
+          "page": 24
+        }
+      },
+      "text": {
+        "sl": "Izhod napajanja 3,3 V.",
+        "en": "3.3 V power output."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-56",
+      "label": "+5V_SYS",
+      "header": "JMISC",
+      "headerPin": 56,
+      "side": "bottom",
+      "x": 308.95,
+      "y": 400,
+      "category": "power",
+      "domain": "power",
+      "net": "5V_SYS",
+      "functions": ["fn:supply5v"],
+      "tolerant5V": null,
+      "groups": ["5V_SYS"],
+      "supply": {
+        "direction": "in-out",
+        "input": {
+          "voltage": 5,
+          "maxCurrentA": 3,
+          "page": 10
+        },
+        "output": {
+          "voltage": 5,
+          "page": 24
+        }
+      },
+      "text": {
+        "sl": "Pin 5 V je povezan s sistemskim vodilom 5V_SYS. Lahko je izhod ali vhod napajanja.",
+        "en": "The 5 V pin is connected to the 5V_SYS system bus. It can be a power output or a power input."
+      },
+      "note": {
+        "sl": "Kot izhod: ko plošča dobi napajanje prek USB-C ali VIN, je na tem pinu 5 V sistemskega vodila. Kot vhod: ploščo lahko napajaš z urejenim virom 5 V. Vir in napajanje plošče sta združena prek Schottky diod.",
+        "en": "As an output: when the board is powered over USB-C or VIN, this pin carries the 5 V of the system bus. As an input: you can power the board from a regulated 5 V source. The source and the board supply are combined through Schottky diodes."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-57",
+      "label": "+1V8",
+      "header": "JMISC",
+      "headerPin": 57,
+      "side": "bottom",
+      "x": 318.53,
+      "y": 426,
+      "category": "power",
+      "domain": "power",
+      "functions": ["fn:rail1v8"],
+      "tolerant5V": null,
+      "groups": [],
+      "text": {
+        "sl": "Napajalno omrežje 1,8 V.",
+        "en": "The 1.8 V power rail."
+      },
+      "note": {
+        "sl": "Datasheet smeri tega pina ne navaja enotno: v tabeli pinov (str. 24) piše vhod (IN), v pregledu konektorjev (str. 9) izhod (OUT), na str. 13 pa, da je omrežje 1,8 V na voljo na JMISC. Zato smeri ne navajamo. Nanj ne priklapljaj napajanja.",
+        "en": "The datasheet does not give one direction for this pin: the pin table (p. 24) says input (IN), the header overview (p. 9) says output (OUT), and p. 13 says the 1.8 V rail is available on JMISC. So no direction is shown here. Do not connect a power supply to it."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-58",
+      "label": "GND",
+      "header": "JMISC",
+      "headerPin": 58,
+      "side": "bottom",
+      "x": 318.53,
+      "y": 400,
+      "category": "gnd",
+      "domain": "power",
+      "functions": ["fn:ground"],
+      "tolerant5V": null,
+      "groups": ["GND"],
+      "text": {
+        "sl": "Masa (GND). To je skupna točka 0 V za celotno vezje.",
+        "en": "Ground (GND). The common 0 V point for the whole circuit."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-59",
+      "label": "VCOIN",
+      "header": "JMISC",
+      "headerPin": 59,
+      "side": "bottom",
+      "x": 328.11,
+      "y": 426,
+      "category": "power",
+      "domain": "power",
+      "functions": ["fn:vcoin"],
+      "tolerant5V": null,
+      "groups": [],
+      "supply": {
+        "direction": "in"
+      },
+      "text": {
+        "sl": "Vhod VCOIN. Napaja samo uro realnega časa (RTC) v čipu PM4125.",
+        "en": "The VCOIN input. It powers only the real-time clock (RTC) in the PM4125 chip."
+      },
+      "note": {
+        "sl": "VCOIN ne napaja Linuxa ali mikrokrmilnika (str. 13).",
+        "en": "VCOIN does not power Linux or the microcontroller (p. 13)."
+      },
+      "datasheetPage": 24
+    },
+    {
+      "id": "JMISC-60",
+      "label": "VBAT",
+      "header": "JMISC",
+      "headerPin": 60,
+      "side": "bottom",
+      "x": 328.11,
+      "y": 400,
+      "category": "power",
+      "domain": "power",
+      "net": "PWR_3P8V",
+      "functions": ["fn:vbat"],
+      "tolerant5V": null,
+      "groups": [],
+      "supply": {
+        "direction": "out"
+      },
+      "text": {
+        "sl": "Pin VBAT je povezan z omrežjem PWR_3P8V (3,8 V).",
+        "en": "The VBAT pin is connected to the PWR_3P8V rail (3.8 V)."
+      },
+      "note": {
+        "sl": "Rezerviran je za načrtovanje sistema in prihodnje funkcije (str. 13, 24).",
+        "en": "It is reserved for system design and future features (p. 13, 24)."
+      },
+      "datasheetPage": 24
     }
   ],
   "parts": [
@@ -1768,7 +4435,8 @@
       ],
       "header": "JSPI",
       "related": [],
-      "datasheetPage": 27
+      "datasheetPage": 27,
+      "mirror": true
     },
     {
       "id": "qwiic",
@@ -1841,7 +4509,8 @@
       ],
       "header": "JDIGITAL",
       "related": [],
-      "datasheetPage": 28
+      "datasheetPage": 28,
+      "mirror": true
     },
     {
       "id": "janalog",
@@ -1883,7 +4552,8 @@
       ],
       "header": "JANALOG",
       "related": [],
-      "datasheetPage": 29
+      "datasheetPage": 29,
+      "mirror": true
     },
     {
       "id": "mounting-holes",
@@ -1930,7 +4600,455 @@
         }
       ],
       "related": [],
-      "datasheetPage": 35
+      "datasheetPage": 35,
+      "mirror": true
+    },
+    {
+      "id": "jmedia",
+      "label": {
+        "sl": "B2 JMEDIA",
+        "en": "B2 JMEDIA"
+      },
+      "side": "bottom",
+      "category": "mpu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 45.5,
+          "y": 52,
+          "w": 287.5,
+          "h": 50
+        }
+      ],
+      "text": {
+        "sl": "Konektor B2 JMEDIA s 60 pini za kamero in zaslon. Signali so 1,8 V.",
+        "en": "The B2 JMEDIA header with 60 pins for a camera and a display. The signals are 1.8 V."
+      },
+      "features": [
+        {
+          "sl": "Zaslon: MIPI-DSI s taktom in 4 linijami",
+          "en": "Display: MIPI-DSI with a clock and 4 lanes"
+        },
+        {
+          "sl": "Kamera: vhoda MIPI-CSI CSI0 in CSI1",
+          "en": "Camera: MIPI-CSI inputs CSI0 and CSI1"
+        },
+        {
+          "sl": "Krmilno vodilo kamere CCI (I²C) in takta MCLK0 / MCLK1",
+          "en": "Camera control bus CCI (I²C) and clocks MCLK0 / MCLK1"
+        },
+        {
+          "sl": "Napajanje: VIN 7–24 V (vhod) in +3V3 (izhod)",
+          "en": "Power: VIN 7–24 V (input) and +3V3 (output)"
+        }
+      ],
+      "electrical": {
+        "sl": "Signali 1,8 V iz procesorja QRB2210. Signal MIPI-DSI si deli z izhodom DisplayPort na USB-C: naenkrat deluje samo eden od obeh izhodov.",
+        "en": "1.8 V signals from the QRB2210 processor. The MIPI-DSI signal is shared with the DisplayPort output on USB-C: only one of the two outputs works at a time."
+      },
+      "header": "JMEDIA",
+      "related": ["qrb2210", "anx7625", "usb-c"],
+      "datasheetPage": 25
+    },
+    {
+      "id": "jmisc",
+      "label": {
+        "sl": "B1 JMISC",
+        "en": "B1 JMISC"
+      },
+      "side": "bottom",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 45.5,
+          "y": 388,
+          "w": 287.5,
+          "h": 50
+        }
+      ],
+      "text": {
+        "sl": "Konektor B1 JMISC s 60 pini. Ima mešane signale: 3,3 V iz mikrokrmilnika, 1,8 V iz procesorja in analogni avdio.",
+        "en": "The B1 JMISC header with 60 pins. It mixes signals: 3.3 V from the microcontroller, 1.8 V from the processor and analog audio."
+      },
+      "features": [
+        {
+          "sl": "MCU 3,3 V: PSSI, SDMMC1, TRACE, I²C4, PE7 / PE8, OPAMP1, MCO, CRS_SYNC",
+          "en": "MCU 3.3 V: PSSI, SDMMC1, TRACE, I²C4, PE7 / PE8, OPAMP1, MCO, CRS_SYNC"
+        },
+        {
+          "sl": "Avdio: mikrofon 2, slušalke, linijski izhod, zvočnik slušalke, zaznava slušalk",
+          "en": "Audio: microphone 2, headphones, line out, earpiece, headset detect"
+        },
+        {
+          "sl": "GPIO procesorja 1,8 V",
+          "en": "Processor GPIO 1.8 V"
+        },
+        {
+          "sl": "Napajanje: 3V3, 5V_SYS, 1V8, VCOIN, VBAT",
+          "en": "Power: 3V3, 5V_SYS, 1V8, VCOIN, VBAT"
+        }
+      ],
+      "electrical": {
+        "sl": "Preveri napetost vsakega pina: MCU pini so 3,3 V, MPU pini 1,8 V, avdio pini so analogni.",
+        "en": "Check the voltage of every pin: MCU pins are 3.3 V, MPU pins 1.8 V, audio pins are analog."
+      },
+      "header": "JMISC",
+      "related": ["stm32u585", "qrb2210"],
+      "datasheetPage": 22
+    },
+    {
+      "id": "stm32u585",
+      "label": {
+        "sl": "STM32U585",
+        "en": "STM32U585"
+      },
+      "side": "bottom",
+      "category": "mcu",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 263,
+          "y": 282,
+          "w": 41,
+          "h": 41
+        }
+      ],
+      "text": {
+        "sl": "Mikrokrmilnik (MCU) STM32U585. Skrbi za natančno, hitro krmiljenje in za konektorje 3,3 V.",
+        "en": "The STM32U585 microcontroller (MCU). It handles fast, precise control and the 3.3 V headers."
+      },
+      "features": [
+        {
+          "sl": "Arm Cortex-M33 do 160 MHz",
+          "en": "Arm Cortex-M33 up to 160 MHz"
+        },
+        {
+          "sl": "2 MB Flash, 786 kB SRAM",
+          "en": "2 MB Flash, 786 kB SRAM"
+        },
+        {
+          "sl": "Arduino Core na Zephyr OS",
+          "en": "Arduino Core on Zephyr OS"
+        },
+        {
+          "sl": "ADC, PWM, CAN, LED matrika, časovniki",
+          "en": "ADC, PWM, CAN, LED matrix, timers"
+        },
+        {
+          "sl": "Konektorji 3,3 V: JDIGITAL, JANALOG, JSPI, QWIIC",
+          "en": "3.3 V headers: JDIGITAL, JANALOG, JSPI, QWIIC"
+        }
+      ],
+      "electrical": {
+        "sl": "Logika 3,3 V (VREF+ ≈ 3,3 V). Napaja ga omrežje PWR_3P3V.",
+        "en": "3.3 V logic (VREF+ ≈ 3.3 V). It is powered by the PWR_3P3V rail."
+      },
+      "related": ["qrb2210", "led-matrix", "rgb-led-3", "rgb-led-4", "jdigital", "janalog", "jspi", "qwiic"],
+      "datasheetPage": 16
+    },
+    {
+      "id": "emmc",
+      "label": {
+        "sl": "Pomnilnik eMMC",
+        "en": "eMMC storage"
+      },
+      "side": "bottom",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 146,
+          "y": 288,
+          "w": 87,
+          "h": 82
+        }
+      ],
+      "text": {
+        "sl": "Vgrajen pomnilnik eMMC. Na njem sta operacijski sistem in podatki.",
+        "en": "Built-in eMMC storage. It holds the operating system and data."
+      },
+      "features": [
+        {
+          "sl": "16 GB (ABX00162) ali 32 GB (ABX00173)",
+          "en": "16 GB (ABX00162) or 32 GB (ABX00173)"
+        }
+      ],
+      "related": ["qrb2210"],
+      "datasheetPage": 7
+    },
+    {
+      "id": "crystals",
+      "label": {
+        "sl": "Kristala (XTAL)",
+        "en": "Crystals (XTAL)"
+      },
+      "side": "bottom",
+      "category": "other",
+      "shapes": [
+        {
+          "type": "rect",
+          "x": 257,
+          "y": 349,
+          "w": 18,
+          "h": 21
+        },
+        {
+          "type": "rect",
+          "x": 290,
+          "y": 349,
+          "w": 18,
+          "h": 21
+        }
+      ],
+      "text": {
+        "sl": "Dva kristala ob mikrokrmilniku. Vidita se na fotografiji spodnje strani; datasheet ju posebej ne opisuje.",
+        "en": "Two crystals next to the microcontroller. They are visible in the photo of the bottom side; the datasheet does not describe them separately."
+      },
+      "features": [],
+      "related": ["stm32u585"],
+      "datasheetPage": null
     }
-  ]
+  ],
+  "paths": [
+    {
+      "id": "display-usbc",
+      "category": "mipi-dsi",
+      "stages": [["qrb2210"], ["anx7625"], ["usb-c"]],
+      "label": {
+        "sl": "Zaslon prek USB-C",
+        "en": "Display over USB-C"
+      },
+      "text": {
+        "sl": "Procesor pošlje sliko po MIPI-DSI v čip ANX7625. Ta jo pretvori v DisplayPort in jo pošlje na USB-C.",
+        "en": "The processor sends the picture over MIPI-DSI to the ANX7625 chip. It converts it to DisplayPort and sends it to USB-C."
+      },
+      "note": {
+        "sl": "Isti signal MIPI-DSI je tudi na konektorju JMEDIA. Naenkrat deluje samo en izhod.",
+        "en": "The same MIPI-DSI signal is also on the JMEDIA header. Only one output works at a time."
+      },
+      "page": 30
+    },
+    {
+      "id": "display-jmedia",
+      "category": "mipi-dsi",
+      "stages": [["qrb2210"], ["jmedia"]],
+      "label": {
+        "sl": "Zaslon prek JMEDIA",
+        "en": "Display over JMEDIA"
+      },
+      "text": {
+        "sl": "Procesor pošlje sliko po MIPI-DSI na konektor B2 JMEDIA.",
+        "en": "The processor sends the picture over MIPI-DSI to the B2 JMEDIA header."
+      },
+      "note": {
+        "sl": "Naenkrat deluje samo en izhod: USB-C ali JMEDIA.",
+        "en": "Only one output works at a time: USB-C or JMEDIA."
+      },
+      "page": 30
+    },
+    {
+      "id": "camera",
+      "category": "mipi-csi",
+      "stages": [["jmedia"], ["qrb2210"]],
+      "label": {
+        "sl": "Kamera",
+        "en": "Camera"
+      },
+      "text": {
+        "sl": "Kamera na konektorju B2 JMEDIA pošilja sliko po MIPI-CSI-2 v procesor.",
+        "en": "A camera on the B2 JMEDIA header sends the picture over MIPI-CSI-2 to the processor."
+      },
+      "page": 16
+    },
+    {
+      "id": "wireless",
+      "category": "other",
+      "stages": [["qrb2210"], ["wcbn3536a"]],
+      "label": {
+        "sl": "Wi-Fi in Bluetooth",
+        "en": "Wi-Fi and Bluetooth"
+      },
+      "text": {
+        "sl": "Procesor se z brezžičnim modulom pogovarja po SDIO (Wi-Fi) in UART (Bluetooth).",
+        "en": "The processor talks to the wireless module over SDIO (Wi-Fi) and UART (Bluetooth)."
+      },
+      "page": 8
+    },
+    {
+      "id": "bridge",
+      "category": "digital",
+      "stages": [["qrb2210"], ["stm32u585"]],
+      "label": {
+        "sl": "Bridge: procesor in mikrokrmilnik",
+        "en": "Bridge: processor and microcontroller"
+      },
+      "text": {
+        "sl": "Procesor in mikrokrmilnik si pošiljata sporočila prek Bridge. Bridge je programska povezava (RPC): en čip lahko pokliče funkcijo na drugem.",
+        "en": "The processor and the microcontroller exchange messages through Bridge. Bridge is a software link (RPC): one chip can call a function on the other."
+      },
+      "page": 17
+    },
+    {
+      "id": "mcu-io",
+      "category": "digital",
+      "stages": [["stm32u585"], ["jdigital", "janalog", "jspi", "qwiic"]],
+      "label": {
+        "sl": "Mikrokrmilnik in konektorji 3,3 V",
+        "en": "Microcontroller and 3.3 V headers"
+      },
+      "text": {
+        "sl": "Mikrokrmilnik STM32U585 upravlja konektorje 3,3 V: JDIGITAL, JANALOG, JSPI in QWIIC.",
+        "en": "The STM32U585 microcontroller handles the 3.3 V headers: JDIGITAL, JANALOG, JSPI and QWIIC."
+      },
+      "page": 16
+    },
+    {
+      "id": "leds-mpu",
+      "category": "soc-gpio",
+      "stages": [["qrb2210"], ["rgb-led-1", "rgb-led-2"]],
+      "label": {
+        "sl": "RGB LED 1 in 2 (Linux)",
+        "en": "RGB LED 1 and 2 (Linux)"
+      },
+      "text": {
+        "sl": "Procesor QRB2210 krmili RGB LED 1 in 2.",
+        "en": "The QRB2210 processor drives RGB LED 1 and 2."
+      },
+      "page": 15
+    },
+    {
+      "id": "leds-mcu",
+      "category": "digital",
+      "stages": [["stm32u585"], ["rgb-led-3", "rgb-led-4", "led-matrix"]],
+      "label": {
+        "sl": "RGB LED 3, 4 in LED matrika",
+        "en": "RGB LED 3, 4 and the LED matrix"
+      },
+      "text": {
+        "sl": "Mikrokrmilnik STM32U585 krmili RGB LED 3 in 4 ter LED matriko.",
+        "en": "The STM32U585 microcontroller drives RGB LED 3 and 4 and the LED matrix."
+      },
+      "page": 15
+    },
+    {
+      "id": "power-1v8",
+      "category": "power",
+      "stages": [["usb-c"], ["pm4125"], ["qrb2210", "anx7625", "wcbn3536a"]],
+      "label": {
+        "sl": "Napajanje 1,8 V",
+        "en": "1.8 V power"
+      },
+      "text": {
+        "sl": "USB-C (ali vhod VIN) napaja sistemsko vodilo 5V_SYS. Iz njega čip PM4125 naredi 1,8 V za procesor, ANX7625 in Wi-Fi.",
+        "en": "USB-C (or the VIN input) powers the 5V_SYS system bus. From it the PM4125 chip makes 1.8 V for the processor, the ANX7625 and Wi-Fi."
+      },
+      "note": {
+        "sl": "Omrežje 3,3 V naredi iz 5V_SYS ločen pretvornik (buck), ki ga ilustracija ne kaže.",
+        "en": "The 3.3 V rail is made from 5V_SYS by a separate converter (buck) that the illustration does not show."
+      },
+      "page": 13
+    }
+  ],
+  "specs": {
+    "items": [
+      {
+        "label": {
+          "sl": "Procesor (MPU)",
+          "en": "Processor (MPU)"
+        },
+        "value": {
+          "sl": "Qualcomm Dragonwing QRB2210 · 4 × Arm Cortex-A53, 2,0 GHz",
+          "en": "Qualcomm Dragonwing QRB2210 · 4 × Arm Cortex-A53, 2.0 GHz"
+        },
+        "page": 6
+      },
+      {
+        "label": {
+          "sl": "Mikrokrmilnik (MCU)",
+          "en": "Microcontroller (MCU)"
+        },
+        "value": {
+          "sl": "STM32U585 · Arm Cortex-M33, do 160 MHz",
+          "en": "STM32U585 · Arm Cortex-M33, up to 160 MHz"
+        },
+        "page": 6
+      },
+      {
+        "label": {
+          "sl": "Brezžično",
+          "en": "Wireless"
+        },
+        "value": {
+          "sl": "Wi-Fi 5 (dvopasovni) · Bluetooth 5.1",
+          "en": "Wi-Fi 5 (dual-band) · Bluetooth 5.1"
+        },
+        "page": 7
+      },
+      {
+        "label": {
+          "sl": "USB-C",
+          "en": "USB-C"
+        },
+        "value": {
+          "sl": "USB 3.1 · DisplayPort Alt-Mode",
+          "en": "USB 3.1 · DisplayPort Alt-Mode"
+        },
+        "page": 7
+      },
+      {
+        "label": {
+          "sl": "Napajanje",
+          "en": "Power"
+        },
+        "value": {
+          "sl": "USB-C 5 V / 3 A · VIN 7–24 V · 5V_SYS",
+          "en": "USB-C 5 V / 3 A · VIN 7–24 V · 5V_SYS"
+        },
+        "page": 10
+      },
+      {
+        "label": {
+          "sl": "Logika",
+          "en": "Logic"
+        },
+        "value": {
+          "sl": "MCU 3,3 V · MPU 1,8 V",
+          "en": "MCU 3.3 V · MPU 1.8 V"
+        },
+        "page": 16
+      }
+    ],
+    "variants": [
+      {
+        "sku": "ABX00162",
+        "ram": {
+          "sl": "2 GB",
+          "en": "2 GB"
+        },
+        "storage": {
+          "sl": "16 GB",
+          "en": "16 GB"
+        },
+        "page": 6
+      },
+      {
+        "sku": "ABX00173",
+        "ram": {
+          "sl": "4 GB",
+          "en": "4 GB"
+        },
+        "storage": {
+          "sl": "32 GB",
+          "en": "32 GB"
+        },
+        "page": 6
+      }
+    ],
+    "variantNote": {
+      "sl": "Za Arduino App Lab neposredno na plošči datasheet priporoča različico s 4 GB.",
+      "en": "For Arduino App Lab running directly on the board, the datasheet recommends the 4 GB variant."
+    },
+    "variantNotePage": 31
+  }
 }

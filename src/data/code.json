@@ -1,0 +1,140 @@
+{
+  "$comment": "Izseki iz uradnih primerov Arduino App Lab (dobesedno, z vrsticami). Vir: repozitorij in commit spodaj; licenca MPL-2.0.",
+  "source": {
+    "repo": "https://github.com/arduino/app-bricks-examples",
+    "commit": "e2ee4d892fbaecc855f356cbbd8f7800b588f42d",
+    "license": "MPL-2.0",
+    "copyright": "Arduino s.r.l. and/or its affiliated companies"
+  },
+  "examples": [
+    {
+      "id": "blink-from-python",
+      "name": "Blink LED from Python",
+      "folder": "core-and-foundational/01-led-blink/03-blinking-an-led-from-python",
+      "parts": ["rgb-led-3"],
+      "text": {
+        "sl": "Program v Pythonu (Linux) vsako sekundo pokliče funkcijo v skici (MCU), ta pa prižge ali ugasne LED_BUILTIN. To je rdeča barva RGB LED 3.",
+        "en": "A Python program (Linux) calls a function in the sketch (MCU) every second, which turns LED_BUILTIN on or off. That is the red colour of RGB LED 3."
+      },
+      "blocks": [
+        {
+          "kind": "mcu",
+          "file": "core-and-foundational/01-led-blink/03-blinking-an-led-from-python/sketch/sketch.ino",
+          "start": 12,
+          "end": 25,
+          "code": "void setup() {\n    \n    pinMode(LED_BUILTIN, OUTPUT);                   // Initialize digital pin LED_BUILTIN as an output.\n\n    Bridge.begin();                                 // Is mandatory calling Bridge.begin() to initialize Bridge communication.\n    Bridge.provide(\"set_led_state\", set_led_state); // Provide the \"set_led_state\" function to be called from Python\n}\n\nvoid loop() {\n}\n\nvoid set_led_state(bool state) {\n    digitalWrite(LED_BUILTIN, state ? LOW : HIGH);  // Set the LED state based on the state input parameter\n}"
+        },
+        {
+          "kind": "linux",
+          "file": "core-and-foundational/01-led-blink/03-blinking-an-led-from-python/python/main.py",
+          "start": 13,
+          "end": 20,
+          "code": "def loop():\n    global led_state\n    time.sleep(1)\n    led_state = not led_state\n    Bridge.call(\"set_led_state\", led_state) # Call the \"set_led_state\" function defined in the sketch, passing the current LED state (True or False) to control the LED\n\n# The loop function will be called repeatedly by the App.run() method.\nApp.run(user_loop=loop)"
+        }
+      ]
+    },
+    {
+      "id": "color-your-leds",
+      "name": "Color your LEDs",
+      "folder": "inspirational/platform_unoq/color-your-leds",
+      "parts": ["rgb-led-1", "rgb-led-2", "rgb-led-4"],
+      "text": {
+        "sl": "LED 1 in 2 krmili Linux neposredno, LED 3 in 4 pa mikrokrmilnik prek Bridge. LED-ice svetijo, ko je izhod LOW.",
+        "en": "LEDs 1 and 2 are driven by Linux directly, LEDs 3 and 4 by the microcontroller through Bridge. The LEDs light up when the output is LOW."
+      },
+      "blocks": [
+        {
+          "kind": "mcu",
+          "file": "inspirational/platform_unoq/color-your-leds/sketch/sketch.ino",
+          "start": 14,
+          "end": 19,
+          "code": "// Led 4 is a simple ON/OFF LED for each color channel, HIGH = OFF, LOW = ON\nvoid set_led4_color(bool r, bool g, bool b) {\n  digitalWrite(LED4_R, r ? LOW : HIGH);\n  digitalWrite(LED4_G, g ? LOW : HIGH);\n  digitalWrite(LED4_B, b ? LOW : HIGH);\n}"
+        },
+        {
+          "kind": "linux",
+          "file": "inspirational/platform_unoq/color-your-leds/python/main.py",
+          "start": 21,
+          "end": 29,
+          "code": "        match ledid:\n            case 1:\n                Leds.set_led1_color(rgb_color[\"r\"] != 0, rgb_color[\"g\"] != 0, rgb_color[\"b\"] != 0)\n            case 2:\n                Leds.set_led2_color(rgb_color[\"r\"] != 0, rgb_color[\"g\"] != 0, rgb_color[\"b\"] != 0)\n            case 3:\n                Bridge.call(\"set_led3_color\", rgb_color[\"r\"], rgb_color[\"g\"], rgb_color[\"b\"])\n            case 4:\n                Bridge.call(\"set_led4_color\", rgb_color[\"r\"] != 0, rgb_color[\"g\"] != 0, rgb_color[\"b\"] != 0)"
+        }
+      ]
+    },
+    {
+      "id": "led-matrix-frame",
+      "name": "LED Matrix Frame with MCU",
+      "folder": "core-and-foundational/02-led-matrix/01-led-matrix-frame-mcu",
+      "parts": ["led-matrix"],
+      "text": {
+        "sl": "Skica na LED matriki izmenično pokaže dve sliki (okvirja) po 8 × 13 točk.",
+        "en": "The sketch shows two pictures (frames) of 8 × 13 dots on the LED matrix, one after the other."
+      },
+      "blocks": [
+        {
+          "kind": "mcu",
+          "file": "core-and-foundational/02-led-matrix/01-led-matrix-frame-mcu/sketch/sketch.ino",
+          "start": 41,
+          "end": 52,
+          "code": "void setup() {\n    matrix.begin();\n    matrix.setGrayscaleBits(3);                       // Set the number of bits for brightness levels to 3 (0-7 values)  \n    matrix.clear();\n}\n\nvoid loop() {\n    matrix.draw(frame);                               // Draw the first frame on the display\n    delay(1000);\n    matrix.draw(frame_gradient);                      // Draw the second frame on the display\n    delay(1000);\n}"
+        }
+      ],
+      "more": [
+        {
+          "name": "Air Quality Monitoring",
+          "folder": "inspirational/common/air-quality-monitoring"
+        }
+      ]
+    },
+    {
+      "id": "home-climate",
+      "name": "Home Climate Monitoring",
+      "folder": "inspirational/common/home-climate-monitoring-and-storage",
+      "parts": ["qwiic"],
+      "text": {
+        "sl": "Modul Modulino Thermo na priključku QWIIC meri temperaturo in vlago. Skica pošlje meritve programu v Pythonu, ta pa jih shrani.",
+        "en": "A Modulino Thermo module on the QWIIC connector measures temperature and humidity. The sketch sends the readings to the Python program, which stores them."
+      },
+      "blocks": [
+        {
+          "kind": "mcu",
+          "file": "inspirational/common/home-climate-monitoring-and-storage/sketch/sketch.ino",
+          "start": 23,
+          "end": 37,
+          "code": "void loop() {\n  unsigned long currentMillis = millis(); // Get the current time\n  if (currentMillis - previousMillis >= interval) {\n    // Save the last time you updated the values\n    previousMillis = currentMillis;\n\n    // Read temperature in Celsius from the sensor\n    float celsius = thermo.getTemperature();\n\n    // Read humidity percentage from the sensor\n    float humidity = thermo.getHumidity();\n\n    Bridge.notify(\"record_sensor_samples\", celsius, humidity);\n  }\n}"
+        },
+        {
+          "kind": "linux",
+          "file": "inspirational/common/home-climate-monitoring-and-storage/python/main.py",
+          "start": 20,
+          "end": 31,
+          "code": "def record_sensor_samples(celsius: float, humidity: float):\n    \"\"\"Callback invoked by the board sketch via Bridge.notify to send sensor samples.\n    Stores temperature and humidity samples in the time-series DB and forwards them to the Web UI.\n    \"\"\"\n    if celsius is None or humidity is None:\n        print(\"Received invalid sensor samples: celsius=%s, humidity=%s\" % (celsius, humidity))\n        return\n\n    ts = int(datetime.datetime.now().timestamp() * 1000)\n    # Write samples to time-series DB\n    db.write_sample(\"temperature\", float(celsius), ts)\n    db.write_sample(\"humidity\", float(humidity), ts)"
+        }
+      ]
+    },
+    {
+      "id": "bridge-call",
+      "name": "Call a sketch function from Python",
+      "folder": "core-and-foundational/03-bridge-basics/01-call-sketch-function-from-python",
+      "parts": ["stm32u585", "qrb2210"],
+      "text": {
+        "sl": "Skica (MCU) ponudi funkcijo say_hello, program v Pythonu (Linux) jo pokliče prek Bridge.",
+        "en": "The sketch (MCU) offers the function say_hello, and the Python program (Linux) calls it through Bridge."
+      },
+      "blocks": [
+        {
+          "kind": "mcu",
+          "file": "core-and-foundational/03-bridge-basics/01-call-sketch-function-from-python/sketch/sketch.ino",
+          "start": 7,
+          "end": 18,
+          "code": "// Function exposed to Python: logs a greeting to the Monitor\nvoid say_hello(String name) {\n    Monitor.print(\"Hello from \");\n    Monitor.println(name);\n}\n\nvoid setup() {\n    Monitor.begin(115200);\n\n    Bridge.begin(); // To use the Bridge we need to initialize it\n    Bridge.provide(\"say_hello\", say_hello); // Expose the function to Python\n}"
+        },
+        {
+          "kind": "linux",
+          "file": "core-and-foundational/03-bridge-basics/01-call-sketch-function-from-python/python/main.py",
+          "start": 5,
+          "end": 13,
+          "code": "from arduino.app_utils import *\nimport time\n\ndef loop():\n    time.sleep(1)\n\n    Bridge.call(\"say_hello\", \"Python\")  # Invoke the sketch function \"say_hello\" registered via Bridge.provide\n\nApp.run(user_loop=loop)"
+        }
+      ]
+    }
+  ]
+}

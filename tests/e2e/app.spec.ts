@@ -73,9 +73,11 @@ test('legend lists all ten categories from the handover palette', async ({ page 
 
 test('features of later phases are visibly disabled', async ({ page }) => {
   await open(page);
-  await expect(page.getByRole('button', { name: 'Spodnja stran' })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Izvozi' })).toBeDisabled();
-  await expect(page.getByRole('searchbox', { name: 'Iskanje pinov in funkcij' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Spodnja stran' })).toBeEnabled();
+  await expect(page.getByTestId('export')).toBeEnabled();
+  await expect(page.getByTestId('search')).toBeEnabled();
+  await expect(page.getByTestId('view-compare')).toBeDisabled();
+  await expect(page.getByTestId('view-learn')).toBeDisabled();
 });
 
 test('language buttons are reachable with the keyboard', async ({ page }) => {

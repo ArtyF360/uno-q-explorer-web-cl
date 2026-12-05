@@ -1,12 +1,10 @@
 <script lang="ts">
   import { i18n, t } from '../../i18n/index.svelte';
   import { partCategoryColor, partsOn } from '../../lib/board';
-  import type { Side } from '../../lib/types';
   import { focusPartOnBoard, same, select, ui } from '../../lib/ui.svelte';
 
-  /** Seznam delov: klik izbere del, ga približa in označi na plošči. */
-  let { side = 'top' }: { side?: Side } = $props();
-  const parts = $derived(partsOn(side));
+  /** Seznam delov prikazane strani: klik izbere del, ga približa in označi na plošči. */
+  const parts = $derived(partsOn(ui.side));
 
   function choose(id: string) {
     select({ kind: 'part', id });
@@ -15,7 +13,11 @@
 </script>
 
 <p class="hint">{t('parts.hint')}</p>
-<ul class="list" aria-label={t('parts.listLabel')} data-testid="part-list">
+<ul
+  class="list"
+  aria-label={t(ui.side === 'top' ? 'parts.listTop' : 'parts.listBottom')}
+  data-testid="part-list"
+>
   {#each parts as part (part.id)}
     {@const sel = { kind: 'part', id: part.id } as const}
     <li>

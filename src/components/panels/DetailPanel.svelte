@@ -7,17 +7,19 @@
     partCategoryColor,
     pinById,
     pinCategoryColor,
+    pathsWithPart,
     pinsInGroup,
     pinsOfHeader,
   } from '../../lib/board';
+  import { code, exampleFor, sourceUrl } from '../../lib/code';
   import type { Part, Pin, Supply } from '../../lib/types';
   import { focusPartOnBoard, select, ui } from '../../lib/ui.svelte';
 
   /**
-   * Kartica izbranega pina ali dela z zavihki Funkcije · Električno · Povezano.
-   * Zavihek Koda pride v fazi 3; zavihek brez podatkov se ne prikaže (nič izmišljenega).
+   * Kartica izbranega pina ali dela z zavihki Funkcije · Električno · Koda · Povezano.
+   * Zavihek brez podatkov se ne prikaže (nič izmišljenega); Koda samo pri delih z uradnim primerom App Lab.
    */
-  type TabId = 'functions' | 'electrical' | 'related';
+  type TabId = 'functions' | 'electrical' | 'code' | 'related';
 
   const pin = $derived(ui.selected?.kind === 'pin' ? pinById.get(ui.selected.id) : undefined);
   const part = $derived(ui.selected?.kind === 'part' ? partById.get(ui.selected.id) : undefined);
@@ -29,8 +31,15 @@
     const tabs: TabId[] = [];
     if (p.features.length) tabs.push('functions');
     if (p.electrical) tabs.push('electrical');
-    if (p.header || p.related.length) tabs.push('related');
+    if (exampleFor(p.id)) tabs.push('code');
+    if (p.header || p.related.length || pathsWithPart(p.id).length) tabs.push('related');
     return tabs;
+  }
+  const example = $derived(part ? exampleFor(part.id) : undefined);
+  const partPaths = $derived(part ? pathsWithPart(part.id) : []);
+  function showPath(id: string) {
+    ui.paths = true;
+    ui.path = id;
   }
   const tabs = $derived(pin ? PIN_TABS : part ? partTabs(part) : []);
 
@@ -51,8 +60,8 @@
   }
 
   const num = (n: number) => n.toLocaleString(i18n.lang === 'sl' ? 'sl-SI' : 'en-GB');
-  /** Signalni pin = logični pin MCU ali MPU (ne napajanje, masa ali referenca). */
-  const isSignal = (p: Pin) => p.domain === 'mcu' || p.domain === 'mpu';
+  /** Signalni pin = logični pin MCU ali MPU ali analogni avdio pin (ne napajanje, masa ali referenca). */
+  const isSignal = (p: Pin) => p.domain === 'mcu' || p.domain === 'mpu' || p.category === 'audio';
   function inputText(i: NonNullable<Supply['input']>): string {
     if (i.voltageMin !== undefined && i.voltageMax !== undefined)
       return t('supply.inputRange', { min: num(i.voltageMin), max: num(i.voltageMax), page: i.page });
@@ -116,6 +125,11 @@
         <p class="warn unknown" role="note" data-testid="warn-5v-unknown">
           <strong>⚠ {t('voltage.warning')}:</strong>
           {t('voltage.unknown')}
+        </p>
+      {:else if pin.tolerant5V === null && pin.category === 'audio'}
+        <p class="warn unknown" role="note" data-testid="warn-5v-unknown">
+          <strong>⚠ {t('voltage.warning')}:</strong>
+          {t('voltage.unknownShort')}
         </p>
       {/if}
       {#if pin.domain === 'mpu'}
@@ -225,6 +239,46 @@
             {:else if part?.electrical}
               <p class="note">{part.electrical[i18n.lang]}</p>
             {/if}
+          {:else if tab === 'code' && example}
+            <div class="code" data-testid="code-example">
+              <p class="ex-name">
+                <a href={sourceUrl(example.folder)} target="_blank" rel="noopener noreferrer">
+                  {example.name} ↗
+                </a>
+              </p>
+              <p class="ex-text">{example.text[i18n.lang]}</p>
+              {#each example.blocks as block (block.file)}
+                <h4 class="sect">{t(`code.${block.kind}`)}</h4>
+                <!-- Drsno območje mora biti dosegljivo s tipkovnico (axe: scrollable-region-focusable). -->
+                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+                <pre class="snippet" role="region" tabindex="0" aria-label={t(`code.${block.kind}`)}><code
+                    >{block.code}</code
+                  ></pre>
+                <a
+                  class="lines"
+                  href={sourceUrl(block.file, block)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('code.lines', {
+                    file: block.file.split('/').slice(-2).join('/'),
+                    start: block.start,
+                    end: block.end,
+                  })} ↗
+                </a>
+              {/each}
+              {#if example.more}
+                {#each example.more as m (m.folder)}
+                  <p class="ex-more">
+                    {t('code.more')}
+                    <a href={sourceUrl(m.folder)} target="_blank" rel="noopener noreferrer">{m.name} ↗</a>
+                  </p>
+                {/each}
+              {/if}
+              <p class="license">
+                {t('code.license', { copyright: code.source.copyright, license: code.source.license })}
+              </p>
+            </div>
           {:else if tab === 'related'}
             {#if pin}
               {#if pin.groups.length}
@@ -281,6 +335,22 @@
                       onclick={() => choosePin(hp.id)}
                     >
                       {hp.headerPin} · {hp.label}
+                    </button>
+                  {/each}
+                </div>
+              {/if}
+              {#if partPaths.length}
+                <h4 class="sect">{t('details.paths')}</h4>
+                <div class="chips" data-testid="part-paths">
+                  {#each partPaths as p (p.id)}
+                    <button
+                      type="button"
+                      class="chip pin-chip"
+                      style:--cat={pinCategoryColor(p.category)}
+                      aria-pressed={ui.paths && ui.path === p.id}
+                      onclick={() => showPath(p.id)}
+                    >
+                      {p.label[i18n.lang]}
                     </button>
                   {/each}
                 </div>
@@ -496,6 +566,47 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-heading);
+  }
+  .code {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .ex-name,
+  .ex-text,
+  .ex-more,
+  .license {
+    margin: 0;
+  }
+  .ex-name a {
+    font-weight: 800;
+    color: var(--focus);
+  }
+  .snippet {
+    margin: 0;
+    padding: 0.375rem 0.5rem;
+    max-height: 11rem;
+    overflow: auto;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    background: #f2f6fa;
+    box-shadow:
+      inset 0 0 0 1px #c9d6e1,
+      inset 3px 0 0 var(--focus);
+  }
+  .snippet code {
+    font-size: inherit;
+    white-space: pre;
+  }
+  .lines {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--focus);
+  }
+  .license {
+    margin-top: 0.25rem;
+    font-size: 0.6875rem;
+    color: var(--text-muted);
   }
   .sect:first-child {
     margin-top: 0;

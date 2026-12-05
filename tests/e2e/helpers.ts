@@ -6,9 +6,10 @@ export async function openApp(page: Page, path = './') {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.getByTestId('board-top')).toBeVisible();
-  await page.waitForFunction(
-    () => (document.querySelector('[data-testid=board-top]') as HTMLImageElement).complete,
+  const board = page.locator('[data-testid=board-top], [data-testid=board-bottom]');
+  await expect(board).toBeVisible();
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll<HTMLImageElement>('img.board')].every((i) => i.complete),
   );
   return errors;
 }
@@ -17,7 +18,9 @@ export async function openApp(page: Page, path = './') {
 export async function expectedScreen(page: Page, x: number, y: number) {
   return page.evaluate(
     ([ux, uy]) => {
-      const r = document.querySelector('[data-testid=board-top]')!.getBoundingClientRect();
+      const r = document
+        .querySelector('[data-testid=board-top], [data-testid=board-bottom]')!
+        .getBoundingClientRect();
       const k = Math.min(r.width / 421, r.height / 528);
       const ox = r.left + (r.width - 421 * k) / 2;
       const oy = r.top + (r.height - 528 * k) / 2;

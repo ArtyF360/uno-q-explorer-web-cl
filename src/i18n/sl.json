@@ -13,7 +13,18 @@
   },
   "search": {
     "label": "Iskanje pinov in funkcij",
-    "placeholder": "Išči: SPI, A0, PWM …"
+    "placeholder": "Išči: SPI, A0, PWM …",
+    "results": "Zadetki iskanja",
+    "none": "Ni zadetkov.",
+    "more": "… in še {n}. Natančneje opiši iskanje.",
+    "top": "zgoraj",
+    "bottom": "spodaj",
+    "count": {
+      "one": "{n} zadetek",
+      "two": "{n} zadetka",
+      "few": "{n} zadetki",
+      "other": "{n} zadetkov"
+    }
   },
   "lang": {
     "label": "Jezik strani",
@@ -23,28 +34,34 @@
     "enName": "angleščina"
   },
   "export": {
-    "label": "Izvozi"
+    "label": "Izvozi",
+    "menu": "Možnosti izvoza",
+    "png": "Slika PNG",
+    "pdf": "PDF (natisni)"
   },
   "filters": {
     "title": "Filtri",
-    "hint": "Izklopljena kategorija bo posivila svoje pine na plošči."
+    "hint": "Izklopljena kategorija bo posivila svoje pine na plošči.",
+    "all": "Pokaži vse"
   },
   "parts": {
     "title": "Komponente",
-    "empty": "Tukaj bo seznam delov plošče. Klik na del ga bo približal na plošči.",
     "hint": "Klikni del, da ga približaš na plošči.",
-    "listLabel": "Deli zgornje strani"
+    "listTop": "Deli zgornje strani",
+    "listBottom": "Deli spodnje strani"
   },
   "board": {
     "title": "Interaktivna plošča",
     "altTop": "Ilustracija plošče Arduino UNO Q od zgoraj. USB-C in gumb POWER sta zgoraj, header JANALOG levo, JDIGITAL desno, LED matrika levo spodaj.",
     "altBottom": "Ilustracija spodnje strani plošče Arduino UNO Q. Konektor B2 JMEDIA je zgoraj, B1 JMISC spodaj.",
-    "pins": "Pini zgornje strani",
-    "parts": "Deli zgornje strani",
     "keys": "Na plošči: puščice premikajo med pini ali deli, Enter izbere, Esc počisti izbiro. Kolešček miške ali gumba + in − povečata, plošča se premika z vlečenjem.",
     "pinLabel": "{label} – {category}, {header} pin {n}",
     "partLabel": "{label} – {category}",
-    "zoomLevel": "Povečava {value} ×"
+    "zoomLevel": "Povečava {value} ×",
+    "pinsTop": "Pini zgornje strani",
+    "pinsBottom": "Pini spodnje strani",
+    "partsTop": "Deli zgornje strani",
+    "partsBottom": "Deli spodnje strani"
   },
   "toolbar": {
     "label": "Orodja plošče",
@@ -52,7 +69,9 @@
     "labels": "Oznake pinov",
     "paths": "Signalne poti",
     "zoomIn": "Povečaj",
-    "zoomOut": "Pomanjšaj"
+    "zoomOut": "Pomanjšaj",
+    "flipToBottom": "Obrni ploščo in pokaži spodnjo stran",
+    "flipToTop": "Obrni ploščo in pokaži zgornjo stran"
   },
   "details": {
     "title": "Podrobnosti",
@@ -83,7 +102,8 @@
     "noPosition": "Lega tega pina na plošči v datasheetu ni označena.",
     "features": "Kaj zna",
     "reference": "Referenčna kopija PDF (rev. {rev})",
-    "referenceAria": "Odpri nespremenljivo referenčno kopijo datasheeta, revizija {rev}, na GitHubu (novo okno); podatek je na strani {page}"
+    "referenceAria": "Odpri nespremenljivo referenčno kopijo datasheeta, revizija {rev}, na GitHubu (novo okno); podatek je na strani {page}",
+    "paths": "Signalne poti"
   },
   "legend": {
     "title": "Legenda",
@@ -92,7 +112,11 @@
   },
   "specs": {
     "title": "Hitre specifikacije",
-    "empty": "Tukaj bodo glavni podatki o plošči in primerjava različic 2 GB / 16 GB in 4 GB / 32 GB."
+    "variants": "Različici",
+    "sku": "SKU",
+    "ram": "RAM",
+    "storage": "eMMC",
+    "page": "str. {page}"
   },
   "common": {
     "comingSoon": "Na voljo v fazi {phase}"
@@ -172,13 +196,16 @@
     "consoleTx": "Konzola UART TX (SE4)",
     "consoleRx": "Konzola UART RX (SE4)",
     "pmicReset": "Ponastavitev PM4125",
-    "vbusDisable": "Izklop napajanja VBUS"
+    "vbusDisable": "Izklop napajanja VBUS",
+    "rail1v8": "Omrežje 1,8 V",
+    "vcoin": "Napajanje ure RTC (VCOIN)",
+    "vbat": "VBAT (rezervirano)"
   },
   "groups": {
     "SPI2": "SPI2 – vodilo SPI. Plošča in naprava si izmenjujeta podatke po ločenih žicah za takt, pošiljanje in sprejem.",
     "I2C2": "I²C2 – vodilo I²C. Po dveh žicah (SDA in SCL) se plošča pogovarja z napravami.",
     "I2C3": "I²C3 – vodilo I²C. Po dveh žicah (SDA in SCL) se plošča pogovarja z napravami.",
-    "I2C4": "I²C4 – vodilo I²C na priključku QWIIC.",
+    "I2C4": "I²C4 – vodilo I²C. Po dveh žicah (SDA in SCL) se plošča pogovarja z napravami. Datasheet ga navaja na priključku QWIIC in na konektorju JMISC.",
     "USART1": "USART1 – serijska povezava UART. TX pošilja, RX sprejema.",
     "FDCAN1": "FDCAN1 – vodilo CAN za sporočila med napravami. TX pošilja, RX sprejema.",
     "PWM": "PWM – pin zelo hitro vklaplja in izklaplja izhod. Tako lahko na primer zatemniš lučko.",
@@ -189,7 +216,23 @@
     "5V_SYS": "5V_SYS – omrežje 5 V na plošči.",
     "PWR_3P3V": "PWR_3P3V – omrežje 3,3 V na plošči.",
     "MCU_NRST": "MCU_NRST – ponastavitev mikrokrmilnika.",
-    "GND": "GND – masa, skupna točka 0 V."
+    "GND": "GND – masa, skupna točka 0 V.",
+    "VIN": "VIN – vhod napajanja 7–24 V (na JANALOG in JMEDIA).",
+    "PSSI": "PSSI – vzporedni vmesnik mikrokrmilnika: več podatkovnih bitov hkrati, s taktom in krmilnimi signali.",
+    "SDMMC1": "SDMMC1 – vmesnik SD/MMC mikrokrmilnika.",
+    "TRACE": "TRACE – sledenje programu v mikrokrmilniku (takt in podatki).",
+    "OPAMP1": "OPAMP1 – ojačevalnik v mikrokrmilniku z dvema vhodoma in izhodom.",
+    "EAR": "EAR – avdio izhod za zvočnik slušalke (earpiece).",
+    "MIC2": "MIC2 – vhod za mikrofon 2 in njegova napetost (bias).",
+    "LINEOUT": "LINEOUT – linijski avdio izhod.",
+    "HPH": "HPH – izhod za slušalke (levo, desno, referenca) in zaznava slušalk.",
+    "SE0": "SE0 – GPIO procesorja, ki jih datasheet označi s SE0 (1,8 V).",
+    "DSI0": "DSI0 – zaslonska povezava MIPI-DSI: takt in 4 podatkovne linije, vsaka po paru žic.",
+    "CSI0": "CSI0 – kamerni vhod MIPI-CSI: takt in 4 podatkovne linije.",
+    "CSI1": "CSI1 – drugi kamerni vhod MIPI-CSI: takt in 4 podatkovne linije.",
+    "CCI0": "CCI0 – krmilno vodilo kamere (vrsta I²C).",
+    "CCI1": "CCI1 – drugo krmilno vodilo kamere (vrsta I²C).",
+    "CAM_MCLK": "CAM_MCLK – glavna takta za kameri (MCLK0, MCLK1)."
   },
   "supply": {
     "direction": "Smer",
@@ -205,5 +248,20 @@
     "inputVoltage": "{v} V (str. {page})",
     "output": "{v} V (str. {page})",
     "noOutputCurrent": "Največjega izhodnega toka datasheet ne navaja."
+  },
+  "paths": {
+    "title": "Signalne poti",
+    "choose": "Izberi signalno pot",
+    "hint": "Izberi pot. Prikazane so samo poti, ki jih opiše datasheet.",
+    "onTop": "zgoraj",
+    "onBottom": "spodaj",
+    "page": "Datasheet, stran {page}"
+  },
+  "code": {
+    "mcu": "Mikrokrmilnik (skica Arduino)",
+    "linux": "Linux (Python)",
+    "lines": "{file}, vrstice {start}–{end}",
+    "more": "Še en primer:",
+    "license": "Izsek iz uradnih primerov Arduino App Lab · © {copyright} · licenca {license}"
   }
 }

@@ -13,7 +13,18 @@
   },
   "search": {
     "label": "Search pins and functions",
-    "placeholder": "Search: SPI, A0, PWM …"
+    "placeholder": "Search: SPI, A0, PWM …",
+    "results": "Search results",
+    "none": "No results.",
+    "more": "… and {n} more. Make the search more specific.",
+    "top": "top",
+    "bottom": "bottom",
+    "count": {
+      "one": "{n} result",
+      "two": "{n} results",
+      "few": "{n} results",
+      "other": "{n} results"
+    }
   },
   "lang": {
     "label": "Page language",
@@ -23,28 +34,34 @@
     "enName": "English"
   },
   "export": {
-    "label": "Export"
+    "label": "Export",
+    "menu": "Export options",
+    "png": "PNG image",
+    "pdf": "PDF (print)"
   },
   "filters": {
     "title": "Filters",
-    "hint": "A category you switch off will grey out its pins on the board."
+    "hint": "A category you switch off will grey out its pins on the board.",
+    "all": "Show all"
   },
   "parts": {
     "title": "Components",
-    "empty": "The list of board parts will be here. Clicking a part will zoom to it on the board.",
     "hint": "Click a part to zoom to it on the board.",
-    "listLabel": "Parts on the top side"
+    "listTop": "Parts on the top side",
+    "listBottom": "Parts on the bottom side"
   },
   "board": {
     "title": "Interactive board",
     "altTop": "Illustration of the Arduino UNO Q board from the top. USB-C and the POWER button are at the top, the JANALOG header on the left, JDIGITAL on the right, the LED matrix at the bottom left.",
     "altBottom": "Illustration of the bottom side of the Arduino UNO Q board. Connector B2 JMEDIA is at the top, B1 JMISC at the bottom.",
-    "pins": "Pins on the top side",
-    "parts": "Parts on the top side",
     "keys": "On the board: arrow keys move between pins or parts, Enter selects, Esc clears the selection. The mouse wheel or the + and − buttons zoom, drag to move the board.",
     "pinLabel": "{label} – {category}, {header} pin {n}",
     "partLabel": "{label} – {category}",
-    "zoomLevel": "Zoom {value} ×"
+    "zoomLevel": "Zoom {value} ×",
+    "pinsTop": "Pins on the top side",
+    "pinsBottom": "Pins on the bottom side",
+    "partsTop": "Parts on the top side",
+    "partsBottom": "Parts on the bottom side"
   },
   "toolbar": {
     "label": "Board tools",
@@ -52,7 +69,9 @@
     "labels": "Pin labels",
     "paths": "Signal paths",
     "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out"
+    "zoomOut": "Zoom out",
+    "flipToBottom": "Flip the board to show the bottom side",
+    "flipToTop": "Flip the board to show the top side"
   },
   "details": {
     "title": "Details",
@@ -83,7 +102,8 @@
     "noPosition": "The datasheet does not mark where this pin sits on the board.",
     "features": "What it does",
     "reference": "Reference copy PDF (rev. {rev})",
-    "referenceAria": "Open the immutable reference copy of the datasheet, revision {rev}, on GitHub (new window); the information is on page {page}"
+    "referenceAria": "Open the immutable reference copy of the datasheet, revision {rev}, on GitHub (new window); the information is on page {page}",
+    "paths": "Signal paths"
   },
   "legend": {
     "title": "Legend",
@@ -92,7 +112,11 @@
   },
   "specs": {
     "title": "Quick specs",
-    "empty": "The main facts about the board and a comparison of the 2 GB / 16 GB and 4 GB / 32 GB versions will be here."
+    "variants": "Versions",
+    "sku": "SKU",
+    "ram": "RAM",
+    "storage": "eMMC",
+    "page": "p. {page}"
   },
   "common": {
     "comingSoon": "Available in phase {phase}"
@@ -172,13 +196,16 @@
     "consoleTx": "Console UART TX (SE4)",
     "consoleRx": "Console UART RX (SE4)",
     "pmicReset": "PM4125 reset",
-    "vbusDisable": "VBUS power disable"
+    "vbusDisable": "VBUS power disable",
+    "rail1v8": "1.8 V rail",
+    "vcoin": "RTC clock supply (VCOIN)",
+    "vbat": "VBAT (reserved)"
   },
   "groups": {
     "SPI2": "SPI2 – an SPI bus. The board and a device exchange data over separate wires for clock, sending and receiving.",
     "I2C2": "I²C2 – an I²C bus. Over two wires (SDA and SCL) the board talks to devices.",
     "I2C3": "I²C3 – an I²C bus. Over two wires (SDA and SCL) the board talks to devices.",
-    "I2C4": "I²C4 – the I²C bus on the QWIIC connector.",
+    "I2C4": "I²C4 – an I²C bus. Over two wires (SDA and SCL) the board talks to devices. The datasheet lists it on the QWIIC connector and on the JMISC header.",
     "USART1": "USART1 – a UART serial link. TX sends, RX receives.",
     "FDCAN1": "FDCAN1 – a CAN bus for messages between devices. TX sends, RX receives.",
     "PWM": "PWM – the pin switches its output on and off very fast. This way you can, for example, dim a light.",
@@ -189,7 +216,23 @@
     "5V_SYS": "5V_SYS – the board's 5 V net.",
     "PWR_3P3V": "PWR_3P3V – the board's 3.3 V net.",
     "MCU_NRST": "MCU_NRST – the microcontroller reset.",
-    "GND": "GND – ground, the common 0 V point."
+    "GND": "GND – ground, the common 0 V point.",
+    "VIN": "VIN – the 7–24 V power input (on JANALOG and JMEDIA).",
+    "PSSI": "PSSI – the microcontroller's parallel interface: several data bits at once, with a clock and control signals.",
+    "SDMMC1": "SDMMC1 – the microcontroller's SD/MMC interface.",
+    "TRACE": "TRACE – tracing the program in the microcontroller (clock and data).",
+    "OPAMP1": "OPAMP1 – an amplifier inside the microcontroller with two inputs and an output.",
+    "EAR": "EAR – audio output for an earpiece speaker.",
+    "MIC2": "MIC2 – the input for microphone 2 and its bias voltage.",
+    "LINEOUT": "LINEOUT – the line-level audio output.",
+    "HPH": "HPH – the headphone output (left, right, reference) and headset detect.",
+    "SE0": "SE0 – processor GPIOs that the datasheet marks with SE0 (1.8 V).",
+    "DSI0": "DSI0 – the MIPI-DSI display link: a clock and 4 data lanes, each on a pair of wires.",
+    "CSI0": "CSI0 – a MIPI-CSI camera input: a clock and 4 data lanes.",
+    "CSI1": "CSI1 – the second MIPI-CSI camera input: a clock and 4 data lanes.",
+    "CCI0": "CCI0 – a camera control bus (a type of I²C).",
+    "CCI1": "CCI1 – the second camera control bus (a type of I²C).",
+    "CAM_MCLK": "CAM_MCLK – the master clocks for the cameras (MCLK0, MCLK1)."
   },
   "supply": {
     "direction": "Direction",
@@ -205,5 +248,20 @@
     "inputVoltage": "{v} V (p. {page})",
     "output": "{v} V (p. {page})",
     "noOutputCurrent": "The datasheet does not state a maximum output current."
+  },
+  "paths": {
+    "title": "Signal paths",
+    "choose": "Choose a signal path",
+    "hint": "Choose a path. Only paths described in the datasheet are shown.",
+    "onTop": "on top",
+    "onBottom": "on the bottom",
+    "page": "Datasheet, page {page}"
+  },
+  "code": {
+    "mcu": "Microcontroller (Arduino sketch)",
+    "linux": "Linux (Python)",
+    "lines": "{file}, lines {start}–{end}",
+    "more": "Another example:",
+    "license": "Excerpt from the official Arduino App Lab examples · © {copyright} · licence {license}"
   }
 }

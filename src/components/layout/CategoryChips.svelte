@@ -1,19 +1,32 @@
 <script lang="ts">
   import categories from '../../data/categories.json';
   import { t } from '../../i18n/index.svelte';
+  import { ui } from '../../lib/ui.svelte';
 
   /**
-   * Barvni gumbi kategorij. V fazi 0 samo prikaz (onemogočeni); delovanje pride v fazi 2.
+   * Barvni gumbi kategorij (filtri) ali legenda. Izklopljena kategorija posivi svoje pine na plošči.
    * Besedilo je temno na svetlem ozadju, barva kategorije je v kvadratku: tako je kontrast vedno ≥ 4,5 : 1.
    */
   let { mode }: { mode: 'filters' | 'legend' } = $props();
+
+  function toggle(id: string) {
+    ui.hidden = ui.hidden.includes(id) ? ui.hidden.filter((c) => c !== id) : [...ui.hidden, id];
+  }
 </script>
 
 <ul class="chips" class:legend={mode === 'legend'}>
   {#each categories.pinCategories as cat (cat.id)}
     <li class="chip-item">
       {#if mode === 'filters'}
-        <button type="button" class="chip chip-cut-s" style:--chip={cat.color} disabled aria-pressed="true">
+        <button
+          type="button"
+          class="chip chip-cut-s"
+          style:--chip={cat.color}
+          aria-pressed={!ui.hidden.includes(cat.id)}
+          title={t(`categories.${cat.id}.name`)}
+          data-category={cat.id}
+          onclick={() => toggle(cat.id)}
+        >
           <span class="swatch" aria-hidden="true"></span>
           {t(`categories.${cat.id}.short`)}
         </button>
@@ -25,6 +38,18 @@
       {/if}
     </li>
   {/each}
+  {#if mode === 'filters' && ui.hidden.length}
+    <li class="chip-item">
+      <button
+        type="button"
+        class="chip reset chip-cut-s"
+        data-testid="filters-reset"
+        onclick={() => (ui.hidden = [])}
+      >
+        {t('filters.all')}
+      </button>
+    </li>
+  {/if}
 </ul>
 
 <style>
@@ -54,8 +79,22 @@
       inset 0 0 0 1px #b4c5d3,
       inset 0 -3px 0 var(--chip);
   }
-  .chip:disabled {
-    cursor: not-allowed;
+  .chip {
+    cursor: pointer;
+  }
+  .chip[aria-pressed='false'] {
+    color: var(--text-muted);
+    background: #e9eef2;
+    box-shadow:
+      inset 0 0 0 1px #c9d4dd,
+      inset 0 -3px 0 #b8c3cc;
+    text-decoration: line-through;
+  }
+  .chip[aria-pressed='false'] .swatch {
+    background: #b8c3cc;
+  }
+  .chip.reset {
+    box-shadow: inset 0 0 0 1px var(--focus);
   }
   /* Izmenične vrstice s 3 px črto v barvi kategorije (kot .zb s plakatov). */
   .legend-row {

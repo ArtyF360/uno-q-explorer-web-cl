@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import boardTopUrl from '../../assets/board/board-top.svg?url';
+  import boardBottomUrl from '../../assets/board/board-bottom.svg?url';
   import { i18n, t } from '../../i18n/index.svelte';
-  import { partBox, partById } from '../../lib/board';
+  import { partBox, partsOn, placedPins } from '../../lib/board';
   import {
     boxToPx,
     ensureVisible,
@@ -15,9 +17,10 @@
     zoomToBox,
     type View,
   } from '../../lib/geometry';
-  import type { Selection } from '../../lib/types';
+  import type { Selection, Side } from '../../lib/types';
   import { registerStage, select, ui } from '../../lib/ui.svelte';
   import Hotspots from './Hotspots.svelte';
+  import PathBand from './PathBand.svelte';
   import Tooltip from './Tooltip.svelte';
 
   /**
@@ -51,15 +54,61 @@
   }
 
   function focusPart(id: string) {
-    const part = partById.get(id);
+    const part = partsOn(ui.side).find((p) => p.id === id);
     if (!part || !W || !H) return;
     setView(zoomToBox(boxToPx(fit(W, H), partBox(part)), W, H), true);
   }
 
+  // Obrat plošče: med animacijo sta vidni obe strani (3D kartica), plast Hotspots je skrita in neaktivna.
+  // Po animaciji ostane samo slika prikazane strani brez transforma, zato se plast pokriva natančno.
+  const FLIP_MS = 700;
+  let flipping = $state<null | Side>(null);
+  let flipTimer: ReturnType<typeof setTimeout> | undefined;
+  function flipTo(side: Side) {
+    if (side === ui.side) return;
+    ui.hovered = null;
+    ui.side = side;
+    clearTimeout(flipTimer);
+    if (reduceMotion) {
+      flipping = null;
+      return;
+    }
+    flipping = side;
+    flipTimer = setTimeout(() => (flipping = null), FLIP_MS);
+  }
+  /** Gumb in zavihka v glavi: obrat s ponastavitvijo pogleda. */
+  function flipButton(side: Side) {
+    setView(HOME, false);
+    flipTo(side);
+  }
+
   $effect(() => {
-    registerStage({ focusPart });
+    registerStage({ focusPart, flipTo: flipButton });
     return () => registerStage(null);
   });
+
+  // Izbira od drugod (seznam, iskanje, povezava): pri povečavi premakni pogled, da je izbira vidna.
+  $effect(() => {
+    const sel = ui.selected;
+    void ui.side;
+    untrack(() => revealSelection(sel));
+  });
+  function revealSelection(sel: Selection | null) {
+    if (!sel || ui.view.s <= 1 || !W) return;
+    let p: { x: number; y: number } | undefined;
+    if (sel.kind === 'pin') p = placedPins(ui.side).find((x) => x.id === sel.id);
+    else {
+      const part = partsOn(ui.side).find((x) => x.id === sel.id);
+      if (part) {
+        const b = partBox(part);
+        p = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+      }
+    }
+    if (!p) return;
+    const px = unitToPx(fit(W, H), p.x, p.y);
+    const v = ensureVisible(ui.view, px.x, px.y, W, H);
+    if (v.nx !== ui.view.nx || v.ny !== ui.view.ny) setView(v, true);
+  }
 
   // Velikost okvirja; pogled je shranjen relativno, zato ostane isti izrez tudi po spremembi okna.
   $effect(() => {
@@ -128,7 +177,7 @@
       ux = Number(el?.dataset.x);
       uy = Number(el?.dataset.y);
     } else {
-      const part = partById.get(sel.id);
+      const part = partsOn(ui.side).find((p) => p.id === sel.id);
       if (!part) return;
       const b = partBox(part);
       ux = b.x + b.w / 2;
@@ -153,7 +202,7 @@
     void ui.view;
     void W;
     void H;
-    if (!target || ui.animating) {
+    if (!target || ui.animating || flipping) {
       tip = null;
       return;
     }
@@ -187,7 +236,13 @@
 
 <div class="stage">
   <div class="toolbar" role="toolbar" aria-label={t('toolbar.label')}>
-    <button type="button" class="tool chip-cut-s" disabled title={t('common.comingSoon', { phase: 2 })}>
+    <button
+      type="button"
+      class="tool chip-cut-s on"
+      data-testid="flip"
+      title={t(ui.side === 'top' ? 'toolbar.flipToBottom' : 'toolbar.flipToTop')}
+      onclick={() => flipButton(ui.side === 'top' ? 'bottom' : 'top')}
+    >
       {t('toolbar.flip')}
     </button>
     <button
@@ -199,7 +254,14 @@
     >
       {t('toolbar.labels')}
     </button>
-    <button type="button" class="tool chip-cut-s" disabled title={t('common.comingSoon', { phase: 3 })}>
+    <button
+      type="button"
+      class="tool chip-cut-s on"
+      aria-pressed={ui.paths}
+      aria-controls={ui.paths ? 'path-band' : undefined}
+      data-testid="toggle-paths"
+      onclick={() => (ui.paths = !ui.paths)}
+    >
       {t('toolbar.paths')}
     </button>
     <span class="spacer"></span>
@@ -230,6 +292,10 @@
     </button>
   </div>
 
+  {#if ui.paths}
+    <PathBand />
+  {/if}
+
   <p id="board-keys" class="visually-hidden">{t('board.keys')}</p>
 
   <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -248,16 +314,42 @@
     <div class="ring" aria-hidden="true"></div>
     <div class="viewport" class:animating={ui.animating} style:transform data-testid="viewport">
       <!-- viewBox izvirnega SVG: 421 × 528 → razmerje stranic slike -->
-      <img
-        class="board"
-        src={boardTopUrl}
-        alt={t('board.altTop')}
-        width="421"
-        height="528"
-        draggable="false"
-        data-testid="board-top"
-      />
-      <Hotspots {outlines} onfocusitem={onFocusItem} />
+      {#if flipping}
+        <div class="flipper" class:to-bottom={flipping === 'bottom'} aria-hidden="true" data-testid="flipper">
+          <img class="board face" src={boardTopUrl} alt="" width="421" height="528" draggable="false" />
+          <img
+            class="board face back"
+            src={boardBottomUrl}
+            alt=""
+            width="421"
+            height="528"
+            draggable="false"
+          />
+        </div>
+      {:else if ui.side === 'top'}
+        <img
+          class="board"
+          src={boardTopUrl}
+          alt={t('board.altTop')}
+          width="421"
+          height="528"
+          draggable="false"
+          data-testid="board-top"
+        />
+      {:else}
+        <img
+          class="board"
+          src={boardBottomUrl}
+          alt={t('board.altBottom')}
+          width="421"
+          height="528"
+          draggable="false"
+          data-testid="board-bottom"
+        />
+      {/if}
+      <div class="layer" class:hidden={!!flipping} inert={!!flipping}>
+        <Hotspots side={ui.side} {outlines} onfocusitem={onFocusItem} />
+      </div>
     </div>
     {#if tip && ui.hovered}
       <Tooltip target={ui.hovered} x={tip.x} y={tip.y} below={tip.below} />
@@ -358,6 +450,47 @@
     object-fit: contain;
     user-select: none;
     pointer-events: none;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.15s;
+  }
+  .layer.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* 3D obrat: sprednja ploskev = zgornja stran, zadnja = spodnja (zasukana za 180°). */
+  .flipper {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: flip-to-top 0.7s ease-in-out both;
+  }
+  .flipper.to-bottom {
+    animation-name: flip-to-bottom;
+  }
+  .face {
+    backface-visibility: hidden;
+  }
+  .face.back {
+    transform: rotateY(180deg);
+  }
+  @keyframes flip-to-bottom {
+    from {
+      transform: perspective(1600px) rotateY(0deg);
+    }
+    to {
+      transform: perspective(1600px) rotateY(180deg);
+    }
+  }
+  @keyframes flip-to-top {
+    from {
+      transform: perspective(1600px) rotateY(180deg);
+    }
+    to {
+      transform: perspective(1600px) rotateY(360deg);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .viewport.animating {

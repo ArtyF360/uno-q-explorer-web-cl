@@ -1,5 +1,22 @@
 # Napredek
 
+## Sklop faz 2 + 3 · Raziskovanje in deljenje – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
+
+- PR #4 (faza 1) združen v `main` po potrditvi (`2ec03bf`), objava na Pages uspešna. Nova strategija Lean AI
+  Development (D-036): fazi 2 in 3 v enem sklopu.
+- **Spodnja stran:** 120 pinov B1 / B2 iz pin map (str. 22–26), 5 novih delov, zrcaljeni skoznji konektorji – skupaj
+  172 pinov in 25 delov (D-037, D-038). Lege preverjene na izvirnem SVG (zlate ploščice, barvne oznake).
+- **Obrat** 3D z nedostopno plastjo med animacijo, pogleda v glavi, samodejni obrat (D-039).
+- **Iskanje** (D-040), **filtri** (D-041), **stanje v URL** (D-042).
+- **Koda:** 5 primerov iz `arduino/app-bricks-examples` (commit `e2ee4d8`), izseki ≤ 15 vrstic z vrsticami in
+  povezavo (D-043).
+- **Signalne poti:** 9 poti iz besedila datasheeta s stranmi (D-044).
+- **Izvoz** PNG in PDF (D-045), **pas specifikacij** z različicami (D-046).
+- **Testi:** `npm run verify` zelen – lint, svelte-check, 72 unit, build + check-dist, 44 functional e2e (postavitev in
+  axe pri 1280 × 720 … 3840 × 2160, poravnava obeh strani s piksli). Ročno preverjeni posnetki zaslona obeh strani,
+  iskanja, poti, Kode, izvoza PNG in tiska PDF.
+- Odloženo do končne izdaje (P2 / P3): KI-019 … KI-021. Nove odločitve D-036 … D-046.
+
 ## Ponovni neodvisni pregled in združitev PR #3 (5. 12. 2026)
 
 - Pregled #2: PR #3 APPROVE WITH NOTES (2 nova neblokirajoča predloga → KI-015, KI-016); PR #4 pogojna odobritev.

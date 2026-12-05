@@ -67,3 +67,55 @@ input {
   white-space: nowrap;
   border: 0;
 }
+
+/*
+ * Tisk / PDF (Izvozi → PDF uporabi brskalnikov tisk): ležeča stran s ploščo, podrobnostmi in specifikacijami.
+ * Orodja, filtri, seznam komponent in legenda se ne natisnejo; barve ostanejo (oznake kategorij, opozorila).
+ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  html {
+    font-size: 9pt;
+  }
+  body {
+    min-width: 0;
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .app {
+    height: auto !important;
+    display: block !important;
+  }
+  .app::before,
+  .filters,
+  .views,
+  .tools,
+  [data-frame='parts'],
+  [data-frame='legend'],
+  [role='toolbar'],
+  [data-testid='path-band'] button:not([aria-pressed='true']) {
+    display: none !important;
+  }
+  .main {
+    grid-template-columns: minmax(0, 1fr) 22rem !important;
+    break-inside: avoid;
+  }
+  [data-frame='board'],
+  [data-frame='details'] {
+    height: 118mm;
+  }
+  .footer {
+    margin-top: 0.5rem;
+  }
+  [data-frame='specs'] {
+    margin-top: 0.75rem;
+    break-inside: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+  }
+}

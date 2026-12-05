@@ -35,8 +35,11 @@ brez rezultata CI, dokler nekdo ne pusha naslednjega commita.
 (objava je pogojena z `main`, D-018). Ta zagon preveri vrh veje; združitev z osnovo preveri `pull_request` ob
 naslednjem pushu.
 
-**Preverjanje.** Korak se izvede samo, ko workflow commita nove posnetke; prvi dejanski zagon bo ob naslednji
-spremembi videza. Do takrat velja: pred združitvijo mora imeti vrh veje zelen CI (pravilo v `CLAUDE.md` in D-017).
+**Preverjanje (5. 12. 2026, PR #4).** Workflow »Visual baselines« je commital posnetek `e669cc1` in nato sam zagnal
+CI & Deploy z `workflow_dispatch` na isti veji: zagon na `e669cc1` je **uspešen**. GitHub je za isti commit ustvaril še
+zagon `pull_request` (sprožil ga je `github-actions[bot]`) s statusom `action_required`; ta čaka na ročno odobritev in
+ni potreben, ker vrh veje že ima uspešen CI. Odobri ga lahko lastnik repozitorija (_Actions → zagon → Approve and run_),
+če želi še preverjanje združitve z osnovo; to se sicer zgodi ob naslednjem pushu.
 
 ## P2-INFRA-002 – `pipefail` pri `playwright | tee` · FIXED
 

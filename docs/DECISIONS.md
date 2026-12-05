@@ -557,10 +557,33 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
   Podrobnosti pa ostanejo isti elementi (preverja `tests/e2e/workspace.spec.ts`). Paneli načinov so v enem okvirju,
   skriti z atributom `hidden` (ni v drevesu dostopnosti), a ostanejo nameščeni.
 - **Nadaljevanje dejavnosti:** D-052 ostane – menjava načina počisti izbiro, oznake, iskanje in poslušalca klika.
-  Ob vrnitvi v učni način ogled spet pokaže trenutni korak, kviz spet sprejme klik na ploščo in pokaže svojo oznako,
-  pomočnik spet označi predlagane pine. Vsebina, logika in točkovanje se ne spremenijo.
+  Ob vrnitvi v učni način ogled spet pokaže trenutni korak, kviz spet sprejme klik na ploščo in obnovi stanje plošče
+  (D-058), pomočnik spet označi predlagane pine. Vsebina, logika in točkovanje se ne spremenijo.
+- **Obseg:** ohranja se stanje dejavnosti **med načini aplikacije** (raziskovanje, primerjava, učni način).
+  Menjava **zavihka** v učnem panelu (Kviz · Vodeni ogled · Pomočnik projekta) dejavnost še vedno ponastavi, ker
+  `LearnPanel.svelte` zavihke namešča pogojno (KI-029).
 - **Prehod:** stolpca drsita 260 ms (`cubicOut`, samo `transform`); pri `prefers-reduced-motion: reduce` brez
   animacije.
 - **Brez dodatnih prelomnih točk:** `body { min-width: 1280px }` ostane (mobilne različice ni); `clamp` zadrži
   razmerja od 1280 do 3840 px, pod 1280 px stran vodoravno drsi (KI-028). Tisk: stranski panel skrit, plošča in
   Podrobnosti drug ob drugem.
+
+## D-058 · Neodvisni pregled PR #8: stanje plošče v kvizu in strožji testi (5. 12. 2026)
+
+- **Kviz ob vrnitvi v učni način** obnovi celotno stanje plošče, ne samo oznake:
+  - rešeno s klikom: kliknjeni element je spet označen (`ok`) in izbran (Podrobnosti), plošča na njegovi strani;
+  - pokazan odgovor: oznake pomoči, prava stran (npr. STM32U585 spodaj) in okvir odgovorov – ista funkcija
+    `showAnswers()` kot gumb »Pokaži odgovor«;
+  - pokazan in nato rešen: velja kliknjeni odgovor (enako kot pred menjavo načina);
+  - nerešeno vprašanje »Kje je …?«: klik na ploščo spet šteje.
+- **Testi** (`tests/e2e/workspace.spec.ts`): kviz z vsaj enim pravilnim odgovorom in točkami, dejanski kliki z miško na
+  ploščo po vrnitvi, ohranjeni vprašanje, točke in odziv, rešeno in pokazano vprašanje (tudi obrat na spodnjo stran),
+  zaporedje tipke Tab v obeh postavitvah, angleščina, zmanjšano gibanje (brez animacije) in animacija brez njega.
+  Vrstni red vprašanj je v testih določen z `Math.random ≈ 1` (Fisher–Yates ne premeša nič); koda aplikacije ni
+  spremenjena za teste. Test brez popravka kviza pade (preverjeno).
+- **Vizualni posnetek učnega načina:** dodan en posnetek (`learning-1280x720-sl`, najožja ciljna ločljivost, rešeno
+  prvo vprašanje kviza z oznako in Podrobnostmi). Geometrijo pri vseh ločljivostih preverjajo funkcionalni testi,
+  zato več posnetkov (KI-003, velikost repozitorija) ni smiselnih. Posnetek ustvari workflow »Visual baselines«;
+  obstoječi posnetki se ne spremenijo.
+- **Za naslednji sklop zapisano, ne izvedeno:** ohranjanje stanja med zavihki učnega panela (KI-029) in pomočnik
+  projekta v desnem območju kontekstne pomoči s skupnim kontekstom plošče (KI-030, ROADMAP).

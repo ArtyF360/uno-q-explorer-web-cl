@@ -12,7 +12,10 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
   brez animacije pri zmanjšanem gibanju.
 - Ob vrnitvi v učni način se nadaljuje dejavnost: korak ogleda, vprašanje in točke kviza, izbire pomočnika z oznakami.
 - Zavihki učnega načina v eni vrstici (KI-025 rešen).
-- Testi: 73 functional e2e (+ 13 delovnega prostora pri 5 ločljivostih, ohranjanje stanja, sprememba okna).
+- Kviz ob vrnitvi obnovi stanje plošče: rešen odgovor je spet izbran (Podrobnosti), pokazan odgovor spet označen na
+  pravi strani plošče (D-058).
+- Testi: 78 functional e2e (+ 18 delovnega prostora: razmerja pri 5 ločljivostih, ohranjanje stanja s točkami in
+  kliki na ploščo, tipka Tab, angleščina, zmanjšano gibanje, sprememba okna); nov vizualni posnetek učnega načina.
 
 ## [1.0.0] – kandidat za izdajo (čaka končni pregled in potrditev)
 

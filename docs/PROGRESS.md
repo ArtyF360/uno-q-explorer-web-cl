@@ -8,7 +8,11 @@
 - **Testi:** `npm run verify` zelen – 94 unit, 73 functional e2e (+ 13 v `workspace.spec.ts`: razmerja pri
   1280 × 720, 1440 × 900, 1920 × 1080, 2560 × 1440, 3840 × 2160, brez prelivanja, ohranjanje stanja, sprememba okna).
   Tisk preverjen. Vizualni posnetki se spremenijo (širši stranski stolpci) – novi iz workflowa »Visual baselines«.
-- Odloženo (P3): KI-028 (okna, ožja od 1280 px).
+- **Neodvisni pregled PR #8 (`e9198a5`):** kviz ob vrnitvi obnovi stanje plošče (D-058); strožji testi (točke, kliki z
+  miško, rešeno in pokazano vprašanje, tipka Tab, angleščina, zmanjšano gibanje); nov vizualni posnetek učnega načina.
+  `npm run verify` zelen – 94 unit, 78 functional e2e.
+- Odloženo (P3): KI-028 (okna, ožja od 1280 px), KI-029 (stanje med zavihki učnega panela). Za naslednji sklop:
+  KI-030 (pomočnik projekta v desnem območju, skupni kontekst plošče; ROADMAP).
 
 ## Faza 4 in končna izdaja v1.0 – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 

@@ -96,6 +96,74 @@ export interface Specs {
   variantNotePage: number;
 }
 
+/** Primerjava z UNO R3: samo trditve datasheeta UNO Q o združljivosti z UNO (D-047). */
+export type MarkTone = 'ok' | 'warn' | 'new' | 'hint';
+export interface CompareItem {
+  id: string;
+  label: Localized;
+  text: Localized;
+  parts: string[];
+  pins: string[];
+  page: number;
+  /** Primerjalni podatek iz datasheeta UNO R3 (D-053), stran v tem dokumentu. */
+  r3?: { text: Localized; page: number };
+}
+export interface CompareCell {
+  value: Localized;
+  pages: number[];
+}
+export interface CompareRow {
+  id: string;
+  label: Localized;
+  q: CompareCell;
+  r3: CompareCell;
+}
+export interface CompareGroup {
+  id: 'compatible' | 'careful' | 'added';
+  tone: MarkTone;
+  items: CompareItem[];
+}
+
+export type QuizQuestion =
+  | {
+      id: string;
+      type: 'find';
+      prompt: Localized;
+      accept: { parts: string[]; pins: string[]; groups: string[] };
+    }
+  | {
+      id: string;
+      type: 'choice';
+      prompt: Localized;
+      options: Localized[];
+      answer: number;
+      explain: Localized;
+      page: number;
+    };
+
+/** Eno vodilo I²C: SDA in SCL z istega vodila; QWIIC ima še lastno napajanje +3V3 OUT in maso. */
+export interface HelperBus {
+  group: string;
+  sda: string;
+  scl: string;
+  power?: string;
+  gnd?: string;
+  qwiic?: boolean;
+}
+export interface HelperInterface {
+  id: string;
+  label: Localized;
+  pins: string[];
+  buses?: HelperBus[];
+}
+export interface Helper {
+  interfaces: HelperInterface[];
+  power3v3: string;
+  power5v: string;
+  gnd: string;
+  notes: Record<string, { text: Localized; page: number }>;
+}
+
 export interface Board {
   meta: {
     datasheet: {
@@ -119,6 +187,25 @@ export interface Board {
   parts: Part[];
   paths: SignalPath[];
   specs: Specs;
+  compare: {
+    r3: {
+      title: string;
+      revision: number;
+      sku: string;
+      modified: string;
+      url: string;
+      file: string;
+      pages: number;
+      sha256: string;
+      license: string;
+      verified: string;
+    };
+    table: CompareRow[];
+    groups: CompareGroup[];
+  };
+  quiz: QuizQuestion[];
+  tour: Selection[];
+  helper: Helper;
 }
 
 export interface Box {
@@ -129,5 +216,12 @@ export interface Box {
 }
 
 export type Selection = { kind: 'pin' | 'part'; id: string };
+/**
+ * Vsebinska izbira, ki določa panel Podrobnosti: pin ali del na plošči ali skupina elementov
+ * (signalna / napajalna pot, skupina pinov, postavka primerjave).
+ */
+export type Focus = Selection | { kind: 'path' | 'group' | 'compare'; id: string };
+/** Način glave: raziskovanje (zgornja / spodnja stran), primerjava z UNO R3, učni način. */
+export type Mode = 'explore' | 'compare' | 'learn';
 
 export type PlacedPin = Pin & { x: number; y: number };

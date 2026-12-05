@@ -4,6 +4,39 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+## [1.0.0] – kandidat za izdajo (čaka končni pregled in potrditev)
+
+### Zaključna dopolnitev pred objavo
+
+- Primerjava z UNO R3 iz uradnega datasheeta UNO R3 (A000066) kot dodatnega vira: tabela »UNO Q in UNO R3 v
+  številkah« in vrstice UNO R3 pri postavkah, vse s stranmi obeh datasheetov (D-053, KI-022 rešen).
+- Pomočnik projekta: ločeni napajalna napetost in napetost signala; pri neznani napetosti ne predlaga priklopa;
+  vodila I²C ločeno s pari SDA / SCL (I2C2, I2C3, I2C4 / QWIIC); jasne napajalne in signalne omejitve QWIIC (D-054).
+- Licenca referenčnih PDF-jev razrešena: dokumentacija Arduino je pod CC BY-SA 4.0, navedba v
+  `reference/datasheet/LICENSE.md` (D-055).
+- Popravek: pogled plošče ostane pravilen tudi v prvem izrisu po spremembi velikosti okna (D-056).
+- Testi: 94 unit, 60 functional e2e (posodobljena testa primerjave in pomočnika).
+
+### Zaključne UX izboljšave · Sinhronizacija vmesnika
+
+- Enotna pravila za izbiro, povečavo, oznake in Podrobnosti pri vseh prehodih (D-052): zadnja vsebinska izbira
+  določa Podrobnosti; pot, skupina pinov in postavka primerjave imajo svoje Podrobnosti (razlaga, sodelujoči
+  elementi, električne posebnosti, vir); pot / skupina pokaže celotno območje, posamezen element se približa.
+- Gumb »Prikaži celotno ploščo« v orodni vrstici plošče.
+- Menjava načina ali zavihka počisti izbiro, oznake in iskanje ter vrne celotno ploščo; filtri ostanejo.
+- URL tudi za pot, skupino in postavko primerjave (`#path=camera`, `#group=SPI2`, `#compare=no5v`).
+- Testi: 90 unit (+ sestava izbir, okvir, URL), 60 functional e2e (+ 10 prehodov med funkcijami).
+
+### Faza 4 · Učenje in zaključni pregled
+
+- Primerjava z UNO R3: kaj je po datasheetu UNO Q združljivo z UNO, na kaj paziti in kaj UNO Q doda (D-047).
+- Učni način: kviz (8 naključnih vprašanj, klik na ploščo ali izbira odgovora, pomoč po dveh poskusih), vodeni ogled
+  v 12 korakih, pomočnik projekta (pini, napajanje in opozorila glede na vrsto senzorja in napetost) (D-048, D-049).
+- Način v URL (`#view=compare`, `#view=learn`); vsi zavihki glave delujejo.
+- Okrasno ožičenje PCB v ozadju (D-050); tisk tudi v novih načinih.
+- Testi: 84 unit (+ primerjava, kviz, ogled, pravila pomočnika), 50 functional e2e (+ 6: primerjava, celoten kviz,
+  napačen odgovor in pomoč, ogled, pomočnik, tipkovnica in angleščina, axe v vseh novih stanjih).
+
 ### Sklop faz 2 + 3 · Raziskovanje in deljenje
 
 - Spodnja stran: 120 pinov B1 JMISC in B2 JMEDIA (str. 22–26), deli JMEDIA, JMISC, STM32U585, eMMC, kristala;

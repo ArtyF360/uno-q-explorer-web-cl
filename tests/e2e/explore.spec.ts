@@ -139,14 +139,16 @@ test('signal paths: the band lists datasheet paths, the chosen one outlines its 
   await page.getByTestId('toggle-paths').click();
   await expect(page.getByTestId('path-band')).toBeVisible();
   await page.locator('[data-path=display-usbc]').click();
-  await expect(page.getByTestId('path-detail')).toContainText('ANX7625');
+  const details = page.getByTestId('details');
+  await expect(details).toHaveAttribute('data-kind', 'path');
+  await expect(page.getByTestId('focus-members')).toContainText('ANX7625');
   for (const id of ['qrb2210', 'anx7625', 'usb-c'])
     await expect(page.locator(`#part-${id}`)).toHaveClass(/on-path/);
   await expect(page.locator('#part-lpddr4x')).not.toHaveClass(/on-path/);
   await expect(page.getByTestId('path-layer').locator('line.arrow')).toHaveCount(2);
   // Pot čez obe strani: del na drugi strani je označen, klik nanj obrne ploščo.
   await page.locator('[data-path=bridge]').click();
-  const step = page.getByTestId('path-detail').getByRole('button', { name: /STM32U585/ });
+  const step = page.getByTestId('focus-members').getByRole('button', { name: /STM32U585/ });
   await expect(step).toContainText('(spodaj)');
   await step.click();
   await expect(page.getByTestId('board-bottom')).toBeVisible();

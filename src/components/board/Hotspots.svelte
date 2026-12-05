@@ -54,7 +54,7 @@
 
   // Izbrana signalna pot: deli na tej strani dobijo obrobo in številko koraka, med sosednjima
   // stopnjama na isti strani je puščica (samo poti, ki jih opiše datasheet).
-  const path = $derived(ui.paths && ui.path ? pathById.get(ui.path) : undefined);
+  const path = $derived(ui.path ? pathById.get(ui.path) : undefined);
   const pathParts = $derived.by(() => {
     const out: Record<string, number> = {};
     path?.stages.forEach((stage, i) => stage.forEach((id) => (out[id] = i + 1)));
@@ -107,7 +107,7 @@
       if (next) document.getElementById(`${sel.kind}-${next}`)?.focus();
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      select(sel);
+      select(sel, 'board');
     }
   }
 
@@ -194,6 +194,7 @@
         class:selected={same(ui.selected, sel)}
         class:match={matches.includes(`part-${part.id}`)}
         class:on-path={part.id in pathParts}
+        data-mark={ui.marks[`part-${part.id}`]}
         style:--cat={partCategoryColor(part.category)}
         role="button"
         tabindex={part.id === partStop ? 0 : -1}
@@ -204,7 +205,7 @@
         aria-pressed={same(ui.selected, sel)}
         aria-describedby={same(ui.hovered, sel) && ui.tooltip ? 'board-tooltip' : undefined}
         data-part={part.id}
-        onclick={() => select(sel)}
+        onclick={() => select(sel, 'board')}
         onkeydown={(e) => onKey(e, sel)}
         onfocus={(e) => onFocus(e, sel)}
         onblur={() => onLeave(sel)}
@@ -237,6 +238,7 @@
         class:related={related.includes(pin.id) && !same(ui.selected, sel)}
         class:match={matches.includes(`pin-${pin.id}`)}
         class:dim={ui.hidden.includes(pin.category)}
+        data-mark={ui.marks[`pin-${pin.id}`]}
         style:--cat={pinCategoryColor(pin.category)}
         role="button"
         tabindex={pin.id === pinStop ? 0 : -1}
@@ -246,7 +248,7 @@
         data-pin={pin.id}
         data-x={pin.x}
         data-y={pin.y}
-        onclick={() => select(sel)}
+        onclick={() => select(sel, 'board')}
         onkeydown={(e) => onKey(e, sel)}
         onfocus={(e) => onFocus(e, sel)}
         onblur={() => onLeave(sel)}
@@ -358,6 +360,31 @@
   }
   .part.match .shape {
     fill: rgba(255, 214, 0, 0.1);
+  }
+  /* Oznake načinov (primerjava, kviz, ogled, pomočnik); pomen vedno razloži tudi besedilo v panelu. */
+  [data-mark] .shape {
+    stroke-width: 3;
+    filter: drop-shadow(0 0 1.5px #ffffff);
+  }
+  [data-mark='ok'] .shape {
+    fill: rgba(56, 224, 138, 0.22);
+    stroke: #38e08a;
+  }
+  [data-mark='warn'] .shape {
+    fill: rgba(255, 176, 32, 0.3);
+    stroke: #ffb020;
+  }
+  [data-mark='new'] .shape {
+    fill: rgba(214, 186, 255, 0.18);
+    stroke: #d6baff;
+    stroke-dasharray: 5 2.5;
+  }
+  [data-mark='hint'] .shape {
+    fill: rgba(255, 214, 0, 0.3);
+    stroke: #ffd400;
+  }
+  .part[data-mark] .shape {
+    fill-opacity: 0.5;
   }
   .part.on-path .shape {
     fill: rgba(255, 255, 255, 0.14);

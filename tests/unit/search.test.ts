@@ -47,14 +47,38 @@ describe('search', () => {
 
 describe('URL hash', () => {
   it('parses #pin, #part and #side', () => {
-    expect(parseHash('#pin=D13')).toEqual({ selected: { kind: 'pin', id: 'D13' }, side: null });
-    expect(parseHash('#part=stm32u585')).toEqual({ selected: { kind: 'part', id: 'stm32u585' }, side: null });
-    expect(parseHash('#side=bottom')).toEqual({ selected: null, side: 'bottom' });
-    expect(parseHash('#pin=D13&side=bottom')).toEqual({
+    expect(parseHash('#pin=D13')).toEqual({
+      selected: { kind: 'pin', id: 'D13' },
+      side: null,
+      mode: 'explore',
+    });
+    expect(parseHash('#part=stm32u585')).toMatchObject({
+      selected: { kind: 'part', id: 'stm32u585' },
+      side: null,
+    });
+    expect(parseHash('#side=bottom')).toMatchObject({ selected: null, side: 'bottom' });
+    expect(parseHash('#pin=D13&side=bottom')).toMatchObject({
       selected: { kind: 'pin', id: 'D13' },
       side: 'bottom',
     });
     expect(parseHash('#side=sideways').side).toBeNull();
+    expect(parseHash('#view=compare').mode).toBe('compare');
+    expect(parseHash('#view=learn&pin=A0')).toMatchObject({
+      mode: 'learn',
+      selected: { kind: 'pin', id: 'A0' },
+    });
+    expect(parseHash('#view=other').mode).toBe('explore');
+  });
+
+  it('parses and writes paths, groups and comparison items (D-052)', () => {
+    expect(parseHash('#path=camera').selected).toEqual({ kind: 'path', id: 'camera' });
+    expect(parseHash('#group=SPI2').selected).toEqual({ kind: 'group', id: 'SPI2' });
+    expect(parseHash('#view=compare&compare=no5v')).toMatchObject({
+      mode: 'compare',
+      selected: { kind: 'compare', id: 'no5v' },
+    });
+    expect(formatHash({ kind: 'path', id: 'camera' }, 'bottom', 'bottom')).toBe('#path=camera');
+    expect(formatHash({ kind: 'group', id: 'SPI2' }, 'top', 'top')).toBe('#group=SPI2');
   });
 
   it('writes the side only when it differs from the default', () => {
@@ -63,5 +87,7 @@ describe('URL hash', () => {
     expect(formatHash({ kind: 'part', id: 'emmc' }, 'bottom', 'bottom')).toBe('#part=emmc');
     expect(formatHash(null, 'bottom', null)).toBe('#side=bottom');
     expect(formatHash(null, 'top', null)).toBe('');
+    expect(formatHash(null, 'top', null, 'compare')).toBe('#view=compare');
+    expect(formatHash({ kind: 'pin', id: 'A0' }, 'top', 'top', 'learn')).toBe('#view=learn&pin=A0');
   });
 });

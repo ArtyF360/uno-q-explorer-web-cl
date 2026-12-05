@@ -315,6 +315,8 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Dopolnitev po drugem pregledu: druga povezava »Referenčna kopija PDF (rev. 16)« kaže na datoteko v repozitoriju na
   nespremenljivem commitu (`meta.datasheet.referenceUrl`, commit `35a1954`). Predpostavka je, da je objava kopije v
   javnem repozitoriju dovoljena (dokument Arduino javno objavlja). Če ni, je treba odstraniti povezavo in datoteko.
+  **Razrešeno v D-055:** dokumentacija Arduino je pod licenco CC BY-SA 4.0, objava nespremenjene kopije z navedbo je
+  dovoljena.
 
 ## D-036 · Lean AI Development: fazi 2 in 3 v enem sklopu (5. 12. 2026)
 
@@ -413,3 +415,126 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Šest postavk s stranmi datasheeta (MPU, MCU, brezžično, USB-C, napajanje, logika) in tabela ABX00162 2 GB / 16 GB
   proti ABX00173 4 GB / 32 GB (str. 6) z opombo, da datasheet za App Lab neposredno na plošči priporoča 4 GB (str. 31).
 - Brezžično: »Wi-Fi 5 (dvopasovni) · Bluetooth 5.1«. Frekvenčnih pasov 2,4 / 5 GHz datasheet ne navaja, zato jih ni.
+
+## D-047 · Primerjava z UNO R3 samo iz trditev datasheeta UNO Q (5. 12. 2026)
+
+- Predajni opis zahteva »kateri pini so združljivi in kaj je novo«. Edini vir (datasheet UNO Q rev 16) ne vsebuje
+  podatkov o UNO R3, zato podatkov o R3 ne navajamo (ne po spominu, ne iz drugih virov).
+- Primerjava pokaže, kar datasheet UNO Q **sam** pove o združljivosti z UNO, v treh skupinah:
+  - **Združljivo z UNO:** ščiti UNO na JDIGITAL in JANALOG (str. 9), oblika in luknje UNO (str. 35), IOREF za ščite
+    (str. 30);
+  - **Bodi previden:** logika 3,3 V (str. 28), A0–A5 in D3 ne prenesejo 5 V (str. 21), preveri napetosti pri
+    ščitih in nastavkih (str. 16);
+  - **Dodatno na UNO Q:** procesor z Linuxom, Bridge, Wi‑Fi / Bluetooth, USB-C s sliko, lučke, QWIIC / JSPI / JCTL,
+    B1 / B2. Besedilo ne trdi, da UNO R3 česa nima.
+- Uvod izrecno pove, da datasheet podatkov o UNO R3 ne navaja. Unit test prepove »R3« v besedilih postavk.
+- Na plošči: zeleno združljivo, vijolično (črtkano) dodatno; izbrana vrstica označi samo svoje dele / pine
+  (oranžno za »Bodi previden«). Barva ni edini nosilec pomena (besedilo v panelu).
+- Odprto vprašanje za uporabnika: KI-022.
+
+## D-048 · Učni način in primerjava v levem stolpcu (5. 12. 2026)
+
+- V načinih Primerjava in Učni način levi stolpec (Komponente) zamenja panel načina. Plošča ostane enako velika,
+  desni panel Podrobnosti pa razloži vsak klik (tudi med kvizom). Pas nad ploščo bi ploščo pomanjšal.
+- Način je v URL (`#view=compare`, `#view=learn`), zgornja / spodnja stran sta način raziskovanja.
+- Splošne oznake vročih točk (`data-mark`: `ok`, `warn`, `new`, `hint`) uporabljajo primerjava, kviz, ogled in
+  pomočnik; ob menjavi načina ali zavihka se počistijo.
+- **Kviz:** 8 naključnih vprašanj iz `board.json` (`quiz`): »Kje je …?« (klik ali Enter na plošči; pravilni so vsi pini
+  skupine, npr. vsi pini SPI2) in vprašanja z izbiro odgovora z razlago in stranjo datasheeta. Po dveh napačnih
+  poskusih se pokaže gumb »Pokaži odgovor« (označi vse pravilne, po potrebi obrne ploščo); točka samo brez pomoči.
+  Odgovori vprašanj z izbiro so preverjeni proti `board.json` (unit test).
+- **Vodeni ogled:** 12 korakov (`tour`), besedilo je opis dela / pina iz `board.json` (brez novih tehničnih trditev).
+  Korak izbere in označi del brez približevanja (pregled nad ploščo ostane), del na spodnji strani obrne ploščo.
+
+## D-049 · Pomočnik projekta po vrsti senzorja, ne po modelu (5. 12. 2026)
+
+- Predajni opis kot primer navaja DHT22 in ultrazvočni senzor. Podatkov o senzorjih datasheet UNO Q ne vsebuje,
+  zato otrok izbere **kako senzor pošilja podatke** (digitalno, analogno, PWM, I²C, SPI, UART) in **njegovo napetost**
+  (3,3 V, 5 V, ne vem). Primer iz opisa je ponazoritev (pravilo projekta).
+- Predlogi so samo pini MCU 3,3 V na JDIGITAL, JANALOG, JSPI in QWIIC (nikoli 1,8 V MPU pini – opomba).
+- Pravila (vsa s stranjo datasheeta): 3,3 V → +3V3 (pri I²C napajanje QWIIC); 5 V → +5V (5V_SYS, »največjega toka
+  datasheet ne navaja«, D-034), brez pinov, ki 5 V ne prenesejo (D3), pretvornik nivojev za 5 V signale
+  (str. 21, 28), delilnik / buffer pri analognih vhodih (str. 21), upori pull-up samo na 3,3 V pri A4 / A5 (str. 21),
+  CS na JDIGITAL pri SPI (str. 21); »ne vem« → najprej preveri, do takrat 3,3 V.
+- Na plošči zeleno predlagani signalni pini, oranžno pri 5 V analogno / I²C (potrebna dodatna vezava), rumeno
+  napajanje in masa; pin QWIIC brez lege (KI-009) označi konektor.
+
+## D-050 · Okrasno ožičenje PCB v ozadju (5. 12. 2026)
+
+- Predajni opis zahteva PCB ožičenje v praznih prostorih ozadja (KI-005). Dodano kot bled vzorec SVG (16–22 %
+  prosojnosti) v ozadju aplikacije, za okvirji; nikoli ne seže na ploščo in ne povezuje pinov.
+
+## D-051 · Kandidat za izdajo v1.0 (5. 12. 2026)
+
+- Različica paketa 1.0.0. Oznaka `v1.0.0` (Git tag) in objava šele po končnem neodvisnem pregledu in potrditvi
+  uporabnika (združitev v `main`).
+- Neblokirajoče izboljšave ostanejo v `KNOWN-ISSUES.md` za morebitne nadaljnje različice.
+
+## D-052 · Enotna pravila za izbiro, pogled in Podrobnosti (5. 12. 2026)
+
+- Ugotovitev pregleda: pri prehodih med funkcijami (npr. del RGB LED 3 → pot Kamera ali Napajanje 1,8 V) sta ostala
+  stara povečava in stare Podrobnosti. Rešeno sistemsko, z enim vstopom `select(izbira, izvor)` v `src/lib/ui.svelte.ts`.
+- **Vsebinska izbira** je pin, del, signalna / napajalna pot, skupina pinov ali postavka primerjave (`Focus`).
+  **Zadnja vsebinska izbira določa Podrobnosti:** pot pokaže razlago, korake z deli (del na drugi strani je
+  označen), električne posebnosti (opomba poti, napetost procesorja / mikrokrmilnika) in stran datasheeta; skupina
+  svoje pine, napetosti, opozorila 5 V in strani; postavka primerjave svoje elemente in opozorila 5 V. Vse iz
+  `board.json`, nič novega.
+- **Pogled:** izbira iz vmesnika (seznam, iskanje, Podrobnosti, pas poti, ogled, kviz, pomočnik) prikaže izbrano –
+  posamezen del ali pin se približa (največ 3×), pot / skupina / primerjava pokaže vse svoje elemente na vidni strani
+  (največ 2,5×, pogosto 1×). Klik na ploščo pogleda ne premika (otrok ostane tam, kjer gleda). Če izbrano ni vidno na
+  trenutni strani, se plošča obrne. Gumb **»Prikaži celotno ploščo«** vrne 1× brez premika, izbira ostane.
+- **Ohranjanje konteksta:** pot ostane narisana, ko otrok izbere njen del (iz korakov ali na plošči); drug del jo
+  pobriše. Skupina ostane obrobljena, ko otrok izbere njen pin. Izbira poti, skupine ali primerjave počisti iskanje.
+  Zaprt pas poti ali ponoven klik na izbrano pot počisti pot in njene Podrobnosti ter vrne celotno ploščo.
+- **Prehodi med načini in zavihki** (Zgornja / Spodnja stran, Primerjava, Učni način, zavihki kviza, ogleda in
+  pomočnika) počistijo izbiro, oznake, iskanje in poti ter vrnejo celotno ploščo. **Filtri ostanejo** (otrokova
+  nastavitev prikaza). Novo vprašanje kviza vrne celotno ploščo; »Pokaži odgovor« prikaže vse pravilne. Korak ogleda
+  izbere in prikaže svoj element (nadomešča »brez približevanja« iz D-048 – omejitev 3× ohrani pregled). Rezultat
+  pomočnika počisti prejšnje Podrobnosti in prikaže vse predlagane pine.
+- URL: `#path=…`, `#group=…`, `#compare=…` poleg `#pin=…` / `#part=…`.
+
+## D-053 · Uradni datasheet UNO R3 kot dodatni vir za primerjavo (5. 12. 2026)
+
+- Uporabnik je razrešil KI-022: uradna dokumentacija UNO R3 je dovoljen **dodatni** vir, samo za primerjavo.
+  Vir: Arduino UNO R3 User Manual, SKU A000066, revizija 5 (19. 11. 2026),
+  `https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf`; nespremenjena kopija
+  `reference/datasheet/ArduinoUNO-R3_datasheet_A000066.pdf`, sha256 v `board.json` → `compare.r3` (preverja unit test).
+- Za vse podatke o UNO Q ostaja edini vir datasheet UNO Q rev. 16. Podatki R3 so v vmesniku vedno označeni »UNO R3«
+  in imajo svojo povezavo »R3 str. N«.
+- Primerjava ima tabelo »UNO Q in UNO R3 v številkah« (glavni čip, pomnilnik, logika pinov, pini UNO, vodila I²C,
+  USB, napajanje, brezžično); vsaka vrednost ima strani obeh datasheetov. Postavke primerjave imajo dodano vrstico
+  UNO R3, kjer jo vir podpira (ščiti, IOREF, logika 5 V, procesor, USB-B, eno vodilo I²C).
+- Ne navajamo, česar datasheet R3 ne pove: toleranc pinov, toka in porabe (»xx«); pri brezžičnem »datasheet R3 ga
+  ne navaja«. Neskladje takta 16 / 20 MHz v viru: navajamo 16 MHz iz seznama lastnosti (KI-026).
+
+## D-054 · Pomočnik projekta: napajanje in signal ločeno, brez priklopa pri neznani napetosti, vodila I²C (5. 12. 2026)
+
+- Dopolnitev D-049 po pregledu uporabnika. Otrok izbere **napajalno napetost** in **napetost signala** senzorja
+  posebej (3,3 V, 5 V, ne vem). Napajalni pin sledi napajanju (+3V3 ali +5V, obakrat »največjega toka datasheet ne
+  navaja«), signalni pini sledijo napetosti signala (pri 5 V brez pinov, ki 5 V ne prenesejo; delilnik /
+  pretvornik nivojev).
+- **Pri neznani napetosti** (napajanja ali signala) pomočnik ne predlaga priklopa: ni pinov, ni napajalnega pina,
+  nič ni označeno na plošči; jasno sporočilo »Senzorja še ne priklapljaj« in kje poiskati napetosti.
+- **I²C:** predlog so cela vodila s pari SDA / SCL z istega vodila: I2C4 na QWIIC (SDA PD13, SCL PD12, str. 21, 27),
+  I2C2 na D20 / D21 (str. 28), I2C3 na A4 / A5 (pull-up samo na 3,3 V, str. 21). Opomba: izberi eno vodilo.
+- **QWIIC:** 3,3 V logika (str. 21) in napajanje samo +3V3 OUT (str. 27), toka datasheet ne navaja. QWIIC je predlagan
+  samo pri 3,3 V napajanju in 3,3 V signalu; opozorilo je prikazano pri vsakem predlogu I²C.
+
+## D-055 · Javna objava referenčnih PDF-jev: CC BY-SA 4.0 (5. 12. 2026)
+
+- Razrešuje predpostavko iz D-035. Datasheeta UNO Q in UNO R3 nastajata v javnem repozitoriju `arduino/docs-content`
+  (`content/hardware/uno/boards/uno-q/datasheet/`, `.../uno-rev3/datasheet/`). Njegova datoteka `LICENSE.md`
+  (commit `733fec5`, preverjeno 5. 12. 2026) navaja, da je dokumentacija Arduino objavljena pod
+  **Creative Commons Attribution-ShareAlike 4.0** (besedilo licence v datoteki je CC BY-SA 4.0; uvodni stavek ima
+  okrajšano ime, povezava kaže na BY-SA). Sam PDF licence ne navaja.
+- CC BY-SA 4.0 dovoljuje javno deljenje z navedbo avtorja, povezavo na licenco in navedbo sprememb. Kopiji sta
+  nespremenjeni; navedba je v `reference/datasheet/LICENSE.md` ob datotekah in v README. Povezava »Referenčna kopija
+  PDF (rev. 16)« zato ostane. Kopiji ne gresta v build (check-dist).
+
+## D-056 · Premik pogleda v odstotkih okvirja (5. 12. 2026)
+
+- CI #36 je padel na testu »resizing the window …« (vrnitev na 1280 × 720). Napaka je bila že na `main` (lokalno 2–3 od
+  15 ponovitev): premik `translate(nx · W px)` je uporabljal velikost iz ResizeObserverja, ki se posodobi z zamikom,
+  zato je bil prvi izris po spremembi okna lahko s staro velikostjo.
+- Popravek: `translate(nx · 100 %, ny · 100 %)` glede na `.viewport` (inset: 0 = okvir plošče). Vrednost je enaka,
+  brskalnik jo preračuna takoj ob spremembi okna. Test ni spremenjen; 30 / 30 ponovitev uspešnih.

@@ -58,12 +58,15 @@ export function panBy(v: View, dx: number, dy: number, W: number, H: number): Vi
   return clampView({ s: v.s, nx: v.nx + dx / W, ny: v.ny + dy / H });
 }
 
-/** Pogled, ki približa okvir `b` (piksli nepovečanega okvirja) in ga postavi v sredino. */
-export function zoomToBox(b: Box, W: number, H: number, fill = 0.55): View {
+/**
+ * Pogled, ki približa okvir `b` (piksli nepovečanega okvirja) in ga postavi v sredino; `fill` je delež
+ * okvirja, ki ga zavzame, `max` zgornja meja povečave.
+ */
+export function zoomToBox(b: Box, W: number, H: number, fill = 0.55, max = MAX_ZOOM): View {
   const s = clampN(
     Math.min((W * fill) / Math.max(b.w, 1), (H * fill) / Math.max(b.h, 1)),
     MIN_ZOOM,
-    MAX_ZOOM,
+    Math.min(max, MAX_ZOOM),
   );
   const cx = b.x + b.w / 2;
   const cy = b.y + b.h / 2;

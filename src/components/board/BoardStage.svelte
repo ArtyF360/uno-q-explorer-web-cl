@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
   import boardTopUrl from '../../assets/board/board-top.svg?url';
   import boardBottomUrl from '../../assets/board/board-bottom.svg?url';
   import { i18n, t } from '../../i18n/index.svelte';
-  import { partBox, partsOn, placedPins } from '../../lib/board';
+  import { memberBoxes, partBox, partsOn, unionBox } from '../../lib/board';
   import {
     boxToPx,
     ensureVisible,
@@ -53,10 +52,21 @@
     setView(zoomAt(ui.view, factor, W / 2, H / 2, W, H), true);
   }
 
-  function focusPart(id: string) {
-    const part = partsOn(ui.side).find((p) => p.id === id);
-    if (!part || !W || !H) return;
-    setView(zoomToBox(boxToPx(fit(W, H), partBox(part)), W, H), true);
+  /**
+   * Prikaz izbire (D-052): en element (pin, del) se približa na zmerno povečavo (največ 3 ×), skupina
+   * elementov (pot, skupina pinov, primerjava, predlog) se prikaže v celoti (največ 2,5 ×, pogosto 1 ×).
+   */
+  const SINGLE = { fill: 0.5, max: 3 };
+  const GROUP = { fill: 0.85, max: 2.5 };
+  function frame(sels: Selection[], single: boolean) {
+    if (!W || !H) return;
+    const b = unionBox(memberBoxes(sels, ui.side));
+    if (!b) return setView(HOME, true);
+    const o = single ? SINGLE : GROUP;
+    setView(zoomToBox(boxToPx(fit(W, H), b), W, H, o.fill, o.max), true);
+  }
+  function home() {
+    setView(HOME, true);
   }
 
   // Obrat plošče: med animacijo sta vidni obe strani (3D kartica), plast Hotspots je skrita in neaktivna.
@@ -83,32 +93,9 @@
   }
 
   $effect(() => {
-    registerStage({ focusPart, flipTo: flipButton });
+    registerStage({ frame, home, flipTo: flipButton });
     return () => registerStage(null);
   });
-
-  // Izbira od drugod (seznam, iskanje, povezava): pri povečavi premakni pogled, da je izbira vidna.
-  $effect(() => {
-    const sel = ui.selected;
-    void ui.side;
-    untrack(() => revealSelection(sel));
-  });
-  function revealSelection(sel: Selection | null) {
-    if (!sel || ui.view.s <= 1 || !W) return;
-    let p: { x: number; y: number } | undefined;
-    if (sel.kind === 'pin') p = placedPins(ui.side).find((x) => x.id === sel.id);
-    else {
-      const part = partsOn(ui.side).find((x) => x.id === sel.id);
-      if (part) {
-        const b = partBox(part);
-        p = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
-      }
-    }
-    if (!p) return;
-    const px = unitToPx(fit(W, H), p.x, p.y);
-    const v = ensureVisible(ui.view, px.x, px.y, W, H);
-    if (v.nx !== ui.view.nx || v.ny !== ui.view.ny) setView(v, true);
-  }
 
   // Velikost okvirja; pogled je shranjen relativno, zato ostane isti izrez tudi po spremembi okna.
   $effect(() => {
@@ -187,6 +174,14 @@
     setView(ensureVisible(ui.view, p.x, p.y, W, H), true);
   }
 
+  /** Zapri pas poti: narisana pot izgine, izbrana pot se počisti (Podrobnosti ne kažejo več stare poti). */
+  function togglePaths() {
+    ui.paths = !ui.paths;
+    if (ui.paths) return;
+    ui.path = null;
+    if (ui.selected?.kind === 'path') select(null);
+  }
+
   function onKeydown(e: KeyboardEvent) {
     if (e.key === 'Escape') {
       select(null);
@@ -228,7 +223,10 @@
     ui.tooltip = !!tip && !!ui.hovered;
   });
 
-  const transform = $derived(`translate(${ui.view.nx * W}px, ${ui.view.ny * H}px) scale(${ui.view.s})`);
+  const atHome = $derived(ui.view.s === 1 && ui.view.nx === 0 && ui.view.ny === 0);
+  // Premik v odstotkih velikosti .viewport (= okvir plošče, inset: 0): enako kot nx · W, a brskalnik ga
+  // preračuna takoj ob spremembi okna, brez čakanja na ResizeObserver (sicer en izris s staro velikostjo).
+  const transform = $derived(`translate(${ui.view.nx * 100}%, ${ui.view.ny * 100}%) scale(${ui.view.s})`);
   const zoomLabel = $derived(
     ui.view.s.toLocaleString(i18n.lang === 'sl' ? 'sl-SI' : 'en-GB', { maximumFractionDigits: 1 }),
   );
@@ -260,7 +258,7 @@
       aria-pressed={ui.paths}
       aria-controls={ui.paths ? 'path-band' : undefined}
       data-testid="toggle-paths"
-      onclick={() => (ui.paths = !ui.paths)}
+      onclick={togglePaths}
     >
       {t('toolbar.paths')}
     </button>
@@ -289,6 +287,16 @@
       onclick={() => zoomBy(1.5)}
     >
       +
+    </button>
+    <button
+      type="button"
+      class="tool chip-cut-s on"
+      data-testid="fit-board"
+      title={t('toolbar.fitTitle')}
+      disabled={atHome}
+      onclick={home}
+    >
+      {t('toolbar.fit')}
     </button>
   </div>
 

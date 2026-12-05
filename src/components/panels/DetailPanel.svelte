@@ -8,12 +8,12 @@
     pinById,
     pinCategoryColor,
     pathsWithPart,
-    pinsInGroup,
     pinsOfHeader,
   } from '../../lib/board';
   import { code, exampleFor, sourceUrl } from '../../lib/code';
   import type { Part, Pin, Supply } from '../../lib/types';
-  import { focusPartOnBoard, select, ui } from '../../lib/ui.svelte';
+  import { select, ui } from '../../lib/ui.svelte';
+  import FocusDetail from './FocusDetail.svelte';
 
   /**
    * Kartica izbranega pina ali dela z zavihki Funkcije · Električno · Koda · Povezano.
@@ -37,10 +37,7 @@
   }
   const example = $derived(part ? exampleFor(part.id) : undefined);
   const partPaths = $derived(part ? pathsWithPart(part.id) : []);
-  function showPath(id: string) {
-    ui.paths = true;
-    ui.path = id;
-  }
+  const showPath = (id: string) => select({ kind: 'path', id });
   const tabs = $derived(pin ? PIN_TABS : part ? partTabs(part) : []);
 
   let chosen = $state<TabId>('functions');
@@ -72,18 +69,20 @@
 
   const fnText = (f: string) => (f.startsWith('fn:') ? t(`fn.${f.slice(3)}`) : f);
 
-  function choosePin(id: string) {
-    const keepGroup = ui.group;
-    select({ kind: 'pin', id });
-    if (keepGroup && pinById.get(id)?.groups.includes(keepGroup)) ui.group = keepGroup;
-  }
-  function choosePart(id: string) {
-    select({ kind: 'part', id });
-    focusPartOnBoard(id);
-  }
+  // Izbira iz Podrobnosti velja kot izbira od drugod: pogled jo prikaže (pravila v `select`, D-052).
+  const choosePin = (id: string) => select({ kind: 'pin', id });
+  const choosePart = (id: string) => select({ kind: 'part', id });
+  const focus = $derived.by(() => {
+    const s = ui.selected;
+    return s && (s.kind === 'path' || s.kind === 'group' || s.kind === 'compare')
+      ? { kind: s.kind, id: s.id }
+      : null;
+  });
 </script>
 
-{#if !pin && !part}
+{#if focus}
+  {#key `${focus.kind}-${focus.id}`}<FocusDetail {focus} />{/key}
+{:else if !pin && !part}
   <p class="placeholder" data-testid="details-empty">{t('details.empty')}</p>
 {:else}
   <div class="card" data-testid="details" data-selected={ui.selected?.id}>
@@ -283,14 +282,14 @@
             {#if pin}
               {#if pin.groups.length}
                 <h4 class="sect">{t('details.groups')}</h4>
-                <div class="chips">
+                <div class="chips" data-testid="pin-groups">
                   {#each pin.groups as g (g)}
                     <button
                       type="button"
                       class="chip"
                       aria-pressed={ui.group === g}
                       title={t('details.showGroup', { group: g })}
-                      onclick={() => (ui.group = g)}
+                      onclick={() => select({ kind: 'group', id: g })}
                     >
                       {g}
                     </button>
@@ -298,22 +297,6 @@
                 </div>
                 {#if ui.group && pin.groups.includes(ui.group)}
                   <p class="note">{t(`groups.${ui.group}`)}</p>
-                  <h4 class="sect">{t('details.groupPins', { group: ui.group })}</h4>
-                  <div class="chips" data-testid="group-pins">
-                    {#each pinsInGroup(ui.group) as gp (gp.id)}
-                      <button
-                        type="button"
-                        class="chip pin-chip"
-                        style:--cat={pinCategoryColor(gp.category)}
-                        aria-current={gp.id === pin.id ? 'true' : undefined}
-                        onclick={() => choosePin(gp.id)}
-                      >
-                        {gp.header === 'JDIGITAL' || gp.header === 'JANALOG'
-                          ? gp.label
-                          : `${gp.header} ${gp.label}`}
-                      </button>
-                    {/each}
-                  </div>
                 {/if}
               {/if}
               {@const hp = headerPart(pin.header)}
@@ -347,7 +330,7 @@
                       type="button"
                       class="chip pin-chip"
                       style:--cat={pinCategoryColor(p.category)}
-                      aria-pressed={ui.paths && ui.path === p.id}
+                      aria-pressed={ui.path === p.id}
                       onclick={() => showPath(p.id)}
                     >
                       {p.label[i18n.lang]}
@@ -628,8 +611,7 @@
     box-shadow: inset 0 0 0 1px #b4c5d3;
     cursor: pointer;
   }
-  .chip[aria-pressed='true'],
-  .chip[aria-current='true'] {
+  .chip[aria-pressed='true'] {
     box-shadow:
       inset 0 0 0 1px var(--focus),
       inset 0 -3px 0 var(--focus);
@@ -637,11 +619,6 @@
   .pin-chip {
     box-shadow:
       inset 0 0 0 1px #b4c5d3,
-      inset 3px 0 0 var(--cat);
-  }
-  .pin-chip[aria-current='true'] {
-    box-shadow:
-      inset 0 0 0 2px var(--focus),
       inset 3px 0 0 var(--cat);
   }
   .ds.ref {

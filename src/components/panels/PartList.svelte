@@ -1,14 +1,13 @@
 <script lang="ts">
   import { i18n, t } from '../../i18n/index.svelte';
   import { partCategoryColor, partsOn } from '../../lib/board';
-  import { focusPartOnBoard, same, select, ui } from '../../lib/ui.svelte';
+  import { same, select, ui } from '../../lib/ui.svelte';
 
   /** Seznam delov prikazane strani: klik izbere del, ga približa in označi na plošči. */
   const parts = $derived(partsOn(ui.side));
 
   function choose(id: string) {
     select({ kind: 'part', id });
-    focusPartOnBoard(id);
   }
 </script>
 

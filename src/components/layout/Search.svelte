@@ -3,7 +3,7 @@
   import { partById, partCategoryColor, pinById, pinCategoryColor } from '../../lib/board';
   import { portal } from '../../lib/portal';
   import { search, type Hit } from '../../lib/search';
-  import { focusPartOnBoard, select, ui } from '../../lib/ui.svelte';
+  import { select, ui } from '../../lib/ui.svelte';
 
   /**
    * Iskalnik pinov in funkcij (combobox): zadetki se označijo na plošči, seznam pod poljem pokaže
@@ -38,7 +38,6 @@
 
   function choose(h: Hit) {
     select({ kind: h.kind, id: h.id });
-    if (h.kind === 'part') focusPartOnBoard(h.id);
     open = false;
     active = -1;
   }

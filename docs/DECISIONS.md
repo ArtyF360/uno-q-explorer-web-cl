@@ -245,6 +245,8 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Ilustracija plošče in HUD okvirji so **piksel za pikslom enaki** (0 različnih pikslov v območju plošče).
 - Razlike (≈ 10 % pikslov pri vseh petih preglednih posnetkih) so samo v pričakovanih spremembah faze 1: seznam
   komponent, omogočena gumba Oznake pinov in ±, prikaz povečave, odstranjeno besedilo »Na voljo v fazi 1« v podrobnostih.
+- Po pregledu PR #4 (commit `e669cc1`): spremenjen samo `selected-d13-1920x1080-sl` – 1024 px v besedilu povezave
+  »Datasheet rev. 16, stran 28« (pregledano, druge razlike ni).
 - Nova posnetka: `hotspots-outline-1280x720-sl` (vse vroče točke se vidno pokrivajo s pini, konektorji, čipi in
   luknjami) in `selected-d13-1920x1080-sl` (izbran D13, obroba SPI2, oznake, zavihek Povezano).
 

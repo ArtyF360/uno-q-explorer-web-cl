@@ -101,9 +101,14 @@ v `docs/ROADMAP.md` (»Priprava za pomočnika projekta«), da ga ne gradimo pred
 
 - Lokalno: `npm run verify` zelen – lint, svelte-check, **43 unit**, build + check-dist, **34 functional e2e**.
 - `npm run check:datasheet`: OK (uradni URL = revizija 16).
-- Vizualni posnetki: besedilo povezave se je spremenilo (»Datasheet rev. 16, stran 28«), zato posnetek
-  `selected-d13-1920x1080-sl` ustvari znova workflow »Visual baselines« (pregled razlik v PR-ju). S tem se prvič izvede
-  tudi nov korak, ki po commitu posnetkov sam zažene CI (P1-INFRA-001).
+- CI na `321b7ee` (pull_request): uspešen.
+- Workflow »Visual baselines« (oznaka na PR #4): primerjava je pokazala samo vizualne razlike, zato je ustvaril nove
+  posnetke. Spremenil se je samo `selected-d13-1920x1080-sl`: 1024 px (0,05 %), vse v besedilu povezave
+  »Datasheet, stran 28« → »Datasheet rev. 16, stran 28« (pregledano, D-030). Commit `e669cc1`.
+- Nov korak je nato sam zagnal CI na `e669cc1` (`workflow_dispatch`): **uspešen** – P1-INFRA-001 je preverjen v praksi.
+- **Opažanje:** CI na `321b7ee` je bil zelen, čeprav se je besedilo povezave spremenilo, ker 1024 px ostane pod toleranco
+  vizualnega testa (`maxDiffPixelRatio: 0.002` ≈ 4100 px pri 1920 × 1080). Majhne spremembe besedila zato preverjajo
+  funkcionalni testi (npr. besedilo povezave). Zapisano kot KI-014 s predlogom za strožjo toleranco.
 
 ## Odgovor neodvisnemu pregledovalcu
 

@@ -5,6 +5,8 @@
 - PR #3: 5 ugotovitev, vse **FIXED** (`docs/reviews/infra-pr03-review.md`, D-031, D-032).
 - PR #4: 6 ugotovitev – 5 **FIXED**, 1 **DEFERRED** v fazo 4 (`docs/reviews/phase-01-pr04-review.md`, D-033–D-035).
 - Popravki PR #3 so združeni v vejo faze 1. Lokalno `npm run verify` zelen (43 unit, 34 functional e2e).
+- CI: PR #3 (`733c2cf`) uspešen; PR #4 (`321b7ee`) uspešen; nov posnetek (`e669cc1`, samo besedilo povezave) in
+  samodejni CI na tem commitu uspešen (P1-INFRA-001 preverjen). Opažanje o toleranci vizualnega testa: KI-014.
 
 ## Faza 1 · Zgornja stran – na veji `claude/phase-1-top-side` (5. 12. 2026)
 

@@ -21,7 +21,10 @@
   const iface = $derived(board.helper.interfaces.find((i) => i.id === ifaceId));
   const advice = $derived(iface && supply && signalVolt ? advise(iface, supply, signalVolt) : null);
 
+  // Panel ostane nameščen tudi v drugih načinih (D-057): oznake postavi samo v učnem načinu, ob vrnitvi
+  // vanj pa predlog spet pokaže na plošči.
   $effect(() => {
+    if (ui.mode !== 'learn') return;
     if (!advice) {
       ui.marks = {};
       return;

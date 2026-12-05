@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { i18n, t } from '../../../i18n/index.svelte';
   import { board, datasheetUrl, homeSide, partById, pinById } from '../../../lib/board';
   import { QUIZ_LENGTH, accepts, answersOf, shuffled } from '../../../lib/learn';
@@ -25,6 +26,8 @@
   let revealed = $state(false);
   let feedback = $state<{ ok: boolean; text: string } | null>(null);
   let finished = $state(false);
+  /** Pravilen odgovor s plošče (za ponovno oznako ob vrnitvi v učni način). */
+  let picked = $state<Selection | null>(null);
 
   const q = $derived(questions[index]);
 
@@ -46,6 +49,7 @@
     solved = false;
     revealed = false;
     feedback = null;
+    picked = null;
     ui.marks = {};
     select(null);
     fitBoard();
@@ -57,6 +61,7 @@
     if (accepts(q, sel)) {
       solved = true;
       if (!revealed) score++;
+      picked = sel;
       feedback = { ok: true, text: t('learn.quiz.correctItem', { name: nameOf(sel) }) };
       ui.marks = markAll([sel], 'ok');
       setPickListener(null);
@@ -106,6 +111,20 @@
   }
 
   $effect(() => () => setPickListener(null));
+
+  /**
+   * Ob vrnitvi v učni način (D-057) kviz nadaljuje pri istem vprašanju: menjava načina je počistila oznake in
+   * poslušalca klikov (D-052), zato ju tu spet postavimo; točke in napredek ostanejo.
+   */
+  $effect(() => {
+    if (ui.mode !== 'learn') return;
+    untrack(() => {
+      if (!q || finished) return;
+      if (q.type === 'find' && !solved) setPickListener(onPick);
+      if (revealed && q.type === 'find') ui.marks = markAll(answersOf(q), 'hint');
+      else if (picked) ui.marks = markAll([picked], 'ok');
+    });
+  });
 </script>
 
 <div class="mp" data-testid="quiz">

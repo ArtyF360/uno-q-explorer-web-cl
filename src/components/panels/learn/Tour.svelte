@@ -1,6 +1,7 @@
 <script lang="ts">
   import { i18n, t } from '../../../i18n/index.svelte';
   import { board, homeSide, partById, pinById } from '../../../lib/board';
+  import { untrack } from 'svelte';
   import { markAll, resetContext, select, ui } from '../../../lib/ui.svelte';
 
   /**
@@ -22,6 +23,14 @@
     select(s);
     ui.marks = markAll([s], 'hint');
   }
+
+  // Ob vrnitvi v učni način (D-057) ogled nadaljuje pri istem koraku: korak je spet izbran in označen.
+  $effect(() => {
+    if (ui.mode !== 'learn') return;
+    untrack(() => {
+      if (cur) go(step);
+    });
+  });
 </script>
 
 <div class="mp" data-testid="tour">

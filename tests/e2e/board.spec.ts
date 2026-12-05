@@ -132,7 +132,7 @@ test('ARIA: every tab controls an existing panel; the tooltip describes the hots
     await expect(page.locator(`#${id}`)).toHaveCount(1);
     await expect(page.locator(`#${id}`)).toHaveAttribute('role', 'tabpanel');
   }
-  await expect(page.locator('[role=tabpanel]:not([hidden])')).toHaveCount(1);
+  await expect(page.getByRole('tabpanel')).toHaveCount(1);
   await page.locator('#pin-A0').hover();
   await expect(page.locator('#pin-A0')).toHaveAttribute('aria-describedby', 'board-tooltip');
   await expect(page.locator('#board-tooltip')).toBeVisible();

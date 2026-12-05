@@ -1,5 +1,15 @@
 # Napredek
 
+## Prilagodljiv delovni prostor – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
+
+- PR #7 združen v `main` (`1e7e73f`), objava na Pages preverjena (60 / 60 e2e proti objavljeni strani).
+- **Postavitev po načinih (D-057):** raziskovanje / primerjava 20 / 55 / 25 %, učni način 46 / 28 / 26 %; stolpci se
+  prerazporedijo brez ponovne namestitve, učne dejavnosti se ob vrnitvi nadaljujejo, KI-025 rešen.
+- **Testi:** `npm run verify` zelen – 94 unit, 73 functional e2e (+ 13 v `workspace.spec.ts`: razmerja pri
+  1280 × 720, 1440 × 900, 1920 × 1080, 2560 × 1440, 3840 × 2160, brez prelivanja, ohranjanje stanja, sprememba okna).
+  Tisk preverjen. Vizualni posnetki se spremenijo (širši stranski stolpci) – novi iz workflowa »Visual baselines«.
+- Odloženo (P3): KI-028 (okna, ožja od 1280 px).
+
 ## Faza 4 in končna izdaja v1.0 – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 
 - **Zaključna dopolnitev pred objavo** (po potrditvi UX popravka, `c1bfaab`, CI #34): primerjava z UNO R3 iz uradnega

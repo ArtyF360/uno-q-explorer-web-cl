@@ -538,3 +538,29 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
   zato je bil prvi izris po spremembi okna lahko s staro velikostjo.
 - Popravek: `translate(nx · 100 %, ny · 100 %)` glede na `.viewport` (inset: 0 = okvir plošče). Vrednost je enaka,
   brskalnik jo preračuna takoj ob spremembi okna. Test ni spremenjen; 30 / 30 ponovitev uspešnih.
+
+## D-057 · Prilagodljiv delovni prostor: raziskovanje in učni način (5. 12. 2026)
+
+- **Prej:** v vseh načinih isti stolpci `17rem | 1fr | 22rem` (≈ 19 / 57 / 24 %); levi panel (Komponente,
+  Primerjava, Učni način) je bil izbran z `{#if}`, zato se je ob menjavi načina na novo namestil (izgubljen korak
+  ogleda, kviz, izbire pomočnika). Učni panel je bil ozek, zavihki so se pri 1280 × 720 prelomili (KI-025).
+- **Preslikava zahteve:** »Navigacija« = stranski panel (Komponente / Primerjava), »Glavna vsebina« = plošča,
+  »Project Helper« = desni stolpec Podrobnosti + legenda (v raziskovanju ostane desno). Naš zavihek »Pomočnik
+  projekta« ostane v učnem panelu (vedenje pomočnika se ne spreminja).
+- **Raziskovanje / primerjava:** stranski panel · plošča · Podrobnosti =
+  `clamp(17rem, 20%, 30rem) | minmax(0, 1fr) | clamp(22rem, 25%, 36rem)` ≈ 20 / 55 / 25 %.
+- **Učni način:** plošča · učni panel · Podrobnosti =
+  `minmax(0, 1fr) | clamp(20rem, 28%, 38rem) | clamp(20rem, 26%, 34rem)` ≈ 46 / 28 / 26 %. Učni panel je dovolj širok
+  za zavihke v eni vrstici; plošča ostane v celoti vidna.
+- **Brez ponovne namestitve:** trije stolpci so elementi ključenega `{#each}` (`aside`, `board`, `right`); ob menjavi
+  načina Svelte premakne obstoječa vozlišča DOM, zato vrstni red fokusa sledi vidnemu vrstnemu redu, plošča in
+  Podrobnosti pa ostanejo isti elementi (preverja `tests/e2e/workspace.spec.ts`). Paneli načinov so v enem okvirju,
+  skriti z atributom `hidden` (ni v drevesu dostopnosti), a ostanejo nameščeni.
+- **Nadaljevanje dejavnosti:** D-052 ostane – menjava načina počisti izbiro, oznake, iskanje in poslušalca klika.
+  Ob vrnitvi v učni način ogled spet pokaže trenutni korak, kviz spet sprejme klik na ploščo in pokaže svojo oznako,
+  pomočnik spet označi predlagane pine. Vsebina, logika in točkovanje se ne spremenijo.
+- **Prehod:** stolpca drsita 260 ms (`cubicOut`, samo `transform`); pri `prefers-reduced-motion: reduce` brez
+  animacije.
+- **Brez dodatnih prelomnih točk:** `body { min-width: 1280px }` ostane (mobilne različice ni); `clamp` zadrži
+  razmerja od 1280 do 3840 px, pod 1280 px stran vodoravno drsi (KI-028). Tisk: stranski panel skrit, plošča in
+  Podrobnosti drug ob drugem.

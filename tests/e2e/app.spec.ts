@@ -71,13 +71,10 @@ test('legend lists all ten categories from the handover palette', async ({ page 
   await expect(page.locator('#legend-list')).toContainText('MIPI-CSI (kamera)');
 });
 
-test('features of later phases are visibly disabled', async ({ page }) => {
+test('all header views and tools are enabled', async ({ page }) => {
   await open(page);
-  await expect(page.getByRole('button', { name: 'Spodnja stran' })).toBeEnabled();
-  await expect(page.getByTestId('export')).toBeEnabled();
-  await expect(page.getByTestId('search')).toBeEnabled();
-  await expect(page.getByTestId('view-compare')).toBeDisabled();
-  await expect(page.getByTestId('view-learn')).toBeDisabled();
+  for (const id of ['view-top', 'view-bottom', 'view-compare', 'view-learn', 'export', 'search'])
+    await expect(page.getByTestId(id), id).toBeEnabled();
 });
 
 test('language buttons are reachable with the keyboard', async ({ page }) => {

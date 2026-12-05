@@ -4,6 +4,18 @@ Oblika po [Keep a Changelog](https://keepachangelog.com/sl/1.1.0/); različice p
 
 ## [Unreleased]
 
+## [1.0.0] – kandidat za izdajo (čaka končni pregled in potrditev)
+
+### Faza 4 · Učenje in zaključni pregled
+
+- Primerjava z UNO R3: kaj je po datasheetu UNO Q združljivo z UNO, na kaj paziti in kaj UNO Q doda (D-047).
+- Učni način: kviz (8 naključnih vprašanj, klik na ploščo ali izbira odgovora, pomoč po dveh poskusih), vodeni ogled
+  v 12 korakih, pomočnik projekta (pini, napajanje in opozorila glede na vrsto senzorja in napetost) (D-048, D-049).
+- Način v URL (`#view=compare`, `#view=learn`); vsi zavihki glave delujejo.
+- Okrasno ožičenje PCB v ozadju (D-050); tisk tudi v novih načinih.
+- Testi: 84 unit (+ primerjava, kviz, ogled, pravila pomočnika), 50 functional e2e (+ 6: primerjava, celoten kviz,
+  napačen odgovor in pomoč, ogled, pomočnik, tipkovnica in angleščina, axe v vseh novih stanjih).
+
 ### Sklop faz 2 + 3 · Raziskovanje in deljenje
 
 - Spodnja stran: 120 pinov B1 JMISC in B2 JMEDIA (str. 22–26), deli JMEDIA, JMISC, STM32U585, eMMC, kristala;

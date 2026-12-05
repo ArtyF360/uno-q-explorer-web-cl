@@ -5,6 +5,14 @@ preprosto razlago, tehnične podatke in primer kode. Besedila so v slovenščini
 
 Vsi tehnični podatki prihajajo iz _Arduino UNO Q User Manual_ (SKU ABX00162 / ABX00173, revizija 16).
 
+## Funkcije (v1.0)
+
+- Zgornja in spodnja stran plošče s 3D obratom; vsi pini in deli so klikljivi in dosegljivi s tipkovnico.
+- Podrobnosti z zavihki Funkcije · Električno · Koda · Povezano, opozorila o napetosti (3,3 V / 1,8 V / 5 V).
+- Iskanje (SPI, A0, PWM, I²C …), filtri kategorij, signalne poti iz datasheeta, primeri kode Arduino App Lab.
+- Primerjava z UNO R3, učni način (kviz, vodeni ogled) in pomočnik projekta.
+- Povezava na pogled (`#pin=D13`, `#view=learn`), izvoz PNG in PDF, preklop SL / EN.
+
 ## Razvoj
 
 Potrebuješ Node.js 22 (glej `.nvmrc`).

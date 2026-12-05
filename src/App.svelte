@@ -6,10 +6,12 @@
   import PartList from './components/panels/PartList.svelte';
   import DetailPanel from './components/panels/DetailPanel.svelte';
   import SpecsStrip from './components/panels/SpecsStrip.svelte';
+  import ComparePanel from './components/panels/ComparePanel.svelte';
+  import LearnPanel from './components/panels/LearnPanel.svelte';
   import { i18n, t } from './i18n/index.svelte';
   import { homeSide, partById, pinById } from './lib/board';
   import { formatHash, parseHash } from './lib/hash';
-  import { select, showSide, ui } from './lib/ui.svelte';
+  import { select, setMode, showSide, ui } from './lib/ui.svelte';
 
   // <html lang> sledi izbranemu jeziku (preklop brez ponovnega nalaganja).
   $effect(() => {
@@ -17,9 +19,10 @@
     document.title = `${t('app.title')} – ${t('app.tagline')}`;
   });
 
-  // Stanje v URL: #pin=D13, #part=stm32u585, #side=bottom (povezavo lahko deliš).
+  // Stanje v URL: #pin=D13, #part=stm32u585, #side=bottom, #view=compare (povezavo lahko deliš).
   function applyHash() {
     const h = parseHash(location.hash);
+    if (h.mode !== ui.mode) setMode(h.mode);
     const sel = h.selected;
     const exists = sel && (sel.kind === 'pin' ? pinById.has(sel.id) : partById.has(sel.id));
     if (h.side) showSide(h.side);
@@ -34,7 +37,7 @@
   });
   $effect(() => {
     const sel = ui.selected;
-    const hash = formatHash(sel, ui.side, sel ? homeSide(sel) : null);
+    const hash = formatHash(sel, ui.side, sel ? homeSide(sel) : null, ui.mode);
     if (hash !== location.hash) history.replaceState(null, '', hash || location.pathname + location.search);
   });
 
@@ -56,9 +59,19 @@
   </div>
 
   <main class="main">
-    <HudFrame id="parts" title={t('parts.title')} icon="list" cat="var(--cat-digital)" class="col">
-      <PartList />
-    </HudFrame>
+    {#if ui.mode === 'compare'}
+      <HudFrame id="compare" title={t('compare.frame')} icon="list" cat="var(--cat-analog)" class="col">
+        <ComparePanel />
+      </HudFrame>
+    {:else if ui.mode === 'learn'}
+      <HudFrame id="learn" title={t('learn.title')} icon="info" cat="var(--cat-soc-gpio)" class="col">
+        <LearnPanel />
+      </HudFrame>
+    {:else}
+      <HudFrame id="parts" title={t('parts.title')} icon="list" cat="var(--cat-digital)" class="col">
+        <PartList />
+      </HudFrame>
+    {/if}
 
     <HudFrame id="board" title={t('board.title')} icon="board" cat="var(--cat-mipi-dsi)" class="col">
       <BoardStage />
@@ -113,7 +126,10 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    /* Okrasno ožičenje PCB (KI-005): bledo, za okvirji, nikoli ne vodi do pinov. */
     background:
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='448' viewBox='0 0 640 448'><g fill='none' stroke='%234e9db4' stroke-opacity='0.16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M0 56h120l32 32h168'/><path d='M0 72h112l32 32h96l24 24v64'/><path d='M640 40H500l-28 28v92l20 20h148'/><path d='M380 0v52l-24 24h-60'/><path d='M396 0v60l-28 28H300'/><path d='M60 448V340l28-28h132l20-20'/><path d='M76 448V348l24-24h128'/><path d='M640 300H540l-36 36v112'/><path d='M640 316H548l-28 28v104'/><path d='M0 240h48l24-24h60'/><path d='M420 448V400l20-20h70'/></g><g fill='%23f3f8fb' stroke='%234e9db4' stroke-opacity='0.22' stroke-width='2'><circle cx='320' cy='88' r='5'/><circle cx='264' cy='192' r='5'/><circle cx='296' cy='76' r='5'/><circle cx='300' cy='88' r='4'/><circle cx='240' cy='292' r='5'/><circle cx='228' cy='324' r='5'/><circle cx='132' cy='216' r='5'/><circle cx='510' cy='380' r='5'/><circle cx='492' cy='180' r='5'/></g></svg>")
+        0 0 / 40rem 28rem,
       linear-gradient(rgba(165, 189, 205, 0.22) 1px, transparent 1px) 0 0 / 2rem 2rem,
       linear-gradient(90deg, rgba(165, 189, 205, 0.22) 1px, transparent 1px) 0 0 / 2rem 2rem,
       linear-gradient(rgba(78, 157, 180, 0.12) 1px, transparent 1px) 0 0 / 8rem 8rem,

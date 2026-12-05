@@ -413,3 +413,57 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
 - Šest postavk s stranmi datasheeta (MPU, MCU, brezžično, USB-C, napajanje, logika) in tabela ABX00162 2 GB / 16 GB
   proti ABX00173 4 GB / 32 GB (str. 6) z opombo, da datasheet za App Lab neposredno na plošči priporoča 4 GB (str. 31).
 - Brezžično: »Wi-Fi 5 (dvopasovni) · Bluetooth 5.1«. Frekvenčnih pasov 2,4 / 5 GHz datasheet ne navaja, zato jih ni.
+
+## D-047 · Primerjava z UNO R3 samo iz trditev datasheeta UNO Q (5. 12. 2026)
+
+- Predajni opis zahteva »kateri pini so združljivi in kaj je novo«. Edini vir (datasheet UNO Q rev 16) ne vsebuje
+  podatkov o UNO R3, zato podatkov o R3 ne navajamo (ne po spominu, ne iz drugih virov).
+- Primerjava pokaže, kar datasheet UNO Q **sam** pove o združljivosti z UNO, v treh skupinah:
+  - **Združljivo z UNO:** ščiti UNO na JDIGITAL in JANALOG (str. 9), oblika in luknje UNO (str. 35), IOREF za ščite
+    (str. 30);
+  - **Bodi previden:** logika 3,3 V (str. 28), A0–A5 in D3 ne prenesejo 5 V (str. 21), preveri napetosti pri
+    ščitih in nastavkih (str. 16);
+  - **Dodatno na UNO Q:** procesor z Linuxom, Bridge, Wi‑Fi / Bluetooth, USB-C s sliko, lučke, QWIIC / JSPI / JCTL,
+    B1 / B2. Besedilo ne trdi, da UNO R3 česa nima.
+- Uvod izrecno pove, da datasheet podatkov o UNO R3 ne navaja. Unit test prepove »R3« v besedilih postavk.
+- Na plošči: zeleno združljivo, vijolično (črtkano) dodatno; izbrana vrstica označi samo svoje dele / pine
+  (oranžno za »Bodi previden«). Barva ni edini nosilec pomena (besedilo v panelu).
+- Odprto vprašanje za uporabnika: KI-022.
+
+## D-048 · Učni način in primerjava v levem stolpcu (5. 12. 2026)
+
+- V načinih Primerjava in Učni način levi stolpec (Komponente) zamenja panel načina. Plošča ostane enako velika,
+  desni panel Podrobnosti pa razloži vsak klik (tudi med kvizom). Pas nad ploščo bi ploščo pomanjšal.
+- Način je v URL (`#view=compare`, `#view=learn`), zgornja / spodnja stran sta način raziskovanja.
+- Splošne oznake vročih točk (`data-mark`: `ok`, `warn`, `new`, `hint`) uporabljajo primerjava, kviz, ogled in
+  pomočnik; ob menjavi načina ali zavihka se počistijo.
+- **Kviz:** 8 naključnih vprašanj iz `board.json` (`quiz`): »Kje je …?« (klik ali Enter na plošči; pravilni so vsi pini
+  skupine, npr. vsi pini SPI2) in vprašanja z izbiro odgovora z razlago in stranjo datasheeta. Po dveh napačnih
+  poskusih se pokaže gumb »Pokaži odgovor« (označi vse pravilne, po potrebi obrne ploščo); točka samo brez pomoči.
+  Odgovori vprašanj z izbiro so preverjeni proti `board.json` (unit test).
+- **Vodeni ogled:** 12 korakov (`tour`), besedilo je opis dela / pina iz `board.json` (brez novih tehničnih trditev).
+  Korak izbere in označi del brez približevanja (pregled nad ploščo ostane), del na spodnji strani obrne ploščo.
+
+## D-049 · Pomočnik projekta po vrsti senzorja, ne po modelu (5. 12. 2026)
+
+- Predajni opis kot primer navaja DHT22 in ultrazvočni senzor. Podatkov o senzorjih datasheet UNO Q ne vsebuje,
+  zato otrok izbere **kako senzor pošilja podatke** (digitalno, analogno, PWM, I²C, SPI, UART) in **njegovo napetost**
+  (3,3 V, 5 V, ne vem). Primer iz opisa je ponazoritev (pravilo projekta).
+- Predlogi so samo pini MCU 3,3 V na JDIGITAL, JANALOG, JSPI in QWIIC (nikoli 1,8 V MPU pini – opomba).
+- Pravila (vsa s stranjo datasheeta): 3,3 V → +3V3 (pri I²C napajanje QWIIC); 5 V → +5V (5V_SYS, »največjega toka
+  datasheet ne navaja«, D-034), brez pinov, ki 5 V ne prenesejo (D3), pretvornik nivojev za 5 V signale
+  (str. 21, 28), delilnik / buffer pri analognih vhodih (str. 21), upori pull-up samo na 3,3 V pri A4 / A5 (str. 21),
+  CS na JDIGITAL pri SPI (str. 21); »ne vem« → najprej preveri, do takrat 3,3 V.
+- Na plošči zeleno predlagani signalni pini, oranžno pri 5 V analogno / I²C (potrebna dodatna vezava), rumeno
+  napajanje in masa; pin QWIIC brez lege (KI-009) označi konektor.
+
+## D-050 · Okrasno ožičenje PCB v ozadju (5. 12. 2026)
+
+- Predajni opis zahteva PCB ožičenje v praznih prostorih ozadja (KI-005). Dodano kot bled vzorec SVG (16–22 %
+  prosojnosti) v ozadju aplikacije, za okvirji; nikoli ne seže na ploščo in ne povezuje pinov.
+
+## D-051 · Kandidat za izdajo v1.0 (5. 12. 2026)
+
+- Različica paketa 1.0.0. Oznaka `v1.0.0` (Git tag) in objava šele po končnem neodvisnem pregledu in potrditvi
+  uporabnika (združitev v `main`).
+- Neblokirajoče izboljšave ostanejo v `KNOWN-ISSUES.md` za morebitne nadaljnje različice.

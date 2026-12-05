@@ -194,6 +194,7 @@
         class:selected={same(ui.selected, sel)}
         class:match={matches.includes(`part-${part.id}`)}
         class:on-path={part.id in pathParts}
+        data-mark={ui.marks[`part-${part.id}`]}
         style:--cat={partCategoryColor(part.category)}
         role="button"
         tabindex={part.id === partStop ? 0 : -1}
@@ -237,6 +238,7 @@
         class:related={related.includes(pin.id) && !same(ui.selected, sel)}
         class:match={matches.includes(`pin-${pin.id}`)}
         class:dim={ui.hidden.includes(pin.category)}
+        data-mark={ui.marks[`pin-${pin.id}`]}
         style:--cat={pinCategoryColor(pin.category)}
         role="button"
         tabindex={pin.id === pinStop ? 0 : -1}
@@ -358,6 +360,31 @@
   }
   .part.match .shape {
     fill: rgba(255, 214, 0, 0.1);
+  }
+  /* Oznake načinov (primerjava, kviz, ogled, pomočnik); pomen vedno razloži tudi besedilo v panelu. */
+  [data-mark] .shape {
+    stroke-width: 3;
+    filter: drop-shadow(0 0 1.5px #ffffff);
+  }
+  [data-mark='ok'] .shape {
+    fill: rgba(56, 224, 138, 0.22);
+    stroke: #38e08a;
+  }
+  [data-mark='warn'] .shape {
+    fill: rgba(255, 176, 32, 0.3);
+    stroke: #ffb020;
+  }
+  [data-mark='new'] .shape {
+    fill: rgba(214, 186, 255, 0.18);
+    stroke: #d6baff;
+    stroke-dasharray: 5 2.5;
+  }
+  [data-mark='hint'] .shape {
+    fill: rgba(255, 214, 0, 0.3);
+    stroke: #ffd400;
+  }
+  .part[data-mark] .shape {
+    fill-opacity: 0.5;
   }
   .part.on-path .shape {
     fill: rgba(255, 255, 255, 0.14);

@@ -96,6 +96,54 @@ export interface Specs {
   variantNotePage: number;
 }
 
+/** Primerjava z UNO R3: samo trditve datasheeta UNO Q o združljivosti z UNO (D-047). */
+export type MarkTone = 'ok' | 'warn' | 'new' | 'hint';
+export interface CompareItem {
+  id: string;
+  label: Localized;
+  text: Localized;
+  parts: string[];
+  pins: string[];
+  page: number;
+}
+export interface CompareGroup {
+  id: 'compatible' | 'careful' | 'added';
+  tone: MarkTone;
+  items: CompareItem[];
+}
+
+export type QuizQuestion =
+  | {
+      id: string;
+      type: 'find';
+      prompt: Localized;
+      accept: { parts: string[]; pins: string[]; groups: string[] };
+    }
+  | {
+      id: string;
+      type: 'choice';
+      prompt: Localized;
+      options: Localized[];
+      answer: number;
+      explain: Localized;
+      page: number;
+    };
+
+export interface HelperInterface {
+  id: string;
+  label: Localized;
+  pins: string[];
+  power3v3?: string;
+  gnd?: string;
+}
+export interface Helper {
+  interfaces: HelperInterface[];
+  power3v3: string;
+  power5v: string;
+  gnd: string;
+  notes: Record<string, { text: Localized; page: number }>;
+}
+
 export interface Board {
   meta: {
     datasheet: {
@@ -119,6 +167,10 @@ export interface Board {
   parts: Part[];
   paths: SignalPath[];
   specs: Specs;
+  compare: { groups: CompareGroup[] };
+  quiz: QuizQuestion[];
+  tour: Selection[];
+  helper: Helper;
 }
 
 export interface Box {
@@ -129,5 +181,7 @@ export interface Box {
 }
 
 export type Selection = { kind: 'pin' | 'part'; id: string };
+/** Način glave: raziskovanje (zgornja / spodnja stran), primerjava z UNO R3, učni način. */
+export type Mode = 'explore' | 'compare' | 'learn';
 
 export type PlacedPin = Pin & { x: number; y: number };

@@ -1,4 +1,4 @@
-import type { Selection, Side } from './types';
+import type { MarkTone, Mode, Selection, Side } from './types';
 import { HOME, type View } from './geometry';
 import { homeSide, pinById, visibleOn } from './board';
 
@@ -24,6 +24,10 @@ export const ui = $state<{
   paths: boolean;
   /** Izbrana signalna pot. */
   path: string | null;
+  /** Način: raziskovanje, primerjava z UNO R3 ali učni način. */
+  mode: Mode;
+  /** Oznake vročih točk (`pin-D13`, `part-qwiic`) za primerjavo, kviz, ogled in pomočnika. */
+  marks: Record<string, MarkTone>;
 }>({
   selected: null,
   hovered: null,
@@ -37,7 +41,28 @@ export const ui = $state<{
   query: '',
   paths: false,
   path: null,
+  mode: 'explore',
+  marks: {},
 });
+
+/** Oznake za seznam pinov in delov (ključ `pin-…` / `part-…`). */
+export function markAll(sels: Selection[], tone: MarkTone): Record<string, MarkTone> {
+  return Object.fromEntries(sels.map((s) => [`${s.kind}-${s.id}`, tone]));
+}
+
+type PickListener = (sel: Selection) => void;
+let pickListener: PickListener | null = null;
+/** Kviz posluša izbire na plošči (tudi ponovni klik na isti pin). */
+export function setPickListener(fn: PickListener | null): void {
+  pickListener = fn;
+}
+
+/** Preklopi način glave; zgornja / spodnja stran sta raziskovanje. */
+export function setMode(mode: Mode, side?: Side): void {
+  ui.mode = mode;
+  ui.marks = {};
+  if (side) showSide(side);
+}
 
 export function same(a: Selection | null, b: Selection | null): boolean {
   return !!a && !!b && a.kind === b.kind && a.id === b.id;
@@ -67,4 +92,5 @@ export function select(sel: Selection | null): void {
   if (sel && !visibleOn(sel, ui.side)) showSide(homeSide(sel));
   ui.selected = sel;
   ui.group = sel?.kind === 'pin' ? (pinById.get(sel.id)?.groups[0] ?? null) : null;
+  if (sel) pickListener?.(sel);
 }

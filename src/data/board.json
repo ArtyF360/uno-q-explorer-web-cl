@@ -5050,5 +5050,713 @@
       "en": "For Arduino App Lab running directly on the board, the datasheet recommends the 4 GB variant."
     },
     "variantNotePage": 31
+  },
+  "compare": {
+    "groups": [
+      {
+        "id": "compatible",
+        "tone": "ok",
+        "items": [
+          {
+            "id": "shields",
+            "label": {
+              "sl": "Ščiti UNO",
+              "en": "UNO shields"
+            },
+            "text": {
+              "sl": "Ščiti (shields) za UNO se priključijo na konektorja JDIGITAL in JANALOG.",
+              "en": "Arduino UNO shields connect to the JDIGITAL and JANALOG headers."
+            },
+            "parts": ["jdigital", "janalog"],
+            "pins": [],
+            "page": 9
+          },
+          {
+            "id": "form",
+            "label": {
+              "sl": "Oblika in luknje",
+              "en": "Shape and holes"
+            },
+            "text": {
+              "sl": "Oblika plošče in razpored lukenj za vijake sta združljiva z obliko UNO. Plošča meri 68,58 × 53,34 mm.",
+              "en": "The board outline and hole pattern are compatible with the UNO form factor. The board measures 68.58 × 53.34 mm."
+            },
+            "parts": ["mounting-holes"],
+            "pins": [],
+            "page": 35
+          },
+          {
+            "id": "ioref",
+            "label": {
+              "sl": "IOREF za ščite",
+              "en": "IOREF for shields"
+            },
+            "text": {
+              "sl": "IOREF je povezan s 3,3 V. Ščitom služi kot referenca napetosti. Po njem ne smeš pripeljati napajanja nazaj v ploščo.",
+              "en": "IOREF is connected to 3.3 V. It is a voltage reference for shields. Do not use it to feed power back into the board."
+            },
+            "parts": [],
+            "pins": ["IOREF"],
+            "page": 30
+          }
+        ]
+      },
+      {
+        "id": "careful",
+        "tone": "warn",
+        "items": [
+          {
+            "id": "logic",
+            "label": {
+              "sl": "Logika 3,3 V",
+              "en": "3.3 V logic"
+            },
+            "text": {
+              "sl": "Vsi pini JDIGITAL delajo s 3,3 V logiko. Večina jih prenese 5 V kot vhod.",
+              "en": "All JDIGITAL pins use 3.3 V logic. Most of them tolerate 5 V as inputs."
+            },
+            "parts": ["jdigital"],
+            "pins": [],
+            "page": 28
+          },
+          {
+            "id": "no5v",
+            "label": {
+              "sl": "Ti pini ne prenesejo 5 V",
+              "en": "These pins do not tolerate 5 V"
+            },
+            "text": {
+              "sl": "Analogni vhodi A0–A5 ne prenesejo 5 V (največ približno 3,3 V). D3 ne prenese 5 V v nobenem načinu.",
+              "en": "The analog inputs A0–A5 do not tolerate 5 V (about 3.3 V at most). D3 does not tolerate 5 V in any mode."
+            },
+            "parts": [],
+            "pins": ["A0", "A1", "A2", "A3", "A4", "A5", "D3"],
+            "page": 21
+          },
+          {
+            "id": "levels",
+            "label": {
+              "sl": "Preveri napetosti",
+              "en": "Check the voltages"
+            },
+            "text": {
+              "sl": "Ko priklopiš ščit, nastavek ali drugo vezje, vedno preveri napetostne nivoje.",
+              "en": "When you attach a shield, a carrier or other circuits, always check the voltage levels."
+            },
+            "parts": [],
+            "pins": [],
+            "page": 16
+          }
+        ]
+      },
+      {
+        "id": "added",
+        "tone": "new",
+        "items": [
+          {
+            "id": "mpu",
+            "label": {
+              "sl": "Procesor z Linuxom",
+              "en": "Processor running Linux"
+            },
+            "text": {
+              "sl": "Procesor QRB2210 z Linuxom, delovni pomnilnik in pomnilnik eMMC.",
+              "en": "The QRB2210 processor running Linux, working memory and eMMC storage."
+            },
+            "parts": ["qrb2210", "lpddr4x", "emmc"],
+            "pins": [],
+            "page": 6
+          },
+          {
+            "id": "bridge",
+            "label": {
+              "sl": "Dva možgana",
+              "en": "Two brains"
+            },
+            "text": {
+              "sl": "Procesor in mikrokrmilnik STM32U585 se pogovarjata prek povezave Bridge.",
+              "en": "The processor and the STM32U585 microcontroller talk to each other through Bridge."
+            },
+            "parts": ["qrb2210", "stm32u585"],
+            "pins": [],
+            "page": 17
+          },
+          {
+            "id": "wireless",
+            "label": {
+              "sl": "Wi‑Fi in Bluetooth",
+              "en": "Wi‑Fi and Bluetooth"
+            },
+            "text": {
+              "sl": "Brezžični modul za Wi‑Fi 5 in Bluetooth 5.1.",
+              "en": "A wireless module for Wi‑Fi 5 and Bluetooth 5.1."
+            },
+            "parts": ["wcbn3536a"],
+            "pins": [],
+            "page": 7
+          },
+          {
+            "id": "usbc",
+            "label": {
+              "sl": "USB-C s sliko",
+              "en": "USB-C with video"
+            },
+            "text": {
+              "sl": "USB-C prinaša napajanje in podatke ter lahko pošlje sliko na zaslon.",
+              "en": "USB-C brings power and data and can send video to a display."
+            },
+            "parts": ["usb-c", "anx7625"],
+            "pins": [],
+            "page": 7
+          },
+          {
+            "id": "leds",
+            "label": {
+              "sl": "Lučke",
+              "en": "Lights"
+            },
+            "text": {
+              "sl": "Matrika 8 × 13 lučk LED in štiri lučke RGB.",
+              "en": "An 8 × 13 LED matrix and four RGB LEDs."
+            },
+            "parts": ["led-matrix", "rgb-led-1", "rgb-led-2", "rgb-led-3", "rgb-led-4"],
+            "pins": [],
+            "page": 15
+          },
+          {
+            "id": "connectors",
+            "label": {
+              "sl": "Novi konektorji",
+              "en": "New connectors"
+            },
+            "text": {
+              "sl": "QWIIC za senzorje I²C, JSPI za naprave SPI in JCTL za procesor (1,8 V).",
+              "en": "QWIIC for I²C sensors, JSPI for SPI devices and JCTL for the processor (1.8 V)."
+            },
+            "parts": ["qwiic", "jspi", "jctl"],
+            "pins": [],
+            "page": 9
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "sl": "Konektorja spodaj",
+              "en": "Headers underneath"
+            },
+            "text": {
+              "sl": "Na spodnji strani sta B1 JMISC in B2 JMEDIA za kamero, zaslon in dodatne signale.",
+              "en": "On the bottom side, B1 JMISC and B2 JMEDIA carry camera, display and extra signals."
+            },
+            "parts": ["jmisc", "jmedia"],
+            "pins": [],
+            "page": 22
+          }
+        ]
+      }
+    ]
+  },
+  "quiz": [
+    {
+      "id": "spi",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je SPI? Klikni pin vodila SPI.",
+        "en": "Where is SPI? Click a pin of the SPI bus."
+      },
+      "accept": {
+        "parts": [],
+        "pins": [],
+        "groups": ["SPI2"]
+      }
+    },
+    {
+      "id": "i2c",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je I²C? Klikni pin ali priključek I²C.",
+        "en": "Where is I²C? Click an I²C pin or connector."
+      },
+      "accept": {
+        "parts": ["qwiic"],
+        "pins": [],
+        "groups": ["I2C2", "I2C3", "I2C4"]
+      }
+    },
+    {
+      "id": "pwm",
+      "type": "find",
+      "prompt": {
+        "sl": "Najdi pin, ki zna PWM (znak ~).",
+        "en": "Find a pin that can do PWM (the ~ sign)."
+      },
+      "accept": {
+        "parts": [],
+        "pins": [],
+        "groups": ["PWM"]
+      }
+    },
+    {
+      "id": "a0",
+      "type": "find",
+      "prompt": {
+        "sl": "Klikni pin A0.",
+        "en": "Click the pin A0."
+      },
+      "accept": {
+        "parts": [],
+        "pins": ["A0"],
+        "groups": []
+      }
+    },
+    {
+      "id": "adc",
+      "type": "find",
+      "prompt": {
+        "sl": "Najdi analogni vhod.",
+        "en": "Find an analog input."
+      },
+      "accept": {
+        "parts": [],
+        "pins": [],
+        "groups": ["ADC"]
+      }
+    },
+    {
+      "id": "uart",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je serijska povezava UART? Klikni pin.",
+        "en": "Where is the UART serial link? Click a pin."
+      },
+      "accept": {
+        "parts": [],
+        "pins": [],
+        "groups": ["USART1"]
+      }
+    },
+    {
+      "id": "mpu",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je procesor, na katerem teče Linux?",
+        "en": "Where is the processor that runs Linux?"
+      },
+      "accept": {
+        "parts": ["qrb2210"],
+        "pins": [],
+        "groups": []
+      }
+    },
+    {
+      "id": "mcu",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je mikrokrmilnik STM32U585? Namig: obrni ploščo.",
+        "en": "Where is the STM32U585 microcontroller? Hint: flip the board."
+      },
+      "accept": {
+        "parts": ["stm32u585"],
+        "pins": [],
+        "groups": []
+      }
+    },
+    {
+      "id": "wifi",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je modul za Wi‑Fi in Bluetooth?",
+        "en": "Where is the Wi‑Fi and Bluetooth module?"
+      },
+      "accept": {
+        "parts": ["wcbn3536a"],
+        "pins": [],
+        "groups": []
+      }
+    },
+    {
+      "id": "usbc",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je priključek USB-C?",
+        "en": "Where is the USB-C connector?"
+      },
+      "accept": {
+        "parts": ["usb-c"],
+        "pins": [],
+        "groups": []
+      }
+    },
+    {
+      "id": "matrix",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je matrika lučk LED?",
+        "en": "Where is the LED matrix?"
+      },
+      "accept": {
+        "parts": ["led-matrix"],
+        "pins": [],
+        "groups": []
+      }
+    },
+    {
+      "id": "camera",
+      "type": "find",
+      "prompt": {
+        "sl": "Kje je konektor za kamero in zaslon?",
+        "en": "Where is the camera and display header?"
+      },
+      "accept": {
+        "parts": ["jmedia"],
+        "pins": [],
+        "groups": []
+      }
+    },
+    {
+      "id": "volt-mcu",
+      "type": "choice",
+      "prompt": {
+        "sl": "S kakšno napetostjo delajo pini mikrokrmilnika (MCU)?",
+        "en": "Which voltage do the microcontroller (MCU) pins use?"
+      },
+      "options": [
+        {
+          "sl": "1,8 V",
+          "en": "1.8 V"
+        },
+        {
+          "sl": "3,3 V",
+          "en": "3.3 V"
+        },
+        {
+          "sl": "5 V",
+          "en": "5 V"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "sl": "Mikrokrmilnik dela s 3,3 V. Pini konektorjev JDIGITAL, JANALOG, JSPI in QWIIC so 3,3 V.",
+        "en": "The microcontroller uses 3.3 V. The JDIGITAL, JANALOG, JSPI and QWIIC pins are 3.3 V."
+      },
+      "page": 16
+    },
+    {
+      "id": "volt-jctl",
+      "type": "choice",
+      "prompt": {
+        "sl": "S kakšno napetostjo delajo pini procesorja na konektorju JCTL?",
+        "en": "Which voltage do the processor pins on the JCTL header use?"
+      },
+      "options": [
+        {
+          "sl": "1,8 V",
+          "en": "1.8 V"
+        },
+        {
+          "sl": "3,3 V",
+          "en": "3.3 V"
+        },
+        {
+          "sl": "5 V",
+          "en": "5 V"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "sl": "Pini procesorja (MPU) delajo z 1,8 V. Nanje ne priklapljaj 3,3 V ali 5 V.",
+        "en": "The processor (MPU) pins use 1.8 V. Do not connect 3.3 V or 5 V to them."
+      },
+      "page": 27
+    },
+    {
+      "id": "a0-5v",
+      "type": "choice",
+      "prompt": {
+        "sl": "Ali pin A0 prenese 5 V?",
+        "en": "Does the pin A0 tolerate 5 V?"
+      },
+      "options": [
+        {
+          "sl": "Da",
+          "en": "Yes"
+        },
+        {
+          "sl": "Ne",
+          "en": "No"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "sl": "Ne. Na A0 smeš pripeljati največ približno 3,3 V. Ta pin ne prenese 5 V.",
+        "en": "No. A0 accepts about 3.3 V at most. This pin does not tolerate 5 V."
+      },
+      "page": 30
+    },
+    {
+      "id": "vin",
+      "type": "choice",
+      "prompt": {
+        "sl": "Kakšno napetost lahko pripelješ na pin VIN?",
+        "en": "Which voltage can you connect to the VIN pin?"
+      },
+      "options": [
+        {
+          "sl": "1,8 V",
+          "en": "1.8 V"
+        },
+        {
+          "sl": "5 V",
+          "en": "5 V"
+        },
+        {
+          "sl": "7–24 V",
+          "en": "7–24 V"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "sl": "Na VIN lahko pripelješ od 7 do 24 V.",
+        "en": "VIN accepts 7 to 24 V."
+      },
+      "page": 10
+    },
+    {
+      "id": "leds",
+      "type": "choice",
+      "prompt": {
+        "sl": "Koliko lučk ima matrika LED?",
+        "en": "How many lights does the LED matrix have?"
+      },
+      "options": [
+        {
+          "sl": "64",
+          "en": "64"
+        },
+        {
+          "sl": "104",
+          "en": "104"
+        },
+        {
+          "sl": "128",
+          "en": "128"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "sl": "Matrika ima 8 × 13 = 104 lučke.",
+        "en": "The matrix has 8 × 13 = 104 lights."
+      },
+      "page": 15
+    },
+    {
+      "id": "linux",
+      "type": "choice",
+      "prompt": {
+        "sl": "Na katerem čipu teče Linux?",
+        "en": "Which chip runs Linux?"
+      },
+      "options": [
+        {
+          "sl": "QRB2210 (procesor)",
+          "en": "QRB2210 (processor)"
+        },
+        {
+          "sl": "STM32U585 (mikrokrmilnik)",
+          "en": "STM32U585 (microcontroller)"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "sl": "Linux teče na procesorju QRB2210. Mikrokrmilnik STM32U585 skrbi za natančno krmiljenje.",
+        "en": "Linux runs on the QRB2210 processor. The STM32U585 microcontroller handles precise control."
+      },
+      "page": 6
+    }
+  ],
+  "tour": [
+    {
+      "kind": "part",
+      "id": "usb-c"
+    },
+    {
+      "kind": "part",
+      "id": "qrb2210"
+    },
+    {
+      "kind": "part",
+      "id": "lpddr4x"
+    },
+    {
+      "kind": "part",
+      "id": "wcbn3536a"
+    },
+    {
+      "kind": "part",
+      "id": "pm4125"
+    },
+    {
+      "kind": "part",
+      "id": "led-matrix"
+    },
+    {
+      "kind": "part",
+      "id": "jdigital"
+    },
+    {
+      "kind": "pin",
+      "id": "A0"
+    },
+    {
+      "kind": "part",
+      "id": "qwiic"
+    },
+    {
+      "kind": "part",
+      "id": "stm32u585"
+    },
+    {
+      "kind": "part",
+      "id": "jmedia"
+    },
+    {
+      "kind": "part",
+      "id": "jmisc"
+    }
+  ],
+  "helper": {
+    "interfaces": [
+      {
+        "id": "digital",
+        "label": {
+          "sl": "Vklop / izklop (digitalno)",
+          "en": "On / off (digital)"
+        },
+        "pins": ["D2", "D4", "D5", "D6", "D7", "D8", "D9"]
+      },
+      {
+        "id": "analog",
+        "label": {
+          "sl": "Napetost (analogno)",
+          "en": "Voltage (analog)"
+        },
+        "pins": ["A0", "A1", "A2", "A3", "A4", "A5"]
+      },
+      {
+        "id": "pwm",
+        "label": {
+          "sl": "Zatemnitev ali hitrost (PWM)",
+          "en": "Dimming or speed (PWM)"
+        },
+        "pins": ["D3", "D5", "D6", "D9", "D10", "D11"]
+      },
+      {
+        "id": "i2c",
+        "label": {
+          "sl": "Vodilo I²C (npr. Modulino)",
+          "en": "I²C bus (e.g. Modulino)"
+        },
+        "pins": ["QWIIC-3", "QWIIC-4", "D20", "D21", "A4", "A5"],
+        "power3v3": "QWIIC-2",
+        "gnd": "QWIIC-1"
+      },
+      {
+        "id": "spi",
+        "label": {
+          "sl": "Vodilo SPI",
+          "en": "SPI bus"
+        },
+        "pins": ["JSPI-1", "JSPI-3", "JSPI-4", "D10"]
+      },
+      {
+        "id": "uart",
+        "label": {
+          "sl": "Serijsko (UART)",
+          "en": "Serial (UART)"
+        },
+        "pins": ["D0", "D1"]
+      }
+    ],
+    "power3v3": "3V3",
+    "power5v": "5V",
+    "gnd": "JANALOG-GND1",
+    "notes": {
+      "logic": {
+        "text": {
+          "sl": "Pini konektorjev JDIGITAL in JANALOG delajo s 3,3 V logiko.",
+          "en": "The JDIGITAL and JANALOG pins use 3.3 V logic."
+        },
+        "page": 21
+      },
+      "match": {
+        "text": {
+          "sl": "Senzor s 3,3 V se ujema z napetostjo pinov plošče.",
+          "en": "A 3.3 V sensor matches the voltage of the board's pins."
+        },
+        "page": 21
+      },
+      "check": {
+        "text": {
+          "sl": "Najprej v navodilih senzorja preveri, ali dela s 3,3 V ali 5 V. Dokler ne veš, uporabi 3,3 V.",
+          "en": "First check in the sensor's manual whether it uses 3.3 V or 5 V. Until you know, use 3.3 V."
+        },
+        "page": 16
+      },
+      "ft": {
+        "text": {
+          "sl": "Večina digitalnih pinov prenese 5 V kot vhod, izhodi pa dajejo samo 3,3 V. Če senzor potrebuje 5 V signal, dodaj pretvornik nivojev (level shifter).",
+          "en": "Most digital pins tolerate 5 V as inputs, but outputs only give 3.3 V. If the sensor needs a 5 V signal, add a level shifter."
+        },
+        "page": 21
+      },
+      "d3": {
+        "text": {
+          "sl": "D3 ne prenese 5 V, zato ga za senzor s 5 V ne predlagamo.",
+          "en": "D3 does not tolerate 5 V, so it is not suggested for a 5 V sensor."
+        },
+        "page": 21
+      },
+      "divider": {
+        "text": {
+          "sl": "Analogni vhodi ne prenesejo 5 V (največ približno 3,3 V). Za višjo napetost uporabi delilnik napetosti ali ojačevalnik (buffer).",
+          "en": "Analog inputs do not tolerate 5 V (about 3.3 V at most). For a higher voltage, use a voltage divider or a buffer."
+        },
+        "page": 21
+      },
+      "i2c5v": {
+        "text": {
+          "sl": "QWIIC dela s 3,3 V. Pri A4 in A5 za I²C uporabi upore pull-up samo na 3,3 V. Za senzor s 5 V dodaj pretvornik nivojev.",
+          "en": "QWIIC uses 3.3 V. For I²C on A4 and A5, use pull-up resistors to 3.3 V only. For a 5 V sensor, add a level shifter."
+        },
+        "page": 21
+      },
+      "spi5v": {
+        "text": {
+          "sl": "Pini JSPI prenesejo 5 V kot vhod, izhodi dajejo 3,3 V. Če naprava potrebuje 5 V signal, dodaj pretvornik nivojev. Izbiro naprave (CS) naredi s pinom na JDIGITAL.",
+          "en": "The JSPI pins tolerate 5 V as inputs, outputs give 3.3 V. If the device needs a 5 V signal, add a level shifter. Use a JDIGITAL pin for chip select (CS)."
+        },
+        "page": 21
+      },
+      "cs": {
+        "text": {
+          "sl": "Izbiro naprave (CS) naredi s pinom na JDIGITAL, na primer D10.",
+          "en": "Use a JDIGITAL pin for chip select (CS), for example D10."
+        },
+        "page": 21
+      },
+      "out5v": {
+        "text": {
+          "sl": "Pin +5V (5V_SYS) lahko napaja senzor s 5 V. Največjega toka datasheet ne navaja.",
+          "en": "The +5V pin (5V_SYS) can power a 5 V sensor. The datasheet does not state the maximum current."
+        },
+        "page": 30
+      },
+      "mpu": {
+        "text": {
+          "sl": "Za senzorje ne uporabljaj pinov JCTL ter 1,8 V pinov na JMISC in JMEDIA. Ti pini so 1,8 V.",
+          "en": "Do not use the JCTL pins or the 1.8 V pins on JMISC and JMEDIA for sensors. These pins are 1.8 V."
+        },
+        "page": 16
+      }
+    }
   }
 }

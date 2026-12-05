@@ -118,9 +118,6 @@
     "storage": "eMMC",
     "page": "p. {page}"
   },
-  "common": {
-    "comingSoon": "Available in phase {phase}"
-  },
   "categories": {
     "digital": {
       "name": "Digital pins / MCU 3.3 V",
@@ -263,5 +260,71 @@
     "lines": "{file}, lines {start}–{end}",
     "more": "Another example:",
     "license": "Excerpt from the official Arduino App Lab examples · © {copyright} · licence {license}"
+  },
+  "compare": {
+    "title": "Comparison with UNO R3",
+    "intro": "The UNO Q datasheet says which parts of the board are compatible with UNO. It gives no UNO R3 data, so there are no UNO R3 numbers here. Click a row to see it on the board.",
+    "groups": {
+      "compatible": "Compatible with UNO",
+      "careful": "Be careful",
+      "added": "Extra on UNO Q"
+    },
+    "page": "p. {page}",
+    "pageAria": "Datasheet rev. {rev}, page {page}",
+    "showAll": "Show all marks",
+    "frame": "UNO Q · UNO R3"
+  },
+  "learn": {
+    "title": "Learning mode",
+    "tabs": "Learning mode",
+    "tab": {
+      "quiz": "Quiz",
+      "tour": "Guided tour",
+      "helper": "Project helper"
+    },
+    "quiz": {
+      "intro": "Answer {n} questions. For “Where is …?” questions, click on the board.",
+      "start": "Start the quiz",
+      "progress": "Question {n} of {total}",
+      "score": "Score: {score}",
+      "clickBoard": "Click on the board.",
+      "correct": "Correct!",
+      "correctItem": "Correct! {name}",
+      "wrong": "Not yet. Try again.",
+      "wrongItem": "{name} is not the answer. Try again.",
+      "reveal": "Show the answer",
+      "revealed": "The correct answers are marked on the board.",
+      "next": "Next",
+      "finish": "Show the result",
+      "done": "End of the quiz! Correct answers: {score} of {total}.",
+      "again": "New quiz",
+      "options": "Possible answers"
+    },
+    "tour": {
+      "intro": "The tour takes you step by step through the most important parts of the board. The part is marked on the board; read more about it in Details.",
+      "start": "Start the tour",
+      "step": "Step {n} of {total}",
+      "prev": "Back",
+      "next": "Next",
+      "end": "Finish",
+      "done": "The tour is over. Now you can keep exploring the board.",
+      "restart": "Start again",
+      "bottom": "This part is on the bottom side, so the board flipped."
+    },
+    "helper": {
+      "intro": "Choose how the sensor sends data and which voltage it uses. The page suggests pins and power.",
+      "iface": "How does the sensor send data?",
+      "volt": "Which voltage does the sensor use?",
+      "v3v3": "3.3 V",
+      "v5v": "5 V",
+      "vunknown": "I don't know",
+      "choose": "Choose both options.",
+      "result": "Suggestion",
+      "signal": "Signal: pick one of these pins",
+      "signalBus": "Signal: bus pins",
+      "power": "Sensor power",
+      "gnd": "Ground (GND)",
+      "notes": "Important"
+    }
   }
 }

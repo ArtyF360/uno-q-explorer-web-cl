@@ -1,5 +1,17 @@
 # Napredek
 
+## Faza 4 in končna izdaja v1.0 – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
+
+- PR #6 (sklop faz 2 + 3) združen v `main` po potrditvi (`54f5d3e`), objava na Pages uspešna (HTTP 200).
+- **Primerjava z UNO R3** (D-047), **kviz** in **vodeni ogled** (D-048), **pomočnik projekta** (D-049) – v obeh jezikih,
+  vsa tehnična besedila s stranmi datasheeta (strani preverjene v PDF-ju po straneh).
+- **Zaključni pregled UX:** ogled in primerjava ne približujeta več (pregled nad ploščo), večji gumbi z odgovori,
+  oznake QWIIC na konektorju, oranžna oznaka, kjer je pri 5 V potrebna dodatna vezava, krajši naslov okvirja
+  primerjave, okrasno ožičenje PCB (KI-005 rešen), tisk v novih načinih.
+- **Testi:** `npm run verify` zelen – 84 unit, 50 functional e2e (vključno z axe in postavitvijo pri 4 ločljivostih);
+  nova načina ročno preverjena pri 1280 × 720 … 3840 × 2160 v SL in EN (brez drsnikov strani).
+- Odprto za uporabnika: KI-022 (vir za UNO R3). Odloženo (P3): KI-023 … KI-025. Nove odločitve D-047 … D-051.
+
 ## Sklop faz 2 + 3 · Raziskovanje in deljenje – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 
 - PR #4 (faza 1) združen v `main` po potrditvi (`2ec03bf`), objava na Pages uspešna. Nova strategija Lean AI

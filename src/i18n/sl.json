@@ -118,9 +118,6 @@
     "storage": "eMMC",
     "page": "str. {page}"
   },
-  "common": {
-    "comingSoon": "Na voljo v fazi {phase}"
-  },
   "categories": {
     "digital": {
       "name": "Digitalni pini / MCU 3,3 V",
@@ -263,5 +260,71 @@
     "lines": "{file}, vrstice {start}–{end}",
     "more": "Še en primer:",
     "license": "Izsek iz uradnih primerov Arduino App Lab · © {copyright} · licenca {license}"
+  },
+  "compare": {
+    "title": "Primerjava z UNO R3",
+    "intro": "Datasheet UNO Q pove, kateri deli plošče so združljivi z UNO. Podatkov o UNO R3 ne navaja, zato tu ni številk o UNO R3. Klikni vrstico, da jo vidiš na plošči.",
+    "groups": {
+      "compatible": "Združljivo z UNO",
+      "careful": "Bodi previden",
+      "added": "Dodatno na UNO Q"
+    },
+    "page": "str. {page}",
+    "pageAria": "Datasheet rev. {rev}, stran {page}",
+    "showAll": "Pokaži vse oznake",
+    "frame": "UNO Q · UNO R3"
+  },
+  "learn": {
+    "title": "Učni način",
+    "tabs": "Učni način",
+    "tab": {
+      "quiz": "Kviz",
+      "tour": "Vodeni ogled",
+      "helper": "Pomočnik projekta"
+    },
+    "quiz": {
+      "intro": "Odgovori na {n} vprašanj. Pri vprašanjih »Kje je …?« klikni na ploščo.",
+      "start": "Začni kviz",
+      "progress": "Vprašanje {n} od {total}",
+      "score": "Točke: {score}",
+      "clickBoard": "Klikni na ploščo.",
+      "correct": "Pravilno!",
+      "correctItem": "Pravilno! {name}",
+      "wrong": "Ni še prav. Poskusi znova.",
+      "wrongItem": "{name} ni pravi odgovor. Poskusi znova.",
+      "reveal": "Pokaži odgovor",
+      "revealed": "Pravilni odgovori so označeni na plošči.",
+      "next": "Naprej",
+      "finish": "Pokaži rezultat",
+      "done": "Konec kviza! Pravilnih odgovorov: {score} od {total}.",
+      "again": "Nov kviz",
+      "options": "Možni odgovori"
+    },
+    "tour": {
+      "intro": "Ogled te po korakih popelje po najpomembnejših delih plošče. Del je označen na plošči, več o njem piše v Podrobnostih.",
+      "start": "Začni ogled",
+      "step": "Korak {n} od {total}",
+      "prev": "Nazaj",
+      "next": "Naprej",
+      "end": "Končaj",
+      "done": "Ogled je končan. Zdaj lahko ploščo raziskuješ naprej.",
+      "restart": "Začni znova",
+      "bottom": "Ta del je na spodnji strani, zato se je plošča obrnila."
+    },
+    "helper": {
+      "intro": "Izberi, kako senzor pošilja podatke in s kakšno napetostjo dela. Stran predlaga pine in napajanje.",
+      "iface": "Kako senzor pošilja podatke?",
+      "volt": "S kakšno napetostjo dela senzor?",
+      "v3v3": "3,3 V",
+      "v5v": "5 V",
+      "vunknown": "Ne vem",
+      "choose": "Izberi obe možnosti.",
+      "result": "Predlog",
+      "signal": "Signal: izberi enega od pinov",
+      "signalBus": "Signal: pini vodila",
+      "power": "Napajanje senzorja",
+      "gnd": "Masa (GND)",
+      "notes": "Pomembno"
+    }
   }
 }

@@ -1,18 +1,19 @@
 <script lang="ts">
   import { i18n, setLang, t, LANGS } from '../../i18n/index.svelte';
-  import type { Side } from '../../lib/types';
-  import { showSide, ui } from '../../lib/ui.svelte';
+  import type { Mode, Side } from '../../lib/types';
+  import { setMode, ui } from '../../lib/ui.svelte';
   import ExportMenu from './ExportMenu.svelte';
   import Search from './Search.svelte';
 
-  type View = { key: string; side: Side | null; phase: number | null };
-  // Zavihki iz predajnega opisa; phase = faza, v kateri zavihek začne delovati (null = deluje).
+  type View = { key: string; mode: Mode; side?: Side };
+  // Zavihki iz predajnega opisa: zgornja / spodnja stran (raziskovanje), primerjava, učni način.
   const views: View[] = [
-    { key: 'nav.top', side: 'top', phase: null },
-    { key: 'nav.bottom', side: 'bottom', phase: null },
-    { key: 'nav.compare', side: null, phase: 4 },
-    { key: 'nav.learn', side: null, phase: 4 },
+    { key: 'nav.top', mode: 'explore', side: 'top' },
+    { key: 'nav.bottom', mode: 'explore', side: 'bottom' },
+    { key: 'nav.compare', mode: 'compare' },
+    { key: 'nav.learn', mode: 'learn' },
   ];
+  const isActive = (v: View) => ui.mode === v.mode && (!v.side || v.side === ui.side);
 </script>
 
 <header class="header">
@@ -23,16 +24,14 @@
 
   <nav class="views" aria-label={t('nav.label')}>
     {#each views as view (view.key)}
-      {@const active = view.side === ui.side}
+      {@const active = isActive(view)}
       <button
         type="button"
         class="view chip-cut-s"
         class:active
         aria-current={active ? 'page' : undefined}
-        disabled={view.phase !== null}
-        title={view.phase !== null ? t('common.comingSoon', { phase: view.phase }) : undefined}
         data-testid="view-{view.key.slice(4)}"
-        onclick={() => view.side && showSide(view.side)}
+        onclick={() => setMode(view.mode, view.side)}
       >
         {t(view.key)}
       </button>

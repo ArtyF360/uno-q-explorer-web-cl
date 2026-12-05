@@ -40,7 +40,7 @@ test('selected pin 1920x1080 sl', async ({ page }) => {
   await expect(page).toHaveScreenshot('selected-d13-1920x1080-sl.png', { fullPage: true });
 });
 
-// Prilagodljiv delovni prostor (D-057): učni način (plošča · učni panel · Podrobnosti) z rešenim prvim vprašanjem
+// Prilagodljiv delovni prostor (D-057, D-060): učni način (plošča · učni panel · pomoč) z rešenim prvim vprašanjem
 // kviza – oznaka na plošči, odziv in Podrobnosti. Vrstni red vprašanj je določen (Math.random ≈ 1 ne premeša nič).
 test('learning mode 1280x720 sl', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });

@@ -1,6 +1,16 @@
+import { tick, untrack } from 'svelte';
 import type { Focus, MarkTone, Mode, Selection, Side } from './types';
 import { HOME, type View } from './geometry';
 import { homeSide, members, pinById, visibleOn } from './board';
+import {
+  OwnerRegistry,
+  baseOwnerOf,
+  ownerOf,
+  type Activity,
+  type OwnerApi,
+  type Owner,
+  type Overlay,
+} from './owner';
 
 /** Skupno stanje vmesnika (izbira, lebdenje, stran, filtri, iskanje, pogled plošče). */
 export const ui = $state<{
@@ -29,6 +39,14 @@ export const ui = $state<{
   mode: Mode;
   /** Oznake vročih točk (`pin-D13`, `part-qwiic`) za primerjavo, kviz, ogled in pomočnika. */
   marks: Record<string, MarkTone>;
+  /** Izbrana dejavnost učnega panela (osnovni lastnik konteksta v učnem načinu, D-060). */
+  learnTab: Activity;
+  /** Začasni lastnik konteksta: pomočnik projekta po »Pokaži na plošči« (D-060). */
+  overlay: Overlay;
+  /** Zavihek desnega stolpca v učnem načinu: Podrobnosti ali Pomočnik projekta. */
+  assistTab: 'details' | 'helper';
+  /** Klik na ploščo je zdaj odgovor kviza (poslušalec je nastavljen). */
+  picking: boolean;
 }>({
   selected: null,
   hovered: null,
@@ -44,6 +62,10 @@ export const ui = $state<{
   path: null,
   mode: 'explore',
   marks: {},
+  learnTab: 'quiz',
+  overlay: null,
+  assistTab: 'details',
+  picking: false,
 });
 
 export function same(a: Focus | null, b: Focus | null): boolean {
@@ -84,9 +106,10 @@ export function showSide(side: Side): void {
 
 type PickListener = (sel: Selection) => void;
 let pickListener: PickListener | null = null;
-/** Kviz posluša izbire na plošči (tudi ponovni klik na isti pin). */
-export function setPickListener(fn: PickListener | null): void {
+/** Kviz posluša izbire na plošči (tudi ponovni klik na isti pin). Samo prek konteksta lastnika (D-060). */
+function setPickListener(fn: PickListener | null): void {
   pickListener = fn;
+  ui.picking = !!fn;
 }
 
 /** Od kod pride izbira: s plošče (pogled ostane) ali iz panela, seznama, iskanja, povezave (pogled jo prikaže). */
@@ -100,7 +123,7 @@ export type Origin = 'board' | 'ui';
  * 3. pogled: izbira s plošče pogleda ne spremeni (samo poskrbi, da je vidna); izbira od drugod en element
  *    smiselno približa, skupino elementov (pot, skupina, primerjava) prikaže v celoti;
  * 4. iskalne oznake se počistijo, ko izbereš skupino elementov (nov kontekst);
- * 5. kviz šteje samo izbire na plošči.
+ * 5. kviz šteje samo izbire na plošči, ko je kviz lastnik konteksta (D-060).
  */
 export function select(sel: Focus | null, origin: Origin = 'ui'): void {
   if (sel && !visibleOn(sel, ui.side)) showSide(homeSide(sel));
@@ -135,27 +158,138 @@ export function select(sel: Focus | null, origin: Origin = 'ui'): void {
   if (sel && origin === 'board' && (sel.kind === 'pin' || sel.kind === 'part')) pickListener?.(sel);
 }
 
+/** Počisti kontekst plošče (D-052): oznake, poslušalca klikov, izbiro; pokaže celotno ploščo. */
+function clearBoard(): void {
+  ui.marks = {};
+  setPickListener(null);
+  select(null);
+  fitBoard();
+}
+
+const registry = new OwnerRegistry();
+
+/** Kdo zdaj upravlja ploščo (D-060). */
+export function currentOwner(): Owner {
+  return ownerOf(ui.mode, ui.learnTab, ui.overlay);
+}
+
+/**
+ * Sprememba načina, dejavnosti ali prekrivanja. Če se lastnik zamenja, se kontekst plošče počisti (D-052),
+ * nato ga novi lastnik obnovi iz svojega stanja. Neaktivni lastniki se plošče ne dotaknejo.
+ */
+function transition(change: () => void, onSwitch?: () => void): void {
+  untrack(() => {
+    const prev = currentOwner();
+    change();
+    const next = currentOwner();
+    if (prev === next) return;
+    onSwitch?.();
+    clearBoard();
+    registry.get(next)?.restore();
+  });
+}
+
 /**
  * Menjava načina glave: počisti izbiro, poti, oznake in iskanje ter pokaže celotno ploščo; filtri ostanejo
- * (so nastavitev uporabnika). Zgornja / spodnja stran sta raziskovanje in ohranita izbiro.
+ * (so nastavitev uporabnika). Prekrivanje pomočnika se konča; dejavnost učnega načina ob vrnitvi obnovi svoj
+ * kontekst (D-057, D-060). Zgornja / spodnja stran sta raziskovanje in ohranita izbiro.
  */
 export function setMode(mode: Mode, side?: Side): void {
-  if (mode !== ui.mode) {
-    ui.mode = mode;
-    ui.marks = {};
-    ui.query = '';
-    ui.paths = false;
-    pickListener = null;
-    select(null);
-    fitBoard();
-  }
+  if (mode !== ui.mode)
+    transition(
+      () => {
+        ui.mode = mode;
+        ui.overlay = null;
+      },
+      () => {
+        ui.query = '';
+        ui.paths = false;
+      },
+    );
   if (side) showSide(side);
 }
 
-/** Počisti vsebino, ki jo je postavil panel načina (zavihek kviza, ogleda, pomočnika). */
-export function resetContext(): void {
-  ui.marks = {};
-  pickListener = null;
-  select(null);
-  fitBoard();
+/** Menjava dejavnosti v učnem panelu: stanje dejavnosti ostane, kontekst plošče prevzame nova dejavnost. */
+export function setLearnTab(tab: Activity): void {
+  if (tab === ui.learnTab) return;
+  transition(() => {
+    ui.learnTab = tab;
+    ui.overlay = null;
+  });
+}
+
+/**
+ * Fokus po dejanju, ki skrije ali zamenja aktivni gumb (npr. »Nazaj na dejavnost«): po posodobitvi DOM se premakne
+ * na prvi obstoječi element iz seznama id-jev, da ne pade na `body` (D-060, dostopnost s tipkovnico).
+ */
+export function focusAfterUpdate(...ids: string[]): void {
+  void tick().then(() => {
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.offsetParent !== null) return el.focus();
+    }
+  });
+}
+
+/** »Pokaži na plošči«: pomočnik začasno prevzame kontekst plošče (samo v učnem načinu). */
+export function showOverlay(): void {
+  if (ui.mode !== 'learn') return;
+  transition(() => (ui.overlay = 'helper'));
+}
+
+/** »Nazaj na dejavnost«: konec prekrivanja, dejavnost obnovi svoj kontekst. */
+export function endOverlay(): void {
+  transition(() => (ui.overlay = null));
+}
+
+/**
+ * Prijava lastnika. Če je že lastnik (npr. neposredna povezava v učni način), takoj obnovi svoj kontekst.
+ * Odjava trenutnega lastnika počisti ploščo (prekrivanje se konča); odjava stare prijave nove ne izbriše.
+ */
+export function registerOwner(id: Owner, api: OwnerApi): () => void {
+  return untrack(() => {
+    const off = registry.register(id, api);
+    if (currentOwner() === id) api.restore();
+    return () =>
+      untrack(() => {
+        if (!off() || currentOwner() !== id) return;
+        if (id === 'helper') endOverlay();
+        else clearBoard();
+      });
+  });
+}
+
+/** Dostop lastnika do konteksta plošče: vsaka sprememba velja samo, če je `id` trenutni lastnik. */
+export interface BoardContext {
+  readonly active: boolean;
+  /** Dejanje dejavnosti med prekrivanjem pomočnika konča prekrivanje (dejavnost spet upravlja ploščo). */
+  claim(): void;
+  marks(marks: Record<string, MarkTone>): void;
+  select(sel: Focus | null, origin?: Origin): void;
+  fit(): void;
+  frame(sels: Selection[]): void;
+  side(side: Side): void;
+  listen(fn: PickListener | null): void;
+  clear(): void;
+}
+
+export function boardContext(id: Owner): BoardContext {
+  const mine = () => untrack(() => currentOwner() === id);
+  return {
+    get active() {
+      return mine();
+    },
+    claim() {
+      untrack(() => {
+        if (ui.overlay && baseOwnerOf(ui.mode, ui.learnTab) === id) endOverlay();
+      });
+    },
+    marks: (m) => mine() && void (ui.marks = m),
+    select: (sel, origin = 'ui') => mine() && select(sel, origin),
+    fit: () => mine() && fitBoard(),
+    frame: (sels) => mine() && frameItems(sels),
+    side: (side) => mine() && showSide(side),
+    listen: (fn) => mine() && setPickListener(fn),
+    clear: () => mine() && clearBoard(),
+  };
 }

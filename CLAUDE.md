@@ -39,6 +39,9 @@ Interaktivna spletna stran, na kateri otrok raziskuje ploščo Arduino UNO Q. Gl
   Vsak pin/del ima stabilen `id` (`pin-D13`, `part-qrb2210`), je fokusirljiv in ima `aria-label`.
   Slika in plast sta v istem vsebniku z enim CSS transformom (zoom/premik); matematika v `src/lib/geometry.ts`,
   test sinhronizacije v `tests/e2e/sync.spec.ts`. `?hotspots=outline` obrobi vse vroče točke.
+- Kontekst plošče (oznake, izbira, pogled, poslušalec klikov kviza) ima vedno enega lastnika (D-060,
+  `src/lib/owner.ts`): način, dejavnost učnega načina ali prekrivanje pomočnika. Dejavnosti ploščo spreminjajo samo
+  prek `boardContext(id)` in se prijavijo z `registerOwner(id, { restore })`; ne pišejo neposredno v `ui.marks`.
 - `board.json`: `domain` (`mcu` 3,3 V / `mpu` 1,8 V / `power`), `tolerant5V` (`input`/`digital`/`no`/`null`),
   opisne funkcije kot ključi `fn:<ključ>` (prevod v i18n `fn.*`), skupine v i18n `groups.*`. Pin brez znane lege
   ima `x/y = null` in nima vroče točke.
@@ -79,6 +82,21 @@ docs/        ROADMAP, PROGRESS, DECISIONS, KNOWN-ISSUES
   na PR-ju ali `workflow_dispatch` na veji, ki ni `main`). Nikoli jih ne posodabljaj samodejno samo zato, ker test ni
   uspel. Pred potrditvijo preveri dejanske razlike (staro proti novemu) in jih opiši v PR-ju.
 - Vizualni korak v CI je obvezen. Objava na Pages: push na `main` ali ročno iz `main`.
+
+## Sodelovanje agentov (D-059)
+
+- Lastnik odobri sklope, združitve in izdaje; Claude Code implementira, testira, vodi dokumentacijo in pripravi PR;
+  ChatGPT raziskuje, pripravi specifikacije in prototipe ter neodvisno pregleda PR (s SHA pregledanega commita).
+- Pravila točnosti veljajo za vse agente: trditev o pinih, napetostih ali specifikacijah brez strani datasheeta je
+  hipoteza, ki jo pred spremembo preverim v PDF-ju.
+- Prednosti P0–P3 (P0 vključuje napačen varnostni podatek za otroka); ID `P1-SAFETY-002`, statusi FIXED / DEFERRED /
+  REJECTED. Pregled v PR-ju; datoteka v `docs/reviews/` samo pri ugotovitvah P0 / P1.
+- Veje `chatgpt/*` so samo referenca – nikoli se ne združijo neposredno; v kodo jih prenesem skozi `npm run verify`.
+  Ne spreminjam aktivne veje drugega agenta brez dogovora.
+- Predlog → ocena → potrditev obsega samo za nov sklop ali spremembo obsega; drugače velja D-036. En neodvisni pregled
+  na sklop.
+- Pred novo oznako D-/KI- preverim `main` in odprte PR-je. Dokumentacija in komunikacija prek GitHuba v slovenščini,
+  brez novih dokumentacijskih datotek.
 
 ## Potek dela
 

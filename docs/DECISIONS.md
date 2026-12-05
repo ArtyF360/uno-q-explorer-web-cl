@@ -587,3 +587,101 @@ Workflow »Visual baselines« na PR #4 (commit `fdd6c8e`). Pregled razlik pred p
   obstoječi posnetki se ne spremenijo.
 - **Za naslednji sklop zapisano, ne izvedeno:** ohranjanje stanja med zavihki učnega panela (KI-029) in pomočnik
   projekta v desnem območju kontekstne pomoči s skupnim kontekstom plošče (KI-030, ROADMAP).
+
+## D-059 · Protokol sodelovanja agentov (potrjeno, 5. 12. 2026)
+
+- Uporabnik je sprejel »AI Collaboration Protocol« (različica 1.0) s sedmimi dopolnitvami; ChatGPT se z njimi strinja.
+  Velja skupaj z D-036 (Lean AI Development), ki ostane nespremenjen. Pri neskladju veljajo obstoječa pravila projekta.
+- **Vloge:** lastnik projekta določa cilje in prednost, odobri sklope, velike arhitekturne odločitve, združitve in
+  izdaje. Claude Code je glavni izvajalec: arhitektura, implementacija odobrenih sklopov, lokalni testi in CI,
+  dokumentacija, pull requesti. ChatGPT: neodvisne raziskave, UX/UI in didaktična zasnova, funkcionalne specifikacije,
+  poskusni prototipi, neodvisni pregledi kode in PR-jev, iskanje odvisnosti in slepih peg.
+- **Skupni vir resnice:** `CLAUDE.md`, `reference/predajni-opis.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`,
+  `docs/PROGRESS.md`, `docs/KNOWN-ISSUES.md`, `docs/reviews/`, `CHANGELOG.md`. Brez podvojene dokumentacije. Predlogi,
+  ki čakajo potrditev, so lahko v GitHub Issues, ugotovitve pri implementaciji v komentarjih in pregledih PR-jev;
+  potrjene odločitve se prenesejo v obstoječe dokumente.
+- **Ločen razvoj:** nikoli neposredno na `main`; nikoli na aktivno vejo drugega agenta brez dogovora. Claude dela na
+  svojih vejah `claude/*`, ChatGPT na vejah `chatgpt/*` (samo odobreni prototipi). Vsak pregled navede SHA
+  pregledanega commita. Pred spremembo se znova preveri stanje repozitorija (tudi zasedene oznake D-/KI-). Brez
+  združitve brez izrecne potrditve lastnika.
+- **Potek predloga** (samo za nov sklop ali spremembo obsega): ChatGPT pripravi predlog → Claude oceni izvedljivost →
+  lastnik potrdi obseg → Claude izvede → testi in CI preverijo → ChatGPT neodvisno pregleda → Claude odpravi upravičene
+  ugotovitve → lastnik potrdi zaključek in združitev. Privzeto en neodvisni pregled na zaključen sklop, brez neskončnih
+  krogov pregledov.
+- **Predaja:** povezan issue ali PR, SHA commita, opravljeno delo, odprte ugotovitve, merila sprejemljivosti,
+  rezultati preverjanja – v opisu PR-ja in obstoječi dokumentaciji, brez novih obveznih datotek. Ob koncu sklopa
+  dokumentacija odraža dejansko stanje repozitorija; nova seja začne z branjem dokumentov in povezanega issueja ali
+  PR-ja, zgodovina klepeta je samo dopolnilo. Necommitane lokalne spremembe niso vidne drugemu agentu.
+- **Vzporedno delo:** raziskave, specifikacije in pregledi lahko tečejo hkrati z implementacijo; spremembe produkcijske
+  kode samo na ločenih vejah in z usklajenim obsegom.
+
+**Dopolnitve (sprejete vse):**
+
+1. **Pravila točnosti veljajo za vse agente.** Vsaka ugotovitev ali predlog o pinih, napetostih ali specifikacijah
+   navede stran datasheeta UNO Q rev 16 (za primerjavo z R3 stran datasheeta R3, D-053). Brez strani je samo hipoteza,
+   ki jo Claude pred spremembo preveri v PDF-ju. Raziskave iz drugih virov so dobrodošle za UX in didaktiko, ne pa za
+   podatke o plošči.
+2. **Prednosti P0–P3.** P0: kritična napaka varnosti, zaščite ali celovitosti podatkov – v tem projektu tudi napačen
+   varnostni podatek za otroka (npr. pin prikazan kot toleranten na 5 V, čeprav ni; manjkajoče opozorilo pri A0, A1
+   ali D3). P1: blokirajoča napaka delovanja ali meril sprejemljivosti. P2: neblokirajoča izboljšava delovanja,
+   testov, dostopnosti ali arhitekture. P3: manjša izboljšava ali prihodnja nadgradnja. Oblika ID-jev ostane
+   `P<n>-<PODROČJE>-<zap. št.>` (npr. `P1-SAFETY-002`), statusi **FIXED** / **DEFERRED** / **REJECTED** (z razlogom).
+   P2 / P3 se lahko odložijo v `KNOWN-ISSUES.md` (D-036).
+3. **Kraj pregleda in odziva.** ChatGPT pregled zapiše v komentar ali pregled PR-ja. Claude odgovori v PR-ju; datoteko
+   `docs/reviews/<sklop>-pr<NN>-review.md` (oblika kot obstoječi) ustvari samo, kadar pregled vsebuje ugotovitve P0
+   ali P1. Odložene točke gredo v `KNOWN-ISSUES.md`.
+4. **Prototipi na vejah `chatgpt/*` so samo referenca.** Ne združijo se neposredno ne v `main` ne v veje `claude/*`;
+   v produkcijsko kodo jih prenese Claude skozi `npm run verify` in teste. Referenčnih vizualnih posnetkov noben agent
+   ne commita ročno – ustvarja jih samo workflow »Visual baselines«.
+5. **Majhne stvari brez postopka.** Potek predloga velja samo za nov sklop ali spremembo obsega. Manjše tehnične
+   odločitve in popravki ostanejo po D-036 brez predloga in vmesnih potrditev.
+6. **Jezik.** Projektna dokumentacija, issueji s predlogi, pregledi in odzivi ter druga komunikacija prek GitHuba so
+   v slovenščini.
+7. **Zapis protokola.** Protokol je zapisan samo v tej odločitvi; `CLAUDE.md` ima kratek razdelek s kazalom nanjo.
+   Brez novih dokumentacijskih datotek.
+
+- **Avtonomija:** protokol ne dovoljuje samodejne združitve, izdaje ali širitve obsega projekta.
+- **Posledice:** brez sprememb aplikacije, testov ali infrastrukture.
+
+## D-060 · Learning Architecture 2.0, blok A: lastništvo konteksta plošče in kontekstna pomoč (potrjeno, 5. 12. 2026)
+
+- **Vir:** predlog »Learning Architecture 2.0« (ChatGPT), tehnična ocena in potrjeni obseg v issueju #9. Odobren je
+  samo blok A; učna vsebina in točkovanje se ne spremenita (bloki B–D niso izvedeni).
+- **Zakaj:** kviz, ogled in pomočnik so imeli vsak svoj učinek na `ui.mode`, ki je pisal v oznake, izbiro, pogled
+  in poslušalca klikov. To je delovalo samo, ker je bil nameščen en zavihek naenkrat. Ohranjanje stanja med zavihki
+  (KI-029) in pomočnik v desnem stolpcu (KI-030) bi brez pravil povzročila prepisovanje konteksta.
+- **Lastnik konteksta** (`src/lib/owner.ts`, `src/lib/ui.svelte.ts`): ploščo upravlja natanko en lastnik.
+  - Osnovni lastnik je izpeljan, ne shranjen: `mode === 'learn' ? learnTab : mode` (`explore`, `compare`, `quiz`,
+    `tour`). Začasni lastnik je prekrivanje pomočnika (`overlay = 'helper'`, samo v učnem načinu).
+  - Vsaka sprememba načina, dejavnosti ali prekrivanja gre skozi en prehod: če se lastnik zamenja, se kontekst
+    počisti (D-052), nato ga novi lastnik obnovi s `restore()` iz svojega stanja. Učinki dejavnosti na `ui.mode`
+    so odstranjeni.
+  - Dejavnosti ploščo spreminjajo samo prek `boardContext(id)`; vsaka sprememba je brez učinka, kadar `id` ni
+    trenutni lastnik (neaktivne dejavnosti se plošče ne dotaknejo). Poslušalec klikov ni več izvožen.
+  - Registracija `registerOwner(id, { restore })`: trenutni lastnik ob prijavi takoj obnovi kontekst (neposredna
+    povezava); odjava velja samo za isti objekt (ponovna namestitev ne izbriše nove prijave); odjava trenutnega
+    lastnika počisti ploščo.
+- **Prekrivanje pomočnika** (odločitve lastnika 2 in 3): ploščo označi samo »Pokaži na plošči« ali čip pina (ta še
+  izbere pin in odpre Podrobnosti). Med prekrivanjem klik na ploščo pokaže podrobnosti in ne šteje kot odgovor.
+  Sprememba izbir med prekrivanjem pokaže nov predlog (stara izbira se počisti); če predloga ni več (manjka izbira
+  ali neznana napetost), se prekrivanje konča. Konec: »Nazaj na dejavnost« (v pomočniku in pod ploščo), menjava
+  dejavnosti ali načina, dejanje dejavnosti (npr. »Naprej« v kvizu). **Menjava desnega zavihka prekrivanja ne
+  konča** – gumb pod ploščo je viden ne glede na zavihek, čip pina pa sam odpre Podrobnosti.
+- **Postavitev:** učni panel ima zavihka Kviz · Vodeni ogled (oba ostaneta nameščena, `hidden`); desni stolpec je
+  v učnem načinu »Pomoč« z zavihkoma Podrobnosti · Pomočnik projekta (vzorec ARIA tabs), legenda ostane spodaj in se
+  zloži tudi ob odprtju pomočnika (dokler je uporabnik ne odpre ali zapre sam). Raziskovanje in primerjava sta
+  nespremenjena (samo Podrobnosti).
+- **Kdo upravlja ploščo:** vrstica pod ploščo v učnem načinu (`role="status"`) pove lastnika in ali je klik na ploščo
+  odgovor (samo kviz z nerešenim vprašanjem »Kje je …?«).
+- **Ponastavitev in hramba** (odločitvi 4 in 5): »Ponastavi« ločeno v kvizu, ogledu in pomočniku; stanje dejavnosti
+  samo v pomnilniku seje (ob ponovnem nalaganju se začne znova, izbira iz povezave URL ostane).
+- **D-052:** pravila 1–4 ostanejo; menjava načina še vedno počisti izbiro, oznake, iskanje in poslušalca.
+  Pravilo 5 se glasi: kviz šteje samo izbire na plošči, ko je kviz lastnik konteksta. Menjava zavihka dejavnosti ne
+  ponastavi več (KI-029), ampak preda kontekst. Izbire iz panelov (čipi, Podrobnosti → Povezano) nikoli niso
+  odgovor.
+- **Zavrnjeno:** oznake po virih z združevanjem (enaki odtenki iz dveh virov zmedejo; izbire in pogleda ni mogoče
+  združiti); samodejne oznake pomočnika, kadar dejavnost miruje (skrito pravilo).
+- **Neodvisni pregled PR #10** (`docs/reviews/learning-a-pr10-review.md`): odgovor z izbiro je dejanje dejavnosti in
+  konča prekrivanje (P2-UX-001); fokus po dejanjih, ki skrijejo aktivni gumb, se premakne na smiseln element –
+  zavihek Podrobnosti, zamenjani gumb ali zavihek dejavnosti (P2-A11Y-002). Čip pina in desni zavihek (P1-SCOPE-001)
+  čakata potrditev lastnika.

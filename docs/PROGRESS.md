@@ -1,5 +1,26 @@
 # Napredek
 
+## Learning Architecture 2.0 · blok A – na veji `claude/upbeat-pasteur-fdd2pn` (5. 12. 2026)
+
+- PR #8 združen v `main` (`9d2468b`); veja usklajena (fast-forward). Protokol sodelovanja agentov D-059 (s statusom
+  REJECTED) je del tega PR-ja.
+- **Issue #9:** tehnična ocena predloga in potrjeni obseg (samo blok A).
+- **Lastništvo konteksta plošče (D-060):** en lastnik (način, dejavnost ali prekrivanje pomočnika), prehod počisti
+  in obnovi kontekst; neaktivne dejavnosti se plošče ne dotaknejo. Pomočnik projekta v desnem stolpcu (zavihka
+  Podrobnosti · Pomočnik projekta), plošča samo na zahtevo »Pokaži na plošči«; vrstica pod ploščo pove, kdo upravlja
+  ploščo in ali klik šteje kot odgovor; ločena ponastavitev dejavnosti. KI-029 in KI-030 rešena.
+- **Testi:** `npm run verify` zelen – 98 unit (+ 4 lastništvo in register), 82 functional e2e (+ 4: ohranjanje stanja
+  med zavihki in ločena ponastavitev; pasiven pomočnik, prekrivanje, neveljaven predlog, desni zavihek, »Nazaj na
+  dejavnost«, čip pina, dejanje dejavnosti; neposredne povezave, ponovno nalaganje, nazaj / naprej; hitro zaporedje
+  menjav brez zmanjšanega gibanja). Posodobljeni testi pomočnika, prehodov in postavitve (zavihki pomoči v eni
+  vrstici, vrstica stanja pod ploščo, brez preliva pri 5 ločljivostih). Novi testi stabilni pri 5 ponovitvah.
+- Vizualni posnetek učnega načina se spremeni (zavihki pomoči, vrstica stanja) – nov samo iz workflowa »Visual
+  baselines«. Učna vsebina, točkovanje, varnostna opozorila in tehnični podatki niso spremenjeni.
+- Odloženo (P3): KI-031 (pomočnik pri 1280 × 720 z drsenjem). Naslednji koraki (bloki B–D) čakajo na potrditev.
+- **Neodvisni pregled PR #10 (`f01e614`):** brez P0; P2-UX-001 in P2-A11Y-002 FIXED (odgovor z izbiro konča
+  prekrivanje, upravljanje fokusa); P1-SCOPE-001 (čip pina, desni zavihek) čaka potrditev lastnika.
+  `npm run verify` zelen – 98 unit, 83 functional e2e.
+
 ## Prilagodljiv delovni prostor – na veji `claude/peaceful-brown-4q40f2` (5. 12. 2026)
 
 - PR #7 združen v `main` (`1e7e73f`), objava na Pages preverjena (60 / 60 e2e proti objavljeni strani).

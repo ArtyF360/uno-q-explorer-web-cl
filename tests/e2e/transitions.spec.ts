@@ -197,7 +197,7 @@ test('switching modes clears selection, marks, search and zoom; filters stay', a
   await expect(page.locator('[data-category=gnd]')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('learning tabs: tour frames its step, switching tabs and quiz questions reset the context', async ({
+test('learning tabs: tour frames its step; switching activities and the helper hand over the board context', async ({
   page,
 }) => {
   await openApp(page, './#view=learn');
@@ -207,24 +207,36 @@ test('learning tabs: tour frames its step, switching tabs and quiz questions res
   await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
   await expectAllInView(page, '[data-mark=hint]');
 
-  await page.getByRole('tab', { name: 'Pomočnik projekta' }).click();
-  await expect(page.getByTestId('details-empty')).toBeVisible();
-  await expect(page.locator('[data-mark]')).toHaveCount(0);
-  await page.locator('[data-iface=analog]').click();
-  await page.locator('[data-supply="5v"]').click();
-  await page.locator('[data-signal="5v"]').click();
-  await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
-  await expect(page.getByTestId('details-empty')).toBeVisible();
-  await expectAllInView(page, '[data-mark]', 2);
-  await page.locator('[data-testid=helper-signal] [data-pin-chip=A0]').click();
-  await expect(page.getByTestId('details-name')).toHaveText('A0');
-
+  // Kviz prevzame ploščo (nezačet kviz nima oznak); ogled ob vrnitvi pokaže isti korak (D-060).
   await page.getByRole('tab', { name: 'Kviz' }).click();
   await expect(page.getByTestId('details-empty')).toBeVisible();
   await expect(page.locator('[data-mark]')).toHaveCount(0);
   await page.getByTestId('quiz-start').click();
   await expect.poll(() => zoomLevel(page)).toBe(1);
   await expect(page.getByTestId('details-empty')).toBeVisible();
+  await page.getByRole('tab', { name: 'Vodeni ogled' }).click();
+  await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
+  await expect(page.getByTestId('details')).toBeVisible();
+
+  // Pomočnik (desni zavihek) je pasiven, dokler otrok ne izbere »Pokaži na plošči«.
+  await page.getByRole('tab', { name: 'Pomočnik projekta' }).click();
+  await page.locator('[data-iface=analog]').click();
+  await page.locator('[data-supply="5v"]').click();
+  await page.locator('[data-signal="5v"]').click();
+  await expect(page.locator('[data-mark]')).toHaveCount(1);
+  await page.getByTestId('helper-show').click();
+  await expect(page.locator('#pin-A0')).toHaveAttribute('data-mark', 'warn');
+  await expect(page.getByTestId('details-empty')).toBeAttached();
+  await expectAllInView(page, '[data-mark]', 2);
+  await page.locator('[data-testid=helper-signal] [data-pin-chip=A0]').click();
+  await expect(page.getByTestId('details-name')).toHaveText('A0');
+
+  // »Nazaj na dejavnost«: ogled spet upravlja ploščo, oznake pomočnika izginejo.
+  await page.getByTestId('owner-back').click();
+  await expect(page.getByTestId('board-owner')).toHaveAttribute('data-owner', 'tour');
+  await expect(page.locator('[data-mark]')).toHaveCount(1);
+  await expect(page.locator('[data-mark=hint]')).toHaveCount(1);
+  await expectAllInView(page, '[data-mark=hint]');
 });
 
 test('links to a path, group or comparison item open their Details', async ({ page }) => {

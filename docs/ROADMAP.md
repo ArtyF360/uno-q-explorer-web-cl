@@ -37,16 +37,20 @@ Pomočnik bo predlagal pine in napetost za izbran senzor, zato potrebuje strojno
   in pravila izbire (npr. senzor 5 V → samo pini z `tolerant5V = input`, sicer pretvornik nivojev). Brez vrednosti, ki
   jih datasheet ne navaja (npr. izhodni tok pinov).
 
-## Naslednji sklop: kontekstna pomoč in stanje učnih dejavnosti (iz neodvisnega pregleda PR #8)
+## Learning Architecture 2.0 (issue #9)
 
-Ni izvedeno; zapisano kot odvisnost za naslednji sklop (po potrditvi uporabnika):
+Učni način kot aktivno učno okolje (razumevanje → raziskovanje → poskus → odziv → popravek → uporaba). Vsak blok
+posebej potrdi lastnik; en PR in en neodvisni pregled na blok (D-036, D-059).
 
-- **Ločitev vlog:** učne dejavnosti (kviz, vodeni ogled) · Podrobnosti in legenda · dejanski `ProjectHelper`, ki bo
-  dosegljiv v desnem območju kontekstne pomoči (KI-030).
-- **Skupni kontekst plošče:** `ui.marks`, `ui.selected`, poslušalec klikov (`setPickListener`) in `resetContext()`
-  si danes deli en sam aktivni zavihek. Če bosta dejavnost in pomočnik delovala hkrati, je treba najprej določiti,
-  kdo je lastnik oznak, izbire in klikov (npr. oznake po virih, prednost aktivne dejavnosti) – ob ohranitvi D-052.
-- **Stanje med zavihki** učnega panela (KI-029).
+- **Blok A · Arhitektura** – 🔄 izveden na veji, PR v pregledu (D-060): lastništvo konteksta plošče, ohranjanje
+  stanja dejavnosti, pomočnik projekta v desnem stolpcu, regresijski testi; brez nove učne vsebine.
+- **Blok B · Kviz kot učenje** – čaka potrditev: razlage pravilnih in napačnih odgovorov, postopni namigi, napačne
+  predstave, SL / EN. Vsaka razlaga s stranjo datasheeta (D-059, točka 1); točkovanje samo s posebno potrditvijo.
+  Nizko tvegan začetek: razlaga napačnega klika iz obstoječih podatkov dela ali pina.
+- **Blok C · Vodeni ogled in pomočnik 2.0** – čaka potrditev: cilj, opazovalna naloga in vprašanje za razmislek pri
+  korakih, razširjene poti odločanja, refleksija; brez modelov senzorjev brez vira (KI-023).
+- **Blok D · Validacija** – čaka potrditev: pregled otroka, dostopnost, regresija, vizualni posnetki učnega načina,
+  pripravljenost na izdajo (tudi KI-031).
 
 ## Vedno (vsaka faza)
 
